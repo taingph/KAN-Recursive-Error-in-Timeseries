@@ -1,0 +1,16 @@
+17:53:39 == batch 1 session 20261218T175339-13480: 76/76 job còn lại, 14 group, device=cuda, code=5b85885f4ce1
+17:53:54 xong main|Persistence|rec|2022H2||s-1 ×1 (2s)
+17:53:54 xong main|Persistence+lich|rec|2022H2||s-1 ×1 (2s)
+17:53:54 xong main|SNaive15|rec|2022H2||s-1 ×1 (2s)
+17:54:45 xong main|VAR-OLS|rec|2022H2||s-1 ×1 (52s)
+17:54:55 xong main|MLP|mimo|2022H2|wd=0.0001|s0 ×20 (62s)
+17:55:15 xong main|Ridge|rec|2022H2||s-1 ×1 (82s)
+17:55:50 xong main|MLP|rec|2022H2|wd=0.0001|s0 ×20 (114s)
+17:56:05 xong main|KAN-bspline|mimo|2022H2||s0 ×5 (19s)
+17:56:20 xong main|KAN-bspline|rec|2022H2||s0 ×5 (146s)
+17:56:20 xong main|KAN-rbf|mimo|2022H2||s0 ×5 (13s)
+17:56:40 xong main|KAN-bspline_tanh|rec|2022H2||s0 ×5 (102s)
+17:56:50 xong main|KAN-rbf|rec|2022H2||s0 ×5 (32s)
+17:57:00 xong main|KAN-cheb|rec|2022H2||s0 ×5 (38s)
+17:57:05 xong main|Ridge-MIMO|mimo|2022H2||s-1 ×1 (189s)
+17:57:07 done batch 1: còn 0 job chưa xong

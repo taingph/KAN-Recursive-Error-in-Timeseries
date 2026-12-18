@@ -1,0 +1,267 @@
+﻿1672 job đã xong trong results\main
+cắt loss ở 10 × Persistence cho: ['main|KAN-bspline|rec', 'main|KAN-cheb|rec', 'main|MLP|rec']
+                                      h1     h7    h14     h30  h1-30    epochs      sec  h1-30_trungvi  n_job  phan_ky
+cfg                                                                                                                    
+A6mb|KAN+curv|rec|lam=10           0.403  0.696  0.742   0.797  0.719   770.000  109.887          0.720      6        0
+A2L7|KAN+curv|rec|lam=10           0.398  0.698  0.749   0.808  0.723  1777.000   14.639          0.724     10        0
+A2L7|MLP|rec|wd=0.001              0.397  0.690  0.746   0.812  0.723   711.000    2.309          0.725     10        0
+A6mb|MLP|rec|wd=0.001              0.399  0.693  0.750   0.810  0.725   771.667   22.810          0.724      6        0
+A5G10|KAN+curv|rec|lam=10          0.400  0.705  0.749   0.813  0.729  2578.333   51.651          0.730      6        0
+A8boot|MLP|rec|boot=1,wd=0.001     0.404  0.729  0.776   0.818  0.746   635.000    2.609          0.746      2        0
+A8boot|KAN+curv|rec|boot=0,lam=10  0.412  0.721  0.769   0.844  0.751  1080.000   19.676          0.751      2        0
+A8boot|KAN+curv|rec|boot=4,lam=10  0.430  0.742  0.779   0.827  0.756  1820.000   19.676          0.756      2        0
+A8boot|MLP|rec|boot=4,wd=0.001     0.417  0.726  0.790   0.851  0.760   590.000    2.609          0.760      2        0
+A8boot|MLP|rec|boot=2,wd=0.001     0.415  0.730  0.783   0.857  0.761   950.000    2.609          0.761      2        0
+A1nocal|KAN+curv|rec|lam=10        0.404  0.716  0.783   0.896  0.765  2010.000   35.670          0.765     10        0
+A8boot|MLP|rec|boot=0,wd=0.001     0.408  0.731  0.790   0.858  0.767  1170.000    2.609          0.767      2        0
+A1nocal|MLP|rec|wd=0.001           0.402  0.715  0.784   0.893  0.767   953.000    2.788          0.764     10        0
+A8boot|MLP|rec|boot=3,wd=0.001     0.417  0.721  0.785   0.920  0.776   680.000    2.609          0.776      2        0
+A8boot|KAN+curv|rec|boot=3,lam=10  0.423  0.750  0.798   0.897  0.784   955.000   19.676          0.784      2        0
+A8boot|KAN+curv|rec|boot=2,lam=10  0.421  0.753  0.814   0.935  0.807  1045.000   19.676          0.807      2        0
+A8boot|KAN+curv|rec|boot=1,lam=10  0.419  0.787  0.838   0.932  0.821  1085.000   19.676          0.821      2        0
+A3post2019|Ridge|rec|              0.413  0.774  0.870   0.981  0.842     0.000    4.999          0.842      2        0
+main|Ridge|rec|                    0.482  0.841  0.876   0.973  0.870     0.000  493.482          0.870      3        0
+A2L7|Ridge|rec|                    0.481  0.846  0.882   0.979  0.874     0.000   18.656          0.874      3        0
+main|MLP|rec|sel                   0.490  0.920  0.872   0.929  0.901   723.000    1.766          0.903     30        0
+main|KAN+curv|mimo|lam=10          0.524  0.942  0.881   0.913  0.908   918.000   16.199          0.906     15        0
+main|KAN+curv|mimo|sel             0.523  0.945  0.881   0.915  0.909  1076.667   16.199          0.906     15        0
+main|KAN+curv|mimo|lam=30          0.523  0.945  0.882   0.922  0.910  1322.000   16.199          0.908     15        0
+main|KAN+curv|mimo|lam=3           0.530  0.950  0.885   0.912  0.912  1037.333   16.199          0.909     15        0
+main|KAN+curv|rec|lam=10           0.502  0.912  0.935   0.983  0.915  1500.000   27.621          0.913     15        0
+main|GRU|rec|                      0.529  0.905  0.938   0.991  0.916   654.000  190.003          0.916     15        0
+main|VAR-OLS|rec|                  0.550  0.912  0.936   1.002  0.921     0.000  236.757          0.921      3        0
+main|KAN+curv|rec|lam=3            0.504  0.918  0.933   1.004  0.922  1142.667   27.621          0.924     15        0
+main|KAN+curv|rec|sel              0.500  0.913  0.942   1.016  0.926  1604.000   27.621          0.929     15        0
+main|MLP|mimo|sel                  0.505  0.957  0.890   0.960  0.927   614.667    2.382          0.927     30        0
+main|MLP|mimo|wd=0.001             0.520  0.946  0.903   0.971  0.930   696.000    2.382          0.930     30        0
+main|KAN+curv|rec|lam=30           0.500  0.914  0.946   1.027  0.932  1964.000   27.621          0.932     15        0
+main|KAN-bspline|mimo|             0.533  0.974  0.913   0.960  0.941   504.333    5.433          0.935     30        0
+A1nocal|Ridge|rec|                 0.484  0.874  0.939   1.114  0.944     0.000   19.541          0.944      3        0
+main|Ridge-MIMO|mimo|              0.482  0.869  0.921   1.117  0.944     0.000   14.634          0.944      3        0
+main|MLP|mimo|wd=0.0001            0.540  0.986  0.922   0.984  0.953   492.333    2.382          0.951     30        0
+main|KAN+L2|rec|sel                0.500  0.950  0.916   1.046  0.956   694.667   16.735          0.955     15        0
+xL2|KAN+L2|rec|sel                 0.500  0.950  0.916   1.046  0.956   694.667   16.735          0.955     15        0
+main|Persistence+lich|rec|         0.507  0.979  0.946   0.996  0.963     0.000    2.332          0.963      3        0
+main|KAN-rbf|mimo|                 0.524  0.995  0.928   1.001  0.964   666.000    3.521          0.960     15        0
+main|KAN+l15|rec|sel               0.497  0.957  0.932   1.070  0.970   568.000    9.871          0.973     15        0
+A3post2019|KAN+curv|rec|lam=10     0.450  0.918  1.007   1.111  0.971   655.000    6.199          0.958     10        0
+A3post2019|MLP|rec|wd=0.001        0.451  0.939  1.019   1.096  0.975   611.000    1.930          0.974     10        0
+main|KAN+L2|rec|wd=0.03            0.509  0.999  0.938   1.033  0.979   497.333   16.735          0.980     15        0
+xL2|KAN+L2|rec|wd=0.03             0.509  0.999  0.938   1.033  0.979   497.333   16.735          0.980     15        0
+main|SNaive15|rec|                 0.955  0.959  0.956   1.024  0.987     0.000    2.727          0.987      3        0
+main|KAN+L2|rec|wd=0.01            0.500  0.967  0.967   1.093  0.988   919.333   16.735          0.997     15        0
+xL2|KAN+L2|rec|wd=0.01             0.500  0.967  0.967   1.093  0.988   919.333   16.735          0.997     15        0
+main|KAN+l15|rec|lam=0.003         0.507  1.004  0.948   1.048  0.990   548.667    9.871          0.993     15        0
+main|MLP|mimo|wd=0.01              0.512  1.023  0.951   1.020  0.992   452.000    2.382          0.992     30        0
+main|Persistence|rec|              0.511  1.024  0.952   1.024  0.994     0.000    6.914          0.994      3        0
+main|MLP|mimo|wd=0.03              0.511  1.024  0.953   1.024  0.994   488.333    2.382          0.994     30        0
+main|MLP|rec|wd=0.01               0.511  1.021  0.952   1.031  0.995   476.667    1.766          0.996     30        0
+main|MLP|rec|wd=0.03               0.511  1.025  0.955   1.031  0.998   523.333    1.766          0.997     30        0
+A3post2019|KAN-bspline|rec|        0.439  0.891  1.031   1.374  1.037   473.000    3.374          0.986     10        0
+main|KAN+drop|rec|p=0.5            0.500  0.983  1.003   1.207  1.039   623.333    8.853          1.032     15        0
+main|KAN+drop|rec|sel              0.499  0.979  1.005   1.220  1.042   608.667    8.467          1.036     15        0
+main|MLP|rec|wd=0.001              0.486  0.911  1.035   1.395  1.049   734.000    1.766          1.051     30        0
+xL2|KAN+L2|rec|wd=0.003            0.499  0.998  1.058   1.448  1.118   557.333   16.735          1.132     15        0
+main|KAN+L2|rec|wd=0.003           0.499  0.998  1.058   1.448  1.118   557.333   16.735          1.132     15        0
+main|KAN+drop|rec|p=0.3            0.503  1.010  1.098   1.446  1.133   608.000   11.361          1.149     15        0
+main|KAN-rbf|rec|                  0.512  1.042  1.084   1.476  1.153   508.000    2.318          1.098     15        0
+main|KAN+l15|rec|lam=0.001         0.502  1.019  1.094   1.559  1.167   543.333    9.871          1.181     15        0
+main|KAN+roll14|rec|               0.522  1.091  1.145   1.423  1.176   594.000  140.761          1.134     15        0
+main|KAN-bspline_tanh|rec|         0.518  1.068  1.161   1.437  1.178   538.000   14.077          1.188     15        0
+A2L7|KAN-bspline|rec|              0.523  1.067  1.157   1.578  1.211   483.333    5.587          1.181     15        0
+A2L7|MLP|rec|wd=0.01               0.674  1.379  1.136   1.185  1.265   460.000    1.817          1.266      5        0
+A1nocal|MLP|rec|wd=0.01            0.674  1.381  1.140   1.193  1.270   466.000    1.707          1.278      5        0
+A8boot|MLP|rec|boot=1,wd=0.01      0.674  1.382  1.140   1.193  1.272   470.000    1.754          1.272      1        0
+A6mb|MLP|rec|wd=0.01               0.674  1.388  1.144   1.191  1.275   440.000   11.767          1.275      3        0
+A8boot|MLP|rec|boot=3,wd=0.01      0.674  1.388  1.144   1.191  1.275   490.000    1.754          1.275      1        0
+A8boot|KAN-bspline|rec|boot=3      0.529  1.093  1.130   1.983  1.287   473.333    8.102          1.287      3        0
+A8boot|MLP|rec|boot=4,wd=0.01      0.675  1.393  1.161   1.242  1.296   470.000    1.754          1.296      1        0
+A8boot|MLP|rec|boot=2,wd=0.01      0.674  1.388  1.161   1.264  1.299   470.000    1.754          1.299      1        0
+A8boot|MLP|rec|boot=0,wd=0.01      0.675  1.398  1.165   1.252  1.303   490.000    1.754          1.303      1        0
+A6mb|KAN+curv|rec|lam=30           0.692  1.318  1.297   1.431  1.311   616.667   45.886          1.299      3        0
+xL2|KAN+L2|rec|wd=0.001            0.506  1.066  1.206   2.061  1.335   502.000    8.022          1.296     15        0
+A2L7|KAN+curv|rec|lam=30           0.690  1.352  1.305   1.456  1.343  1016.000   11.573          1.339      5        0
+A8boot|KAN-bspline|rec|boot=2      0.511  1.043  1.193   2.138  1.346   466.667    8.102          1.346      3        0
+A1nocal|KAN-bspline|rec|           0.511  1.077  1.271   1.872  1.362   470.000    6.270          1.252     15        0
+A1nocal|KAN+curv|rec|lam=30        0.672  1.318  1.339   1.597  1.388   786.000   10.203          1.406      5        0
+A8boot|KAN+curv|rec|boot=3,lam=30  0.660  1.329  1.286   1.693  1.396   560.000   11.021          1.396      1        0
+A8boot|KAN+curv|rec|boot=1,lam=30  0.675  1.399  1.331   1.669  1.441   560.000   11.021          1.441      1        0
+A8boot|KAN+curv|rec|boot=2,lam=30  0.735  1.450  1.465   1.534  1.442  1080.000   11.021          1.442      1        0
+main|KAN-bspline|rec|              0.515  1.096  1.277   2.591  1.451   489.667    8.675          1.268     30        1
+A6mb|KAN-bspline|rec|              0.527  1.200  1.415   2.036  1.464   422.222   25.032          1.417      9        0
+A8boot|KAN+curv|rec|boot=4,lam=30  0.675  1.395  1.469   1.712  1.479   540.000   11.021          1.479      1        0
+A8boot|KAN+curv|rec|boot=0,lam=30  0.680  1.391  1.487   1.811  1.495   750.000   11.021          1.495      1        0
+A8boot|KAN-bspline|rec|boot=0      0.560  1.350  1.456   2.109  1.579   486.667    8.102          1.579      3        0
+A5G10|KAN+curv|rec|lam=30          0.701  1.382  1.485   2.161  1.600  1856.667   38.076          1.727      3        0
+A8boot|KAN-bspline|rec|boot=1      0.521  1.138  1.372   3.029  1.628   473.333    8.102          1.628      3        0
+A5G10|KAN-bspline|rec|             0.523  1.172  1.407   2.796  1.643   454.444   13.135          1.647      9        0
+A8boot|KAN-bspline|rec|boot=4      0.523  1.225  1.486   2.863  1.673   463.333    8.102          1.673      3        0
+main|KAN-cheb|rec|                 0.524  1.165  1.371   9.174  2.216   506.000    2.729          1.640     15        2
+main|MLP|rec|wd=0.0001             0.528  1.055  1.326  77.580  6.046   511.333    1.766          1.657     30        3
+fold                               2020H1  2021H2  2022H1
+cfg                                                      
+A1nocal|KAN+curv|rec|lam=10           NaN   0.821   0.710
+A1nocal|KAN+curv|rec|lam=30         1.388     NaN     NaN
+A1nocal|KAN-bspline|rec|            2.351   0.902   0.834
+A1nocal|MLP|rec|wd=0.001              NaN   0.818   0.716
+A1nocal|MLP|rec|wd=0.01             1.270     NaN     NaN
+A1nocal|Ridge|rec|                  1.291   0.823   0.717
+A2L7|KAN+curv|rec|lam=10              NaN   0.777   0.670
+A2L7|KAN+curv|rec|lam=30            1.343     NaN     NaN
+A2L7|KAN-bspline|rec|               1.948   0.891   0.794
+A2L7|MLP|rec|wd=0.001                 NaN   0.776   0.669
+A2L7|MLP|rec|wd=0.01                1.265     NaN     NaN
+A2L7|Ridge|rec|                     1.167   0.773   0.683
+A3post2019|KAN+curv|rec|lam=10        NaN   1.058   0.883
+A3post2019|KAN-bspline|rec|           NaN   1.144   0.931
+A3post2019|MLP|rec|wd=0.001           NaN   1.082   0.868
+A3post2019|Ridge|rec|                 NaN   0.885   0.799
+A5G10|KAN+curv|rec|lam=10             NaN   0.779   0.679
+A5G10|KAN+curv|rec|lam=30           1.600     NaN     NaN
+A5G10|KAN-bspline|rec|              2.484   1.417   1.028
+A6mb|KAN+curv|rec|lam=10              NaN   0.770   0.668
+A6mb|KAN+curv|rec|lam=30            1.311     NaN     NaN
+A6mb|KAN-bspline|rec|               2.601   0.896   0.895
+A6mb|MLP|rec|wd=0.001                 NaN   0.753   0.696
+A6mb|MLP|rec|wd=0.01                1.275     NaN     NaN
+A8boot|KAN+curv|rec|boot=0,lam=10     NaN   0.811   0.691
+A8boot|KAN+curv|rec|boot=0,lam=30   1.495     NaN     NaN
+A8boot|KAN+curv|rec|boot=1,lam=10     NaN   0.903   0.738
+A8boot|KAN+curv|rec|boot=1,lam=30   1.441     NaN     NaN
+A8boot|KAN+curv|rec|boot=2,lam=10     NaN   0.904   0.709
+A8boot|KAN+curv|rec|boot=2,lam=30   1.442     NaN     NaN
+A8boot|KAN+curv|rec|boot=3,lam=10     NaN   0.828   0.740
+A8boot|KAN+curv|rec|boot=3,lam=30   1.396     NaN     NaN
+A8boot|KAN+curv|rec|boot=4,lam=10     NaN   0.806   0.705
+A8boot|KAN+curv|rec|boot=4,lam=30   1.479     NaN     NaN
+A8boot|KAN-bspline|rec|boot=0       2.732   1.120   0.886
+A8boot|KAN-bspline|rec|boot=1       2.837   1.121   0.925
+A8boot|KAN-bspline|rec|boot=2       2.028   1.070   0.939
+A8boot|KAN-bspline|rec|boot=3       1.811   1.219   0.831
+A8boot|KAN-bspline|rec|boot=4       3.044   1.044   0.931
+A8boot|MLP|rec|boot=0,wd=0.001        NaN   0.818   0.716
+A8boot|MLP|rec|boot=0,wd=0.01       1.303     NaN     NaN
+A8boot|MLP|rec|boot=1,wd=0.001        NaN   0.773   0.718
+A8boot|MLP|rec|boot=1,wd=0.01       1.272     NaN     NaN
+A8boot|MLP|rec|boot=2,wd=0.001        NaN   0.820   0.702
+A8boot|MLP|rec|boot=2,wd=0.01       1.299     NaN     NaN
+A8boot|MLP|rec|boot=3,wd=0.001        NaN   0.871   0.682
+A8boot|MLP|rec|boot=3,wd=0.01       1.275     NaN     NaN
+A8boot|MLP|rec|boot=4,wd=0.001        NaN   0.806   0.714
+A8boot|MLP|rec|boot=4,wd=0.01       1.296     NaN     NaN
+main|GRU|rec|                       1.305   0.753   0.689
+main|KAN+L2|rec|sel                 1.296   0.801   0.773
+main|KAN+L2|rec|wd=0.003            1.735   0.848   0.773
+main|KAN+L2|rec|wd=0.01             1.464   0.801   0.700
+main|KAN+L2|rec|wd=0.03             1.296   0.870   0.771
+main|KAN+curv|mimo|lam=10           1.297   0.742   0.684
+main|KAN+curv|mimo|lam=3            1.307   0.741   0.689
+main|KAN+curv|mimo|lam=30           1.296   0.744   0.689
+main|KAN+curv|mimo|sel              1.296   0.742   0.689
+main|KAN+curv|rec|lam=10            1.312   0.758   0.677
+main|KAN+curv|rec|lam=3             1.318   0.768   0.679
+main|KAN+curv|rec|lam=30            1.343   0.770   0.682
+main|KAN+curv|rec|sel               1.343   0.758   0.677
+main|KAN+drop|rec|p=0.3             1.789   0.857   0.752
+main|KAN+drop|rec|p=0.5             1.556   0.817   0.743
+main|KAN+drop|rec|sel               1.556   0.817   0.752
+main|KAN+l15|rec|lam=0.001          1.881   0.873   0.745
+main|KAN+l15|rec|lam=0.003          1.291   0.904   0.776
+main|KAN+l15|rec|sel                1.291   0.873   0.745
+main|KAN+roll14|rec|                1.941   0.855   0.732
+main|KAN-bspline_tanh|rec|          1.824   0.940   0.770
+main|KAN-bspline|mimo|              1.324   0.785   0.715
+main|KAN-bspline|rec|               2.590   0.922   0.841
+main|KAN-cheb|rec|                  4.464   1.170   1.015
+main|KAN-rbf|mimo|                  1.303   0.834   0.756
+main|KAN-rbf|rec|                   1.563   0.995   0.902
+main|MLP|mimo|sel                   1.266   0.765   0.751
+main|MLP|mimo|wd=0.0001             1.332   0.777   0.751
+main|MLP|mimo|wd=0.001              1.327   0.765   0.700
+main|MLP|mimo|wd=0.01               1.266   0.917   0.794
+main|MLP|mimo|wd=0.03               1.271   0.918   0.794
+main|MLP|rec|sel                    1.275   0.757   0.670
+main|MLP|rec|wd=0.0001             16.552   0.823   0.763
+main|MLP|rec|wd=0.001               1.720   0.757   0.670
+main|MLP|rec|wd=0.01                1.275   0.915   0.794
+main|MLP|rec|wd=0.03                1.277   0.920   0.796
+main|Persistence+lich|rec|          1.247   0.885   0.755
+main|Persistence|rec|               1.271   0.917   0.794
+main|Ridge-MIMO|mimo|               1.383   0.740   0.709
+main|Ridge|rec|                     1.173   0.748   0.689
+main|SNaive15|rec|                  1.166   0.963   0.833
+main|VAR-OLS|rec|                   1.290   0.770   0.704
+xL2|KAN+L2|rec|sel                  1.296   0.801   0.773
+xL2|KAN+L2|rec|wd=0.001             2.314   0.893   0.797
+xL2|KAN+L2|rec|wd=0.003             1.735   0.848   0.773
+xL2|KAN+L2|rec|wd=0.01              1.464   0.801   0.700
+xL2|KAN+L2|rec|wd=0.03              1.296   0.870   0.771
+   test                      A                          B     hz  folds    dbar      se       z       p  boot_est  boot_lo  boot_hi  p_holm
+0    C3  main|KAN+curv|rec|sel      main|KAN-bspline|rec|    h14      3 -1.1246  0.1952 -5.7621  0.0000   -0.3160  -0.4723  -0.2004  0.0000
+1    C3  main|KAN+curv|rec|sel      main|KAN-bspline|rec|  h1-30      3 -2.1952  0.4441 -4.9426  0.0000   -0.4824  -0.6908  -0.3076  0.0000
+2    C4  main|KAN+curv|rec|sel        main|KAN+L2|rec|sel    h14      3  0.1419  0.0875  1.6205  0.9474    0.0258  -0.0270   0.0743  1.0000
+3    C4  main|KAN+curv|rec|sel        main|KAN+L2|rec|sel  h1-30      3 -0.2721  0.1065 -2.5549  0.0053   -0.0904  -0.1508  -0.0316  0.0266
+4    C5  main|KAN+curv|rec|sel       main|KAN+l15|rec|sel    h14      3  0.0799  0.0939  0.8516  0.8028   -0.0010  -0.0613   0.0511  1.0000
+5    C5  main|KAN+curv|rec|sel       main|KAN+l15|rec|sel  h1-30      3 -0.3228  0.1038 -3.1081  0.0009   -0.1152  -0.1712  -0.0593  0.0056
+6   C5b  main|KAN+curv|rec|sel      main|KAN+drop|rec|sel    h14      3 -0.0153  0.0643 -0.2375  0.4061   -0.0196  -0.0850   0.0370  1.0000
+7   C5b  main|KAN+curv|rec|sel      main|KAN+drop|rec|sel  h1-30      3 -0.4383  0.0984 -4.4555  0.0000   -0.1182  -0.1795  -0.0631  0.0000
+8    C6  main|KAN+curv|rec|sel  ens:main|KAN-bspline|rec|    h14      3 -0.1278  0.1170 -1.0924  0.2746       NaN      NaN      NaN  1.0000
+9    C6  main|KAN+curv|rec|sel  ens:main|KAN-bspline|rec|  h1-30      3 -0.7384  0.1990 -3.7108  0.0002       NaN      NaN      NaN  0.0014
+10   X0  main|KAN+curv|rec|sel            main|Ridge|rec|    h14      3  0.1554  0.0748  2.0776  0.0377    0.0457  -0.0002   0.1000     NaN
+11   X0  main|KAN+curv|rec|sel            main|Ridge|rec|  h1-30      3  0.1420  0.0683  2.0795  0.0376    0.0375  -0.0021   0.0869     NaN
+12   X1  main|KAN+curv|rec|sel     main|KAN+curv|mimo|sel    h14      3  0.1455  0.1099  1.3237  0.1856    0.0501  -0.0144   0.1100     NaN
+13   X1  main|KAN+curv|rec|sel     main|KAN+curv|mimo|sel  h1-30      3 -0.2308  0.1164 -1.9828  0.0474   -0.0440  -0.1039   0.0146     NaN
+E1 KAN-bspline − MLP wd=0.0001  h14    ΔΔ = -0.2687 CI (-1.1329; +0.4599) seed [10, 10, 10, 10]
+E1 KAN-bspline − MLP wd=0.0001  h1-30  ΔΔ = -0.0277 CI (-1.3087; +1.2324) seed [10, 10, 10, 10]
+E1 KAN-bspline − MLP sel        h14    ΔΔ = +1.2205 CI (+0.6928; +2.0144) seed [10, 10, 10, 10]
+E1 KAN-bspline − MLP sel        h1-30  ΔΔ = +1.7305 CI (+0.8564; +3.0300) seed [10, 10, 10, 10]
+
+MCS (α = 0,10, T_max), h14, 545 gốc, loss=mse:
+                        p_MCS  trong_MCS  loss_TB
+Model name                                       
+Ridge-MIMO|mimo|       1.0000       True   1.3418
+MLP|rec|sel            0.9800       True   1.3713
+MLP|mimo|sel           0.9800       True   1.3718
+Ridge|rec|             0.9800       True   1.3729
+KAN+curv|mimo|sel      0.9580       True   1.3827
+KAN+L2|rec|sel         0.9195       True   1.3864
+KAN-bspline|mimo|      0.5930       True   1.4310
+KAN+l15|rec|sel        0.5930       True   1.4483
+KAN-rbf|mimo|          0.5930       True   1.4550
+KAN+curv|rec|sel       0.5620       True   1.5282
+GRU|rec|               0.5930       True   1.5351
+Persistence+lich|rec|  0.5620       True   1.5429
+KAN+drop|rec|sel       0.2635       True   1.5435
+Persistence|rec|       0.4600       True   1.5584
+SNaive15|rec|          0.4535       True   1.5779
+VAR-OLS|rec|           0.5620       True   1.5869
+KAN-rbf|rec|           0.0075      False   1.8363
+KAN-bspline_tanh|rec|  0.0080      False   2.0411
+KAN+roll14|rec|        0.0595      False   2.3022
+KAN-bspline|rec|       0.0460      False   2.6528
+KAN-cheb|rec|          0.0055      False   2.9223
+
+MCS (α = 0,10, T_max), h1-30, 487 gốc, loss=mse:
+                        p_MCS  trong_MCS  loss_TB
+Model name                                       
+Ridge|rec|             1.0000       True   1.5399
+GRU|rec|               0.6760       True   1.6242
+KAN+curv|rec|sel       0.6760       True   1.6819
+VAR-OLS|rec|           0.6760       True   1.6897
+SNaive15|rec|          0.6760       True   1.6996
+Ridge-MIMO|mimo|       0.5385       True   1.7515
+KAN+curv|mimo|sel      0.4495       True   1.9127
+MLP|rec|sel            0.3285       True   1.9388
+MLP|mimo|sel           0.1950       True   1.9420
+KAN+L2|rec|sel         0.0735      False   1.9540
+KAN-bspline|mimo|      0.2075       True   1.9732
+KAN+l15|rec|sel        0.0735      False   2.0047
+Persistence+lich|rec|  0.0735      False   2.0127
+KAN-rbf|mimo|          0.0735      False   2.0133
+KAN+drop|rec|sel       0.0735      False   2.1202
+Persistence|rec|       0.0735      False   2.1244
+KAN-rbf|rec|           0.0000      False   2.5745
+KAN-bspline_tanh|rec|  0.0245      False   2.6402
+KAN+roll14|rec|        0.0735      False   3.0684
+KAN-bspline|rec|       0.0735      False   3.8771
+KAN-cheb|rec|          0.0030      False   4.3488

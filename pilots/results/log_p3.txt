@@ -1,0 +1,144 @@
+E1 RMSE điền thiếu (đơn vị std), TB 13 biến:
+      linear_2phia   locf  hoiquy_nhanqua
+gap                                     
+3           0.349  0.469           0.423
+7           0.434  0.550           0.516
+14          0.548  0.642           0.549
+30          0.631  0.731           0.554
+60          0.708  0.865           0.633
+100         0.787  0.894           0.675
+E1 theo biến, gap=30:
+                       linear_2phia   locf  hoiquy_nhanqua
+var                                                      
+pH_Song_SG                   0.287  0.362           0.458
+Man_song_saigon              0.344  0.486           0.375
+NH3_song_sai_gon             0.513  0.643           0.496
+pH_vao_nha_may               0.548  0.594           0.700
+Doduc_vao_nha_may            0.492  0.496           0.278
+Mn_vao_nha_may               0.594  0.760           0.465
+Fe_vao_nha_may               0.766  0.874           0.785
+Mau_vao_nha_may_BK           0.696  0.750           0.275
+Mau_vao_nha_may_thuc         0.783  0.868           0.641
+SS_vao_nha_may               0.776  0.845           0.390
+Dodan_vao_nha_may            0.635  0.693           0.538
+NH3_vao_nha_may              0.820  1.142           0.841
+DO_vao_nha_may               0.953  0.997           0.958
+  ran base
+  ran nolog
+  ran linear_impute
+  ran -DO
+  ran -Mau_thuc
+  ran -DO-Mau_thuc
+  ran L15
+  ran delta
+  ran cal_year
+  ran cal_year+tide
+  ran L15+delta+cal_tide
+E2 Ridge đệ quy, RMSE TB trên 11 biến chung và 6 fold:
+                       h1     h7    h14    h30
+run                                           
+base                0.492  0.915  1.002  1.126
+nolog               0.503  0.969  1.035  1.138
+linear_impute       0.486  0.902  0.990  1.115
+-DO                 0.476  0.920  1.009  1.130
+-Mau_thuc           0.490  0.913  0.995  1.119
+-DO-Mau_thuc        0.474  0.916  1.002  1.123
+L15                 0.507  0.899  1.019  1.178
+delta               0.446  0.893  0.971  1.108
+cal_year            0.507  0.916  0.977  1.061
+cal_year+tide       0.501  0.888  0.963  1.043
+L15+delta+cal_tide  0.447  0.849  0.914  1.021
+   baseline:
+                h1     h7    h14    h30
+who                                    
+model        0.492  0.915  1.002  1.126
+persistence  0.457  0.996  0.960  1.052
+train_mean   1.284  1.287  1.286  1.282
+E2 theo fold, h14, 11 biến chung:
+fold                2020H1  2020H2  2021H1  2021H2  2022H1  2022H2
+run                                                               
+base                 1.377   1.113   0.942   0.876   0.717   0.985
+nolog                1.501   1.134   0.981   0.846   0.738   1.011
+linear_impute        1.357   1.068   0.946   0.861   0.719   0.991
+-DO                  1.411   1.118   0.945   0.878   0.723   0.979
+-Mau_thuc            1.383   1.111   0.943   0.866   0.709   0.960
+-DO-Mau_thuc         1.413   1.117   0.947   0.868   0.714   0.954
+L15                  1.734   1.014   0.932   0.827   0.693   0.915
+delta                1.237   1.085   0.932   0.874   0.715   0.984
+cal_year             1.357   1.144   0.926   0.810   0.692   0.933
+cal_year+tide        1.319   1.128   0.911   0.808   0.677   0.939
+L15+delta+cal_tide   1.195   1.129   0.853   0.749   0.679   0.878
+fold         2020H1  2020H2  2021H1  2021H2  2022H1  2022H2
+who                                                        
+persistence   1.167    1.03   1.007   0.896   0.784   0.877
+train_mean    1.946    1.28   1.332   0.989   0.913   1.256
+E2 theo biến (run base) h1/h14: model | persistence | train_mean
+                         h1              ...                       
+who                   model persistence  ... persistence train_mean
+var                                      ...                       
+DO_vao_nha_may        0.890       1.061  ...       1.277      1.165
+Dodan_vao_nha_may     1.055       0.830  ...       1.379      2.173
+Doduc_vao_nha_may     0.281       0.272  ...       0.703      0.922
+Fe_vao_nha_may        0.561       0.597  ...       0.828      1.007
+Man_song_saigon       0.363       0.276  ...       1.004      1.975
+Mau_vao_nha_may_BK    0.305       0.303  ...       0.643      0.772
+Mau_vao_nha_may_thuc  0.507       0.581  ...       0.802      0.837
+Mn_vao_nha_may        0.355       0.315  ...       0.693      0.839
+NH3_song_sai_gon      0.831       0.739  ...       2.078      1.841
+NH3_vao_nha_may       0.483       0.482  ...       1.139      1.232
+SS_vao_nha_may        0.431       0.457  ...       0.802      0.854
+pH_Song_SG            0.139       0.090  ...       0.321      1.016
+pH_vao_nha_may        0.605       0.661  ...       0.971      1.515
+
+[13 rows x 6 columns]
+E3 ngoài [-1,1] (TB fold), |z| lớn nhất, số ô hiệu dụng G=5:
+                     outside_valtest        max_abs_z        eff_cells       
+log                            False  True      False  True      False  True 
+var                                                                          
+DO_vao_nha_may                 0.008  0.008     1.098  1.098     3.290  3.290
+Dodan_vao_nha_may              0.032  0.032     2.059  1.299     2.013  3.330
+Doduc_vao_nha_may              0.001  0.001     0.993  0.924     2.017  3.329
+Fe_vao_nha_may                 0.002  0.002     1.040  1.040     3.755  3.755
+Man_song_saigon                0.075  0.075     1.822  1.209     3.171  3.749
+Mau_vao_nha_may_BK             0.001  0.001     0.986  0.977     2.187  3.514
+Mau_vao_nha_may_thuc           0.000  0.000     0.949  0.852     2.628  3.260
+Mn_vao_nha_may                 0.001  0.001     1.038  1.038     2.854  2.854
+NH3_song_sai_gon               0.045  0.045     2.194  1.333     3.454  3.472
+NH3_vao_nha_may                0.012  0.012     1.147  1.147     3.914  3.914
+SS_vao_nha_may                 0.001  0.001     0.995  0.901     1.954  3.222
+pH_Song_SG                     0.000  0.000     0.745  0.745     3.602  3.602
+pH_vao_nha_may                 0.030  0.030     1.252  1.252     3.284  3.284
+       outside_valtest        max_abs_z       
+log              False  True      False  True 
+fold                                          
+2020H1           0.051  0.051     1.853  1.326
+2020H2           0.019  0.019     1.289  1.140
+2021H1           0.010  0.010     1.212  1.023
+2021H2           0.003  0.003     1.049  0.959
+2022H1           0.003  0.003     1.079  0.974
+2022H2           0.010  0.010     1.049  0.955
+E4 rò rỉ nội suy hai phía:
+      fold  share_origins_leaky
+0  2020H1                0.214
+1  2020H2                0.060
+2  2021H1                0.006
+3  2021H2                0.071
+4  2022H1                0.011
+5  2022H2                0.161
+E5 R² chu kỳ triều trên phần cao tần:
+                       P=13.000  P=14.000  P=14.765  P=15.500  P=16.500
+var                                                                   
+pH_Song_SG               0.001     0.000     0.016     0.001     0.002
+Man_song_saigon          0.001     0.002     0.025     0.000     0.002
+NH3_song_sai_gon         0.000     0.000     0.051     0.006     0.014
+pH_vao_nha_may           0.001     0.001     0.005     0.003     0.004
+Doduc_vao_nha_may        0.000     0.001     0.096     0.000     0.000
+Mn_vao_nha_may           0.000     0.000     0.127     0.001     0.000
+Fe_vao_nha_may           0.001     0.000     0.063     0.002     0.001
+Mau_vao_nha_may_BK       0.000     0.001     0.082     0.000     0.000
+Mau_vao_nha_may_thuc     0.002     0.000     0.046     0.000     0.000
+SS_vao_nha_may           0.001     0.001     0.134     0.001     0.001
+Dodan_vao_nha_may        0.000     0.001     0.123     0.010     0.001
+NH3_vao_nha_may          0.000     0.001     0.067     0.004     0.006
+DO_vao_nha_may           0.001     0.001     0.009     0.002     0.000
+done

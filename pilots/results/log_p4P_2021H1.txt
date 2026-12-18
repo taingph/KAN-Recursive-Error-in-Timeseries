@@ -1,0 +1,24 @@
+C:\Users\taing\AppData\Local\uv\cache\archive-v0\Vry8DYmLWneHNnhJ\Lib\site-packages\torch\jit\_script.py:1491: FutureWarning: `torch.jit.script` is deprecated. Please switch to `torch.compile` or `torch.export`.
+  warnings.warn(
+E:\projects\master-projects\CS2311 - KAN for Time-series\pilots\..\src\decompose.py:52: RuntimeWarning: invalid value encountered in divide
+  return np.nanmean(mu ** 2, 1) / np.nanmean(np.nanmean(Am ** 2, 0), 1)
+B 2021H1 rec KAN-bspline+pen0.1 s0 val=0.0851 rmse h1=0.511 h14=0.974 h30=1.126 ep=560  (124s)
+B 2021H1 rec KAN-bspline+pen0.1 s1 val=0.0901 rmse h1=0.513 h14=0.971 h30=1.178 ep=500  (235s)
+B 2021H1 rec KAN-bspline+pen0.1 s2 val=0.0781 rmse h1=0.502 h14=0.933 h30=1.041 ep=540  (349s)
+B 2021H1 rec KAN-bspline+pen0.1 s3 val=0.0775 rmse h1=0.509 h14=0.994 h30=1.159 ep=550  (465s)
+B 2021H1 rec KAN-bspline+pen0.1 s4 val=0.0792 rmse h1=0.497 h14=0.939 h30=1.114 ep=570  (586s)
+E:\projects\master-projects\CS2311 - KAN for Time-series\pilots\..\src\decompose.py:52: RuntimeWarning: invalid value encountered in divide
+  return np.nanmean(mu ** 2, 1) / np.nanmean(np.nanmean(Am ** 2, 0), 1)
+B 2021H1 rec KAN-bspline+pen0.3 s0 val=0.0800 rmse h1=0.493 h14=0.931 h30=1.068 ep=590  (709s)
+B 2021H1 rec KAN-bspline+pen0.3 s1 val=0.0862 rmse h1=0.508 h14=0.991 h30=1.257 ep=520  (822s)
+B 2021H1 rec KAN-bspline+pen0.3 s2 val=0.0770 rmse h1=0.491 h14=0.929 h30=1.074 ep=510  (930s)
+B 2021H1 rec KAN-bspline+pen0.3 s3 val=0.0808 rmse h1=0.514 h14=0.989 h30=1.197 ep=580  (1051s)
+B 2021H1 rec KAN-bspline+pen0.3 s4 val=0.0761 rmse h1=0.506 h14=0.890 h30=0.983 ep=910  (1238s)
+E:\projects\master-projects\CS2311 - KAN for Time-series\pilots\..\src\decompose.py:52: RuntimeWarning: invalid value encountered in divide
+  return np.nanmean(mu ** 2, 1) / np.nanmean(np.nanmean(Am ** 2, 0), 1)
+B 2021H1 rec KAN-bspline+pen1 s0 val=0.0770 rmse h1=0.506 h14=0.915 h30=1.004 ep=1050  (1453s)
+B 2021H1 rec KAN-bspline+pen1 s1 val=0.0791 rmse h1=0.495 h14=0.941 h30=1.066 ep=670  (1585s)
+B 2021H1 rec KAN-bspline+pen1 s2 val=0.0746 rmse h1=0.493 h14=0.919 h30=1.020 ep=560  (1675s)
+B 2021H1 rec KAN-bspline+pen1 s3 val=0.0777 rmse h1=0.493 h14=0.956 h30=1.119 ep=630  (1775s)
+B 2021H1 rec KAN-bspline+pen1 s4 val=0.0735 rmse h1=0.491 h14=0.888 h30=0.999 ep=930  (1919s)
+done 1919

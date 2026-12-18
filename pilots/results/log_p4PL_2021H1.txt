@@ -1,0 +1,31 @@
+C:\Users\taing\AppData\Local\uv\cache\archive-v0\Vry8DYmLWneHNnhJ\Lib\site-packages\torch\jit\_script.py:1491: FutureWarning: `torch.jit.script` is deprecated. Please switch to `torch.compile` or `torch.export`.
+  warnings.warn(
+E:\projects\master-projects\CS2311 - KAN for Time-series\pilots\..\src\decompose.py:52: RuntimeWarning: invalid value encountered in divide
+  return np.nanmean(mu ** 2, 1) / np.nanmean(np.nanmean(Am ** 2, 0), 1)
+B 2021H1 rec KAN-bspline+l15_0.001 s0 val=0.0922 rmse h1=0.520 h14=1.052 h30=1.612 ep=540  (242s)
+B 2021H1 rec KAN-bspline+l15_0.001 s1 val=0.0901 rmse h1=0.515 h14=1.061 h30=1.432 ep=520  (468s)
+B 2021H1 rec KAN-bspline+l15_0.001 s2 val=0.0852 rmse h1=0.501 h14=1.012 h30=1.461 ep=520  (696s)
+B 2021H1 rec KAN-bspline+l15_0.001 s3 val=0.0904 rmse h1=0.508 h14=1.040 h30=1.310 ep=540  (918s)
+B 2021H1 rec KAN-bspline+l15_0.001 s4 val=0.0775 rmse h1=0.511 h14=0.970 h30=1.061 ep=570  (1159s)
+E:\projects\master-projects\CS2311 - KAN for Time-series\pilots\..\src\decompose.py:52: RuntimeWarning: invalid value encountered in divide
+  return np.nanmean(mu ** 2, 1) / np.nanmean(np.nanmean(Am ** 2, 0), 1)
+B 2021H1 rec KAN-bspline+l15_0.003 s0 val=0.0867 rmse h1=0.532 h14=1.007 h30=1.125 ep=570  (1398s)
+B 2021H1 rec KAN-bspline+l15_0.003 s1 val=0.0867 rmse h1=0.527 h14=1.000 h30=1.133 ep=980  (1791s)
+B 2021H1 rec KAN-bspline+l15_0.003 s2 val=0.0826 rmse h1=0.526 h14=1.002 h30=1.186 ep=480  (2003s)
+B 2021H1 rec KAN-bspline+l15_0.003 s3 val=0.0873 rmse h1=0.523 h14=1.007 h30=1.113 ep=970  (2394s)
+B 2021H1 rec KAN-bspline+l15_0.003 s4 val=0.0809 rmse h1=0.527 h14=0.968 h30=1.100 ep=750  (2698s)
+E:\projects\master-projects\CS2311 - KAN for Time-series\pilots\..\src\decompose.py:52: RuntimeWarning: invalid value encountered in divide
+  return np.nanmean(mu ** 2, 1) / np.nanmean(np.nanmean(Am ** 2, 0), 1)
+B 2021H1 rec KAN-bspline+l15_0.01 s0 val=0.0868 rmse h1=0.532 h14=1.007 h30=1.124 ep=900  (3078s)
+B 2021H1 rec KAN-bspline+l15_0.01 s1 val=0.0868 rmse h1=0.532 h14=1.007 h30=1.124 ep=1010  (3511s)
+B 2021H1 rec KAN-bspline+l15_0.01 s2 val=0.0868 rmse h1=0.532 h14=1.005 h30=1.121 ep=1020  (3927s)
+B 2021H1 rec KAN-bspline+l15_0.01 s3 val=0.0868 rmse h1=0.532 h14=1.006 h30=1.121 ep=1210  (4420s)
+B 2021H1 rec KAN-bspline+l15_0.01 s4 val=0.0868 rmse h1=0.532 h14=1.008 h30=1.128 ep=720  (4724s)
+E:\projects\master-projects\CS2311 - KAN for Time-series\pilots\..\src\decompose.py:52: RuntimeWarning: invalid value encountered in divide
+  return np.nanmean(mu ** 2, 1) / np.nanmean(np.nanmean(Am ** 2, 0), 1)
+B 2021H1 rec KAN-bspline+l15_0.03 s0 val=0.0868 rmse h1=0.532 h14=1.007 h30=1.124 ep=1530  (5334s)
+B 2021H1 rec KAN-bspline+l15_0.03 s1 val=0.0867 rmse h1=0.532 h14=1.006 h30=1.122 ep=860  (5552s)
+B 2021H1 rec KAN-bspline+l15_0.03 s2 val=0.0868 rmse h1=0.532 h14=1.006 h30=1.123 ep=600  (5694s)
+B 2021H1 rec KAN-bspline+l15_0.03 s3 val=0.0868 rmse h1=0.532 h14=1.006 h30=1.122 ep=830  (5890s)
+B 2021H1 rec KAN-bspline+l15_0.03 s4 val=0.0868 rmse h1=0.532 h14=1.007 h30=1.125 ep=1350  (6215s)
+done 6215

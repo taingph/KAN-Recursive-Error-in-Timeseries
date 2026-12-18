@@ -1,0 +1,30 @@
+﻿# start 2026-12-18T16:39:23 total=28
+[1/28] 27s uv run --no-project --with pandas --with openpyxl --with numpy --with torch --with scipy python pilots/p6_bench.py par data/raw/CLN_SG_V2.xlsx 1 kan 1 8 cpu 100
+[2/28] 32s uv run --no-project --with pandas --with openpyxl --with numpy --with torch --with scipy python pilots/p6_bench.py par data/raw/CLN_SG_V2.xlsx 2 kan 1 8 cpu 100
+[3/28] 38s uv run --no-project --with pandas --with openpyxl --with numpy --with torch --with scipy python pilots/p6_bench.py par data/raw/CLN_SG_V2.xlsx 3 kan 1 4 cpu 100
+[4/28] 44s uv run --no-project --with pandas --with openpyxl --with numpy --with torch --with scipy python pilots/p6_bench.py par data/raw/CLN_SG_V2.xlsx 4 kan 1 4 cpu 100
+[5/28] 72s uv run --no-project --with pandas --with openpyxl --with numpy --with torch --with scipy python pilots/p6_bench.py par data/raw/CLN_SG_V2.xlsx 8 kan 1 2 cpu 100
+[6/28] 74s uv run --no-project --with pandas --with openpyxl --with numpy --with torch --with scipy python pilots/p6_bench.py par data/raw/CLN_SG_V2.xlsx 8 kan 1 1 cpu 100
+[7/28] 108s uv run --no-project --with pandas --with openpyxl --with numpy --with torch --with scipy python pilots/p6_bench.py par data/raw/CLN_SG_V2.xlsx 12 kan 1 1 cpu 100
+[8/28] 138s uv run --no-project --with pandas --with openpyxl --with numpy --with torch --with scipy python pilots/p6_bench.py par data/raw/CLN_SG_V2.xlsx 16 kan 1 1 cpu 100
+[9/28] 267s uv run --no-project --with pandas --with openpyxl --with numpy --with torch --with scipy python pilots/p6_bench.py par data/raw/CLN_SG_V2.xlsx 8 kan 5 2 cpu 100
+[10/28] 540s uv run --no-project --with pandas --with openpyxl --with numpy --with torch --with scipy python pilots/p6_bench.py par data/raw/CLN_SG_V2.xlsx 16 kan 5 1 cpu 100
+[11/28] 20s uv run --no-project --index https://download.pytorch.org/whl/cu130 --with pandas --with openpyxl --with numpy --with torch --with scipy python pilots/p6_bench.py one data/raw/CLN_SG_V2.xlsx kan 1 1 cuda 100
+[12/28] 21s uv run --no-project --index https://download.pytorch.org/whl/cu130 --with pandas --with openpyxl --with numpy --with torch --with scipy python pilots/p6_bench.py one data/raw/CLN_SG_V2.xlsx kan 5 1 cuda 100
+[13/28] 27s uv run --no-project --index https://download.pytorch.org/whl/cu130 --with pandas --with openpyxl --with numpy --with torch --with scipy python pilots/p6_bench.py one data/raw/CLN_SG_V2.xlsx kan 15 1 cuda 100
+[14/28] 37s uv run --no-project --index https://download.pytorch.org/whl/cu130 --with pandas --with openpyxl --with numpy --with torch --with scipy python pilots/p6_bench.py one data/raw/CLN_SG_V2.xlsx kan 30 1 cuda 100
+[15/28] 212s uv run --no-project --index https://download.pytorch.org/whl/cu130 --with pandas --with openpyxl --with numpy --with torch --with scipy python pilots/p6_bench.py one data/raw/CLN_SG_V2.xlsx kan 60 1 cuda 100
+[16/28] 37s uv run --no-project --index https://download.pytorch.org/whl/cu130 --with pandas --with openpyxl --with numpy --with torch --with scipy python pilots/p6_bench.py one data/raw/CLN_SG_V2.xlsx kan_curv 30 1 cuda 100
+[17/28] 34s uv run --no-project --index https://download.pytorch.org/whl/cu130 --with pandas --with openpyxl --with numpy --with torch --with scipy python pilots/p6_bench.py one data/raw/CLN_SG_V2.xlsx mimo_kan 30 1 cuda 100
+[18/28] 18s uv run --no-project --index https://download.pytorch.org/whl/cu130 --with pandas --with openpyxl --with numpy --with torch --with scipy python pilots/p6_bench.py one data/raw/CLN_SG_V2.xlsx mlp 30 1 cuda 100
+[19/28] 20s uv run --no-project --index https://download.pytorch.org/whl/cu130 --with pandas --with openpyxl --with numpy --with torch --with scipy python pilots/p6_bench.py one data/raw/CLN_SG_V2.xlsx mlp 120 1 cuda 100
+[20/28] 136s uv run --no-project --index https://download.pytorch.org/whl/cu130 --with pandas --with openpyxl --with numpy --with torch --with scipy python pilots/p6_bench.py one data/raw/CLN_SG_V2.xlsx roll14 5 1 cuda 20
+[21/28] 66s uv run --no-project --index https://download.pytorch.org/whl/cu130 --with pandas --with openpyxl --with numpy --with torch --with scipy python pilots/p6_bench.py one data/raw/CLN_SG_V2.xlsx roll14 15 1 cuda 20
+[22/28] 32s uv run --no-project --index https://download.pytorch.org/whl/cu130 --with pandas --with openpyxl --with numpy --with torch --with scipy python pilots/p6_bench.py one data/raw/CLN_SG_V2.xlsx roll14 30 1 cuda 20
+[23/28] 48s uv run --no-project --with pandas --with openpyxl --with numpy --with torch --with scipy python pilots/p6_bench.py par data/raw/CLN_SG_V2.xlsx 16 mlp 1 1 cpu 100
+[24/28] 141s uv run --no-project --with pandas --with openpyxl --with numpy --with torch --with scipy python pilots/p6_bench.py par data/raw/CLN_SG_V2.xlsx 16 kan_curv 1 1 cpu 100
+[25/28] 119s uv run --no-project --with pandas --with openpyxl --with numpy --with torch --with scipy python pilots/p6_bench.py par data/raw/CLN_SG_V2.xlsx 16 mimo_kan 1 1 cpu 100
+[26/28] 74s uv run --no-project --with pandas --with openpyxl --with numpy --with torch --with scipy python pilots/p6_bench.py par data/raw/CLN_SG_V2.xlsx 16 gru 1 1 cpu 50
+[27/28] 438s uv run --no-project --with pandas --with openpyxl --with numpy --with torch --with scipy python pilots/p6_bench.py par data/raw/CLN_SG_V2.xlsx 16 roll14 1 1 cpu 20
+[28/28] 220s uv run --no-project --with pandas --with openpyxl --with numpy --with torch --with scipy python pilots/p6_bench.py par data/raw/CLN_SG_V2.xlsx 8 roll14 1 2 cpu 20
+done 2026-12-18T17:30:03

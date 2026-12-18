@@ -1,0 +1,11 @@
+# Dữ liệu gốc (có thể là dữ liệu riêng của đơn vị) và bài báo (bản quyền): không đưa vào git
+data/
+literature/
+# Kết quả nặng: npz/pt theo job, S_h; giữ lại báo cáo văn bản, CSV và hình
+results/**/jobs/
+results/**/sens/
+*.npz
+*.pt
+*.err
+__pycache__/
+*.pyc

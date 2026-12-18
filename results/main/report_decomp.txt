@@ -1,0 +1,99 @@
+﻿
+== Phân rã h14 (×100, thang Z; TB seed rồi TB fold; job phân kỳ bị loại khỏi kênh 1–3, 5) ==
+                       n_job  n_phan_ky  MSE_e|h14  MSE_eps|h14  lan_truyen_rong|h14  phi_tuyen|h14  MSE_even|h14  bias_eps|h14  S|h14  EV|h14  EV/MSE|h14
+cfg                                                                                                                                                       
+Ridge|rec|                 6          0      7.668        2.574                5.094         -0.000         0.000         0.027  0.112     NaN         NaN
+MLP|rec|wd=0.0001         60          3     13.685        2.902               10.784         -0.729         0.034         0.077  0.162   3.408       0.185
+MLP|rec|sel               60          0      7.720        2.573                5.147         -0.136         0.003         0.016  0.193   0.146       0.018
+KAN-bspline|rec|          60          1     13.483        2.936               10.547         -5.443         0.203         0.029  0.254   4.678       0.302
+KAN-rbf|rec|              30          0     12.118        3.038                9.080         -4.460         0.091         0.014  0.271   3.465       0.276
+KAN-cheb|rec|             30          4     16.964        3.143               13.821        -17.543         0.171         0.012  0.358   5.938       0.327
+KAN-bspline_tanh|rec|     30          0     12.290        2.960                9.330         -4.269         0.178         0.033  0.253   3.205       0.240
+KAN+curv|rec|sel          30          0      8.530        2.633                5.897         -0.458         0.064         0.036  0.213   0.889       0.086
+KAN+L2|rec|sel            30          0      8.308        2.817                5.491         -2.040         0.050         0.006  0.233   0.381       0.048
+KAN+drop|rec|sel          30          0      9.508        2.818                6.690         -1.756         0.088         0.009  0.243   1.127       0.113
+KAN+roll14|rec|           30          0     11.685        3.103                8.581        -11.251         0.085         0.025  0.240   3.208       0.226
+                       lan_truyen_rong|h14|lo  lan_truyen_rong|h14|hi  MSE_eps|h14|lo  MSE_eps|h14|hi
+cfg                                                                                                  
+Ridge|rec|                              5.094                   5.094           2.574           2.574
+MLP|rec|wd=0.0001                       9.722                  11.717           2.770           3.117
+MLP|rec|sel                             5.104                   5.194           2.570           2.577
+KAN-bspline|rec|                        9.785                  11.720           2.906           2.967
+KAN-rbf|rec|                            7.941                  10.464           3.006           3.079
+KAN-cheb|rec|                          10.583                  17.332           3.090           3.201
+KAN-bspline_tanh|rec|                   8.611                  10.076           2.916           3.006
+KAN+curv|rec|sel                        5.660                   6.096           2.593           2.669
+KAN+L2|rec|sel                          5.346                   5.647           2.809           2.826
+KAN+drop|rec|sel                        6.266                   7.131           2.792           2.841
+KAN+roll14|rec|                         7.794                   9.400           3.058           3.152
+
+== Phân rã h1-30 (×100, thang Z; TB seed rồi TB fold; job phân kỳ bị loại khỏi kênh 1–3, 5) ==
+                       n_job  n_phan_ky  MSE_e|h1-30  MSE_eps|h1-30  lan_truyen_rong|h1-30  phi_tuyen|h1-30  MSE_even|h1-30  bias_eps|h1-30  S|h1-30  EV|h1-30  EV/MSE|h1-30
+cfg                                                                                                                                                                         
+Ridge|rec|                 6          0        7.693          2.567                  5.125            0.000           0.000           0.027    0.123       NaN           NaN
+MLP|rec|wd=0.0001         60          3       15.215          2.895                 12.320           -1.374           0.059           0.077    0.183     4.228         0.208
+MLP|rec|sel               60          0        8.001          2.571                  5.431           -0.200           0.003           0.015    0.200     0.166         0.020
+KAN-bspline|rec|          60          1       15.471          2.927                 12.544          -10.281           0.193           0.029    0.267     6.384         0.348
+KAN-rbf|rec|              30          0       14.126          3.030                 11.095          -10.426           0.086           0.014    0.279     4.699         0.324
+KAN-cheb|rec|             30          4       23.535          3.136                 20.399         -130.147           0.192           0.012    0.420    10.234         0.401
+KAN-bspline_tanh|rec|     30          0       12.893          2.953                  9.940           -5.897           0.157           0.032    0.260     3.644         0.265
+KAN+curv|rec|sel          30          0        8.443          2.624                  5.819           -0.471           0.057           0.036    0.220     0.973         0.095
+KAN+L2|rec|sel            30          0        8.978          2.810                  6.168           -2.121           0.047           0.005    0.238     0.583         0.069
+KAN+drop|rec|sel          30          0       10.186          2.808                  7.378           -3.559           0.079           0.009    0.251     1.381         0.130
+KAN+roll14|rec|           30          0       12.288          3.097                  9.191          -23.950           0.078           0.026    0.250     3.465         0.235
+                       lan_truyen_rong|h1-30|lo  lan_truyen_rong|h1-30|hi  MSE_eps|h1-30|lo  MSE_eps|h1-30|hi
+cfg                                                                                                          
+Ridge|rec|                                5.125                     5.125             2.567             2.567
+MLP|rec|wd=0.0001                        10.717                    13.848             2.766             3.108
+MLP|rec|sel                               5.381                     5.485             2.567             2.574
+KAN-bspline|rec|                         11.238                    14.591             2.897             2.957
+KAN-rbf|rec|                              9.624                    13.046             2.998             3.072
+KAN-cheb|rec|                            14.447                    26.620             3.086             3.193
+KAN-bspline_tanh|rec|                     9.205                    10.717             2.907             3.000
+KAN+curv|rec|sel                          5.672                     5.947             2.587             2.660
+KAN+L2|rec|sel                            5.905                     6.489             2.802             2.819
+KAN+drop|rec|sel                          6.935                     7.790             2.783             2.831
+KAN+roll14|rec|                           8.327                    10.038             3.052             3.147
+
+== Kênh 5 ==
+                       knn|h14  knn|h30  sparse_roll|h30  sparse_true|h30  T30=EV30/EV1
+cfg                                                                                    
+Ridge|rec|               0.783    0.687            0.015            0.043           NaN
+MLP|rec|wd=0.0001        0.879    0.972            0.059            0.043        30.024
+MLP|rec|sel              0.817    0.775            0.025            0.043       166.567
+KAN-bspline|rec|         0.925    1.049            0.057            0.043        60.744
+KAN-rbf|rec|             0.956    1.130            0.072            0.043       103.988
+KAN-cheb|rec|            1.034    1.389            0.129            0.043       252.495
+KAN-bspline_tanh|rec|    0.920    0.990            0.049            0.043        36.307
+KAN+curv|rec|sel         0.830    0.789            0.027            0.043        19.472
+KAN+L2|rec|sel           0.890    0.877            0.037            0.043       195.863
+KAN+drop|rec|sel         0.899    0.936            0.039            0.043        74.872
+KAN+roll14|rec|          0.897    0.901            0.039            0.043        35.741
+
+== Phản thực tế chéo, MSE(e^lin) ×100, h1 (TB cặp fold×seed) ==
+                                    netA_epsA  netA_epsB  netB_epsA  netB_epsB
+A                B                                                            
+KAN+curv|rec|sel MLP|rec|sel            2.629      2.563      2.629      2.563
+KAN-bspline|rec| MLP|rec|sel            2.920      2.510      2.920      2.510
+                 MLP|rec|wd=0.0001      2.871      2.689      2.871      2.689 {('KAN+curv|rec|sel', 'MLP|rec|sel'): 30, ('KAN-bspline|rec|', 'MLP|rec|sel'): 29, ('KAN-bspline|rec|', 'MLP|rec|wd=0.0001'): 28}
+
+== Phản thực tế chéo, MSE(e^lin) ×100, h14 (TB cặp fold×seed) ==
+                                    netA_epsA  netA_epsB  netB_epsA  netB_epsB
+A                B                                                            
+KAN+curv|rec|sel MLP|rec|sel         8.988000      9.788  31.726000      7.901
+KAN-bspline|rec| MLP|rec|sel        19.518000     22.664  20.624001      7.858
+                 MLP|rec|wd=0.0001  18.731001     60.820  10.377000     12.345 {('KAN+curv|rec|sel', 'MLP|rec|sel'): 30, ('KAN-bspline|rec|', 'MLP|rec|sel'): 29, ('KAN-bspline|rec|', 'MLP|rec|wd=0.0001'): 28}
+
+== Phản thực tế chéo, MSE(e^lin) ×100, h30 (TB cặp fold×seed) ==
+                                    netA_epsA   netA_epsB  netB_epsA  netB_epsB
+A                B                                                             
+KAN+curv|rec|sel MLP|rec|sel        10.981000   18.530001  94.684998     10.009
+KAN-bspline|rec| MLP|rec|sel        63.307999   81.254997  60.435001     10.015
+                 MLP|rec|wd=0.0001  53.587002  253.283005  22.153000     24.135 {('KAN+curv|rec|sel', 'MLP|rec|sel'): 30, ('KAN-bspline|rec|', 'MLP|rec|sel'): 29, ('KAN-bspline|rec|', 'MLP|rec|wd=0.0001'): 28}
+
+== Phản thực tế chéo, MSE(e^lin) ×100, h1-30 (TB cặp fold×seed) ==
+                                    netA_epsA  netA_epsB  netB_epsA  netB_epsB
+A                B                                                            
+KAN+curv|rec|sel MLP|rec|sel            8.914  10.909000  41.602001      8.271
+KAN-bspline|rec| MLP|rec|sel           26.966  32.485001  27.056999      8.146
+                 MLP|rec|wd=0.0001     24.548  92.822998  11.940000     13.505 {('KAN+curv|rec|sel', 'MLP|rec|sel'): 30, ('KAN-bspline|rec|', 'MLP|rec|sel'): 29, ('KAN-bspline|rec|', 'MLP|rec|wd=0.0001'): 28}

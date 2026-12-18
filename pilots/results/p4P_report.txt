@@ -1,0 +1,131 @@
+E:\projects\master-projects\CS2311 - KAN for Time-series\pilots\p4P_compare.py:9: Pandas4Warning: Starting with pandas version 4.0 all arguments of mean will be keyword-only.
+  print('RMSE (TB 3 fold, các seed)'); print(pd.concat([t[HS], t.mean(1).rename('h1-30')], axis=1).round(3).to_string())
+RMSE (TB 3 fold, các seed)
+                            1      7     14     30  h1-30
+model                                                    
+KAN-bspline             0.513  0.967  1.075  1.362  1.090
+KAN-bspline+fullpen0.1  0.506  0.931  1.008  1.187  1.006
+KAN-bspline+fullpen0.3  0.498  0.898  0.959  1.069  0.948
+KAN-bspline+fullpen1    0.489  0.876  0.939  1.044  0.927
+KAN-bspline+fullpen10   0.483  0.854  0.919  1.017  0.905
+KAN-bspline+fullpen3    0.483  0.858  0.915  1.010  0.901
+KAN-bspline+fullpen30   0.483  0.857  0.920  1.016  0.905
+KAN-bspline+l15_0.001   0.498  0.903  0.983  1.207  0.990
+KAN-bspline+l15_0.003   0.510  0.955  0.976  1.092  0.984
+KAN-bspline+l15_0.01    0.514  0.981  0.992  1.091  1.001
+KAN-bspline+l15_0.03    0.514  0.981  0.993  1.092  1.001
+KAN-bspline+pen0.03     0.504  0.929  1.006  1.221  1.012
+KAN-bspline+pen0.3      0.506  0.918  0.990  1.137  0.984
+MLP                     0.505  0.925  1.053  1.295  1.047
+Ridge                   0.482  0.826  0.909  1.012  0.890
+
+Phần vượt so với Direct KAN-bspline (Z, x100)
+h                         1     7     14    30
+model                                         
+KAN-bspline            -0.04  0.67  1.56  8.62
+KAN-bspline+fullpen0.1 -0.12 -0.09  0.24  2.36
+KAN-bspline+fullpen0.3 -0.26 -0.86 -0.74 -0.03
+KAN-bspline+fullpen1   -0.41 -1.30 -1.14 -0.51
+KAN-bspline+fullpen10  -0.46 -1.52 -1.45 -0.98
+KAN-bspline+fullpen3   -0.46 -1.48 -1.50 -1.29
+KAN-bspline+fullpen30  -0.50 -1.50 -1.43 -1.00
+KAN-bspline+l15_0.001  -0.15 -0.58 -0.39  3.42
+KAN-bspline+l15_0.003   0.05  0.61 -0.49  0.44
+KAN-bspline+l15_0.01    0.13  1.10 -0.22  0.38
+KAN-bspline+l15_0.03    0.13  1.10 -0.22  0.38
+KAN-bspline+pen0.03    -0.13 -0.14  0.18  2.82
+KAN-bspline+pen0.3     -0.22 -0.68 -0.32  1.69
+MLP                    -0.26 -0.29  1.34  6.33
+Ridge                  -0.39 -2.10 -1.79 -1.13
+
+EV và MSE(trung bình seed) (Z, x100)
+ev
+h                         1     7     14    30
+model                                         
+KAN-bspline             0.24  2.16  3.32  9.60
+KAN-bspline+fullpen0.1  0.16  1.11  1.45  3.48
+KAN-bspline+fullpen0.3  0.17  1.05  1.28  2.33
+KAN-bspline+fullpen1    0.11  0.74  0.93  1.87
+KAN-bspline+fullpen10   0.10  0.73  0.83  1.32
+KAN-bspline+fullpen3    0.09  0.61  0.73  1.25
+KAN-bspline+fullpen30   0.07  0.57  0.73  1.38
+KAN-bspline+l15_0.001   0.08  0.88  1.53  4.78
+KAN-bspline+l15_0.003   0.01  0.25  0.54  1.50
+KAN-bspline+l15_0.01    0.00  0.00  0.00  0.01
+KAN-bspline+l15_0.03    0.00  0.00  0.00  0.00
+KAN-bspline+pen0.03     0.17  1.38  1.88  4.38
+KAN-bspline+pen0.3      0.17  1.03  1.38  3.44
+MLP                     0.15  1.00  1.86  5.41
+mse_of_mean
+h                         1     7     14     30
+model                                          
+KAN-bspline             2.79  7.39  8.20  10.71
+KAN-bspline+fullpen0.1  2.78  7.68  8.74  10.57
+KAN-bspline+fullpen0.3  2.64  6.97  7.93   9.33
+KAN-bspline+fullpen1    2.55  6.83  7.89   9.30
+KAN-bspline+fullpen10   2.50  6.63  7.67   9.39
+KAN-bspline+fullpen3    2.52  6.78  7.72   9.15
+KAN-bspline+fullpen30   2.49  6.81  7.79   9.31
+KAN-bspline+l15_0.001   2.85  7.42  8.04  10.33
+KAN-bspline+l15_0.003   3.10  9.24  8.92  10.63
+KAN-bspline+l15_0.01    3.20  9.98  9.73  12.06
+KAN-bspline+l15_0.03    3.20  9.98  9.74  12.06
+KAN-bspline+pen0.03     2.77  7.35  8.25  10.13
+KAN-bspline+pen0.3      2.68  7.16  8.26   9.94
+MLP                     2.66  7.59  9.44  12.61
+
+h1-30 theo fold
+model   KAN-bspline  KAN-bspline+fullpen0.1  KAN-bspline+fullpen0.3  KAN-bspline+fullpen1  KAN-bspline+fullpen10  KAN-bspline+fullpen3  KAN-bspline+fullpen30  KAN-bspline+l15_0.001  KAN-bspline+l15_0.003  KAN-bspline+l15_0.01  KAN-bspline+l15_0.03  KAN-bspline+pen0.03  KAN-bspline+pen0.3    MLP  Ridge
+fold                                                                                                                                                                                                                                                                                                          
+2020H2        1.106                   1.064                   1.008                 0.993                  0.981                 0.956                  0.988                  1.027                  0.990                 1.019                 1.020                1.080               1.046  1.165  0.950
+2021H1        1.130                   0.994                   0.978                 0.943                  0.908                 0.912                  0.905                  1.085                  1.052                 1.066                 1.066                1.036               1.016  1.028  0.861
+2022H2        1.033                   0.960                   0.858                 0.846                  0.826                 0.835                  0.822                  0.859                  0.911                 0.917                 0.917                0.919               0.890  0.947  0.859
+KAN-bspline+fullpen0.1 thắng baseline ở 12 / 15 cặp (fold, seed)
+KAN-bspline+fullpen0.3 thắng baseline ở 15 / 15 cặp (fold, seed)
+KAN-bspline+fullpen1 thắng baseline ở 15 / 15 cặp (fold, seed)
+KAN-bspline+fullpen10 thắng baseline ở 15 / 15 cặp (fold, seed)
+KAN-bspline+fullpen3 thắng baseline ở 15 / 15 cặp (fold, seed)
+KAN-bspline+fullpen30 thắng baseline ở 15 / 15 cặp (fold, seed)
+KAN-bspline+l15_0.001 thắng baseline ở 14 / 15 cặp (fold, seed)
+KAN-bspline+l15_0.003 thắng baseline ở 13 / 15 cặp (fold, seed)
+KAN-bspline+l15_0.01 thắng baseline ở 12 / 15 cặp (fold, seed)
+KAN-bspline+l15_0.03 thắng baseline ở 12 / 15 cặp (fold, seed)
+KAN-bspline+pen0.03 thắng baseline ở 13 / 15 cặp (fold, seed)
+KAN-bspline+pen0.3 thắng baseline ở 14 / 15 cặp (fold, seed)
+
+curv
+model
+KAN-bspline               0.175958
+KAN-bspline+fullpen0.1    0.012397
+KAN-bspline+fullpen0.3    0.003658
+KAN-bspline+fullpen1      0.000629
+KAN-bspline+fullpen10     0.000010
+KAN-bspline+fullpen3      0.000103
+KAN-bspline+fullpen30     0.000002
+KAN-bspline+l15_0.001     0.124584
+KAN-bspline+l15_0.003     0.029574
+KAN-bspline+l15_0.01      0.000034
+KAN-bspline+l15_0.03      0.000004
+KAN-bspline+pen0.03       0.029740
+KAN-bspline+pen0.3        0.003354
+MLP                            NaN
+Ridge                          NaN
+
+val_roll (TB fold, seed) — tiêu chí chọn λ
+fold                    2020H2  2021H1  2022H2
+model                                         
+KAN-bspline             0.1536  0.1040  0.0769
+KAN-bspline+fullpen0.1  0.1289  0.0820  0.0615
+KAN-bspline+fullpen0.3  0.1139  0.0800  0.0548
+KAN-bspline+fullpen1    0.1101  0.0764  0.0528
+KAN-bspline+fullpen10   0.1005  0.0715  0.0516
+KAN-bspline+fullpen3    0.1019  0.0723  0.0528
+KAN-bspline+fullpen30   0.1012  0.0725  0.0516
+KAN-bspline+l15_0.001   0.1291  0.0871  0.0632
+KAN-bspline+l15_0.003   0.1129  0.0848  0.0758
+KAN-bspline+l15_0.01    0.1211  0.0868  0.0795
+KAN-bspline+l15_0.03    0.1211  0.0868  0.0794
+KAN-bspline+pen0.03     0.1421  0.0895  0.0658
+KAN-bspline+pen0.3      0.1188  0.0820  0.0566
+MLP                     0.1449  0.0873  0.0567
+Ridge                   0.0886  0.0642  0.0513

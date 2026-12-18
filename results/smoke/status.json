@@ -1,0 +1,1 @@
+{"pid": 17116, "batch": 4, "session": "20261218T175014-17116", "started": 1797591014.7266567, "device": "cuda", "code": "5b85885f4ce1", "torch": "2.14.1+cu130", "jobs_total": 46, "jobs_todo": 46, "groups": 20, "group_now": "", "heartbeat": 1797591166.7799797, "finished": 1797591166.7799797, "jobs_left": 0}
