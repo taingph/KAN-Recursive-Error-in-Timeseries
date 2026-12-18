@@ -12,7 +12,8 @@
 | 4 | Thiết kế phương pháp | `phase4_method.md` — ĐÃ CHỐT 17/12/2026 (`src/kan_family.py`, `src/decompose.py`, `pilots/p4_pilot.py`) |
 | 5 | Thiết kế thực nghiệm | `phase5_experiment_design.md` — ĐÃ CHỐT 18/12/2026 (`pilots/p5_pilot.py`) |
 | 6 | Kế hoạch & rủi ro | `phase6_plan_risks.md` — ĐÃ CHỐT 18/12/2026 (`src/experiment.py`, `src/vtrain.py`, `pilots/progress6.ps1`; ~5–7 giờ máy trên GPU) |
-| → | Đề cương hoàn chỉnh + thực nghiệm chính | Lô 1 → 4 theo `phase6_plan_risks.md` mục 3; khung luận văn mục 5 |
+| → | Thực nghiệm chính + phân tích | XONG 19/12/2026: 1 672 job (lô 1–6); kết quả ở `results_tables.md`; **thực nghiệm đã đóng băng** (git `3e19eb4`) |
+| → | Viết luận văn | Khung 9 chương ở `phase6_plan_risks.md` mục 5.2; làm ở phiên riêng |
 
 Nguyên tắc làm việc: chỉ chuyển giai đoạn khi hai bên đồng thuận. Mọi đóng góp đề xuất phải có bằng chứng (tài liệu + pilot) trước khi đưa vào đề cương; điều chưa kiểm chứng ghi rõ là *giả thuyết*. Không có deadline; mục tiêu ở mức luận văn thạc sĩ.
 

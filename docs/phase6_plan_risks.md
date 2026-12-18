@@ -153,12 +153,12 @@ Xác suất và tác động: T (thấp), V (vừa), C (cao).
 | R2 | **Phương sai giữa seed lấn át khác biệt giữa phương pháp** | V–C (độ lệch chuẩn giữa seed 0,021–0,077 mỗi fold, so với hiệu cần đo 0,011–0,015) | C | Độ rộng khoảng tin cậy bootstrap của C4 và E1 lớn hơn 2 lần |d̄| | (1) Thêm seed 5–9 cho 4 cấu hình lõi (bước 4; khoảng 1 giờ máy). (2) RQ1 vốn đã trình bày như ước lượng có khoảng tin cậy. (3) Bản thân phương sai là kết quả của RQ1 (kênh 4), nên báo cáo nó thay vì cố loại bỏ |
 | R3 | **Máy bị gián đoạn khi đang chạy dài** (Windows Update, mất điện, đóng nắp, treo GPU) | V | T (nhờ resume) | `progress6.ps1` báo "DA DUNG" hoặc heartbeat quá 5 phút | Resume idempotent đã kiểm tra (mục 2.5). Mỗi lô chỉ 0,5–3 giờ. Trước lô 3: hoãn Windows Update, cắm sạc. Chế độ ngủ đã là "không bao giờ". Một group roll14 mất khoảng 10 phút, nên gián đoạn chỉ mất tối đa khoảng 10 phút công |
 | R4 | **Mốc đổi chế độ đo 04/2019** làm lệch kết luận (fold 2020H1 có train hoàn toàn thuộc chế độ cũ) | V | V | Thứ hạng ở 2020H1 khác hẳn các fold khác; A3 đổi thứ hạng | Bảng theo fold luôn có; kiểm tra kết luận khi bỏ 2020H1 (GĐ5 mục 11); A3 ở lô 4. Nếu A3 đổi thứ hạng chính thì ghi là giới hạn và báo cáo riêng các fold 2021–2022. *Giả định cài đặt cần xác nhận (P2):* A3 chỉ bỏ các gốc train có cửa sổ bắt đầu trước 01/04/2019; scaler và mô hình điền vẫn fit trên toàn bộ train của fold |
-| R5 | **Nợ đọc toàn văn bài thống kê** (DM 1995, HLN 1997, Quaedvlieg 2021, MCS 2011, Holm 1979, DropKAN 2024) | C (chưa đọc) | V | Hội đồng hỏi chi tiết (băng thông HAC, gộp fold, hướng một phía) | Đọc song song với lô 1–3 (bước 7). Danh sách đã có ở GĐ5 mục 13.5. Ưu tiên: HLN (công thức hiệu chỉnh đang dùng), Quaedvlieg (cơ sở cho việc gộp h1–30), Hansen et al. (tham số MCS). Người dùng tự tải bài qua Scopus bằng các query ở GĐ5 |
+| R5 | **Nợ đọc toàn văn bài thống kê** (DM 1995, HLN 1997, Quaedvlieg 2021, MCS 2011, Holm 1979, DropKAN 2024) | C (chưa đọc) | V | Hội đồng hỏi chi tiết (băng thông HAC, gộp fold, hướng một phía) | Đọc song song với lô 1–3 (bước 7). Danh sách đã có ở GĐ5 mục 13.5. Ưu tiên: HLN (công thức hiệu chỉnh đang dùng), Quaedvlieg (cơ sở cho việc gộp h1–30), Hansen et al. (tham số MCS). Người dùng tự tải bài qua Scopus bằng các query ở GĐ5 **Cập nhật 19/12:** hạ mức. Kết luận không phụ thuộc chi tiết cài DM, vì bootstrap hai tầng và MCS cho cùng kết luận. Chỉ đọc Diebold (2015, JBES) khi viết chương 4; các bài gốc chỉ cần đọc phần công thức để trích dẫn. Không trích dẫn bài chưa đọc |
 | R6 | Mô hình phân kỳ (Chebyshev, rollout loss) chi phối trung bình | V | V | Cột `diverged` | Quy tắc GĐ5 mục 6.4 (TB + trung vị seed, cắt ở 10 × Persistence khi kiểm định) |
 | R7 | Kết quả trên GPU khác pilot trên CPU | T | T | Lô 1 không qua điểm kiểm tra 1(b–c) | Đã đối chiếu ở `results/calib` (mục 1.3); toàn bộ thực nghiệm chính chạy trên một bản torch |
-| R8 | Thiết kế đã nhìn 3 fold test ở GĐ4 | Đã xảy ra | V | — | Báo cáo riêng 3 fold chưa dùng (GĐ5 mục 5) |
+| R8 | Thiết kế đã nhìn 3 fold test ở GĐ4 | Đã xảy ra | V | — | Báo cáo riêng 3 fold chưa dùng (GĐ5 mục 5) **Đã kiểm 19/12:** fold chưa dùng không cho kết quả tốt hơn fold đã dùng; C3, C5, C5b vững; C6 không vững (`results_tables.md` mục 6) |
 | R9 | Ridge vẫn tốt nhất | C | T | — | Đã chấp nhận ở GĐ5: báo cáo "thu hẹp khoảng cách còn X ± Y" |
-| R10 | Lỗi cài đặt trong mã mới (vmap, γ_h, A8) | T | C | Self-check, điểm kiểm tra 1(b–c) | Self-check đã qua; `calib` khớp pilot. Phép thử γ_h trên mô hình thật chưa có mốc so sánh: kiểm tra tính hợp lý ở bước 6 |
+| R10 | Lỗi cài đặt trong mã mới (vmap, γ_h, A8) | T | C | Self-check, điểm kiểm tra 1(b–c) | Self-check đã qua; `calib` khớp pilot. Phép thử γ_h trên mô hình thật chưa có mốc so sánh: kiểm tra tính hợp lý ở bước 6 **Đã giải quyết 19/12:** γ_h không có thông tin, đã thay bằng S_h (có self-check AR(1), AR(2)); phản thực tế tái lập đúng e^lin đã lưu |
 
 ---
 
@@ -442,3 +442,13 @@ Chi tiết trong `docs/results_tables.md`. Script: `pilots/p6_decomp.py` (self-c
   - Rời miền chỉ rõ ở Chebyshev.
 - **Phản thực tế chéo:** đổi Jacobian làm sai số tăng nhiều hơn đổi ε, cùng chiều với kết luận trên; nhưng tương tác lớn, nên không phân bổ cộng tính được.
 - **Cơ chế của phạt độ cong:** giảm S_h và EV. Điều này viết lại cách diễn giải "phạt độ cong vì kênh 3" của GĐ4–5 và cần ghi rõ ở chương 6.
+
+### Đóng GĐ6 (19/12/2026)
+**QUYẾT ĐỊNH (người dùng đồng ý): đóng băng thực nghiệm.** Không thêm mô hình, seed, kiểm định hay ablation. Bản chụp code và tài liệu: git `3e19eb4`, repo cục bộ. code_hash `edc29471841f` trùng với lô 6; 5 phiên bản code của lô 1–5 không còn lưu lại.
+
+Việc cuối của bước 6:
+- Kiểm tra xác nhận theo nhóm fold (`results_tables.md` mục 6): C3, C5, C5b và E1 vững; C4 cùng chiều; **C6 không vững** (chỉ có ý nghĩa ở nhóm fold chưa dùng). Diễn đạt C6: "ngang hoặc hơn", không viết "tốt hơn".
+- Bảng sai số theo đơn vị gốc (mục 9): đơn vị đo của từng biến **chưa được ghi**, cần bổ sung ở chương 3.
+- Mọi bảng cho chương 4–8 gom ở `docs/results_tables.md`.
+
+Việc còn lại: viết luận văn ở phiên riêng; đọc Diebold 2015 khi viết chương 4.
