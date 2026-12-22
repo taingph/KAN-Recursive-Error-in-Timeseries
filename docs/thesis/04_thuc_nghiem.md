@@ -29,9 +29,9 @@ Bảng 4.1. Mười ba chỉ tiêu nước thô (2017–2022, sau khi làm sạc
 Bốn đặc điểm của dữ liệu ảnh hưởng đến thiết kế thực nghiệm:
 
 - **Mùa.** Hai hài năm giải thích 35–47% phương sai của nhóm chỉ tiêu gắn với phù sa (độ đục, mangan, sắt, màu biểu kiến, SS), với đỉnh vào tháng 9–10. Với độ mặn và độ dẫn điện, tỷ lệ này là 13–22% và mức cao rơi vào mùa khô.
-- **Triều.** Sau khi trừ mùa, chu kỳ nửa tháng triều 14,765 ngày giải thích khoảng 13% phương sai của SS và mangan, 12% của độ dẫn điện. Hai chu kỳ giả để đối chứng (14,0 và 15,5 ngày) giải thích nhiều nhất 1%. Vì vậy pha triều được đưa vào đặc trưng lịch.
+- **Triều.** Khi lấy logarit và trừ trung bình trượt 31 ngày để chỉ còn dao động ngắn hạn, chu kỳ nửa tháng triều 14,765 ngày giải thích khoảng 13% phương sai còn lại của SS và mangan, 12% của độ dẫn điện. Hai chu kỳ giả để đối chứng (14,0 và 15,5 ngày) giải thích nhiều nhất 1%. Vì vậy pha triều được đưa vào đặc trưng lịch.
 - **Mức trung bình dịch theo năm.** Trong năm 2020, độ dẫn điện và độ mặn trung bình cao hơn giai đoạn trước đó hơn 1,7 độ lệch chuẩn. Trong năm 2022, pH nhà máy cao hơn 1,9 độ lệch chuẩn (Hình 4.1). Mô hình phải dự báo ở những mức mà tập huấn luyện ít gặp.
-- **Thay đổi cách đo.** Khoảng tháng 4/2019, cách làm tròn của độ mặn và NH~3~ ở trạm sông thay đổi rõ rệt, cho thấy cách đo hoặc cách ghi số đã đổi. Mốc này được suy ra từ dữ liệu; không có tài liệu xác nhận.
+- **Thay đổi cách đo.** Khoảng tháng 4/2019, cách làm tròn của độ mặn và NH~3~ ở trạm sông thay đổi rõ rệt, cho thấy cách đo hoặc cách ghi số đã đổi. Kiểu số cũ xuất hiện trở lại trong khoảng tháng 10/2021 đến tháng 3/2022, nên dữ liệu sau mốc này cũng không hoàn toàn đồng nhất. Mốc này được suy ra từ dữ liệu; không có tài liệu xác nhận.
 
 ![](figures/h4_1.png){width=14.8cm}
 
@@ -44,8 +44,8 @@ Hình 4.1. Ba chuỗi tiêu biểu: độ đục có mùa rõ, độ mặn có n
 Trước khi huấn luyện, dữ liệu đi qua bốn bước:
 
 1. **Đánh dấu ô không hợp lệ.** Giá trị 0 được coi là thiếu vì không có ý nghĩa vật lý với các chỉ tiêu này. Gai đơn ngày, tức một giá trị nhảy mạnh rồi trở lại ngay ngày sau, bị loại. Tổng cộng có 519 ô thiếu (1,85%): 458 ô trống sẵn, 42 giá trị 0 và 19 gai.
-2. **Điền ô thiếu chỉ bằng quá khứ và cùng ngày.** Mỗi biến được ước lượng bằng hồi quy theo 12 biến còn lại trong cùng ngày, cộng với phần dư quan sát được gần nhất trước đó. Hệ số hồi quy chỉ ước lượng trên tập huấn luyện. Nội suy tuyến tính hai phía chính xác hơn ở các khoảng trống ngắn, nhưng dùng giá trị tương lai: trong thử nghiệm, nó gây rò rỉ ở tới 21,4% số gốc kiểm tra của một giai đoạn.
-3. **Biến đổi thang đo.** Bảy biến lệch phải (độ mặn, NH~3~ sông, độ đục, hai loại màu, SS, độ dẫn điện) được lấy logarit. Mọi biến được đưa về đoạn $[-1,1]$ theo giá trị nhỏ nhất và lớn nhất của tập huấn luyện.
+2. **Điền ô thiếu chỉ bằng quá khứ và cùng ngày.** Mỗi biến được ước lượng bằng hồi quy theo 12 biến còn lại trong cùng ngày, cộng với phần dư quan sát được gần nhất trước đó. Hệ số hồi quy chỉ ước lượng trên tập huấn luyện. Nội suy tuyến tính hai phía chính xác hơn ở các khoảng trống ngắn, nhưng dùng giá trị tương lai: trong thử nghiệm, với cửa sổ 7 ngày, nó gây rò rỉ ở tới 21,4% số gốc kiểm tra của một giai đoạn.
+3. **Biến đổi thang đo.** Bảy biến lệch phải (độ mặn, NH~3~ sông, độ đục, hai loại màu, SS, độ dẫn điện) được lấy logarit. Mọi biến được đưa về đoạn $[-1;\,1]$ theo giá trị nhỏ nhất và lớn nhất của tập huấn luyện.
 4. **Loại ô đã điền khỏi phép tính sai số.** Ô được điền vẫn làm đầu vào nhưng không bao giờ làm đáp án khi đo sai số.
 
 ## 4.2 Giao thức thực nghiệm
@@ -58,7 +58,18 @@ Mô hình được đánh giá trên sáu giai đoạn kiểm tra nối tiếp, 
 Hình 4.2. Sáu fold: tập huấn luyện mở rộng dần, tập validation 12 tháng, giai đoạn kiểm tra nửa năm.
 :::
 
-*Chọn siêu tham số.* Mọi mô hình học dừng sớm và chọn siêu tham số theo cùng một tiêu chí: sai số dự báo đệ quy 30 bước trên tập validation. Sai số một bước không được dùng vì nó không phản ánh chất lượng khi chạy đệ quy. Siêu tham số được chọn riêng cho từng fold; tập kiểm tra không tham gia vào bất kỳ lựa chọn nào của fold đó. Với phạt độ cong, $\lambda=30$ được chọn ở hai fold (2020H1 và 2022H2) và $\lambda=10$ ở bốn fold còn lại.
+*Chọn siêu tham số.* Mọi mô hình học dừng sớm và chọn siêu tham số theo cùng một tiêu chí: sai số dự báo đệ quy 30 bước trên tập validation. Sai số một bước không được dùng vì nó không phản ánh chất lượng khi chạy đệ quy. Siêu tham số được chọn riêng cho từng fold; tập kiểm tra không tham gia vào việc chọn siêu tham số của fold đó. Các quyết định thiết kế chung thì có dựa vào ba fold đã nhìn (mục 4.6.2). Mức được chọn như sau:
+
+- KAN + phạt: $\lambda=30$ ở 2020H1 và 2022H2, $\lambda=10$ ở bốn fold còn lại.
+- MLP + wd: 0,01 ở 2020H1 và 0,001 ở năm fold còn lại.
+- KAN + L2: 0,03 ở 2020H1, 0,01 ở ba fold tiếp theo, 0,003 ở hai fold năm 2022.
+- KAN + L1.5: 0,003 ở ba fold đầu, 0,001 ở ba fold sau. KAN + dropout: 0,5 ở bốn fold đầu, 0,3 ở hai fold sau.
+
+Nhiều mức được chọn nằm ở biên của lưới, kể cả $\lambda=30$. Với L2, mức 0,001 đã được chạy thêm và không fold nào chọn; các biên khác chưa được mở rộng.
+
+*Khối lượng tính toán.* Thực nghiệm gồm 1 672 lần chạy, tính cả lưới siêu tham số và ablation. Một lần chạy bị coi là *phân kỳ* nếu RMSE ở một chân trời nào đó vượt 10 lần RMSE của Persistence. Có 8 lần như vậy: 1 của KAN gốc, 3 của MLP gốc và 4 của KAN Chebyshev. Các lần này được giữ trong bảng RMSE và ghi rõ, vì phân kỳ là một hành vi thật của mô hình. Chúng bị loại khỏi phép phân rã ở cả năm kênh, nên các số ở mục 4.4 mô tả những lần chạy không phân kỳ. Trong kiểm định, mất mát của các cấu hình có lần phân kỳ được chặn ở 10 lần mất mát của Persistence, để vài giá trị cực lớn không quyết định kết quả.
+
+*Những phần được thêm sau khi đã xem kết quả.* Gồm: seed 5–9 cho KAN gốc và MLP (300 lần chạy); mức L2 0,001 (30 lần chạy); độ nhạy $S_h$, thay cho thước đo lan truyền dự kiến ban đầu; phép kiểm tra bằng loss tương đối; phân tích mức phi tuyến ở mục 4.5.3; và phép tính lại khi bỏ độ dẫn điện ở mục 4.5.1.
 
 ::: {custom-style="Bang"}
 Bảng 4.2. Cấu hình huấn luyện
@@ -74,11 +85,9 @@ Bảng 4.2. Cấu hình huấn luyện
 | Weight decay mặc định | $10^{-4}$ |
 | Số seed mỗi fold | KAN gốc và MLP: 10. Mô hình học khác: 5. Mô hình tất định: 1 |
 
-*Khối lượng tính toán.* Thực nghiệm gồm 1 672 lần chạy, tính cả lưới siêu tham số và ablation. Một lần chạy bị coi là *phân kỳ* nếu RMSE ở một chân trời nào đó vượt 10 lần RMSE của Persistence. Có 8 lần như vậy: 1 của KAN gốc, 3 của MLP gốc và 4 của KAN Chebyshev. Các lần này được giữ trong bảng RMSE và ghi rõ, vì phân kỳ là một hành vi thật của mô hình. Chúng bị loại khỏi phép phân rã kênh 1–3 và kênh 5. Trong kiểm định, mất mát của các cấu hình có lần phân kỳ được chặn ở 10 lần mất mát của Persistence, để vài giá trị cực lớn không quyết định kết quả.
-
 ## 4.3 Độ chính xác tổng thể
 
-Bảng 4.3 cho RMSE chuẩn hóa của các mô hình. Ba nhận xét chính như sau.
+Bảng 4.3 cho RMSE chuẩn hóa của các mô hình; số in đậm là giá trị thấp nhất của mỗi cột. Ba nhận xét chính như sau.
 
 ::: {custom-style="Bang"}
 Bảng 4.3. RMSE chuẩn hóa, trung bình 13 biến, trung bình seed và 6 fold (thấp hơn là tốt hơn)
@@ -106,16 +115,17 @@ Bảng 4.3. RMSE chuẩn hóa, trung bình 13 biến, trung bình seed và 6 fol
 | KAN Chebyshev | 0,525 | 1,140 | 1,436 | 24,162 | 4,872 | 4/30 |
 | **MIMO** | | | | | | |
 | KAN + phạt | 0,521 | 0,920 | 0,910 | **0,959** | 0,916 | 0/30 |
-| Ridge | 0,482 | 0,861 | 0,932 | 1,100 | 0,938 | 0/6 |
+| Ridge | **0,482** | 0,861 | 0,932 | 1,100 | 0,938 | 0/6 |
 | MLP + wd | 0,501 | 0,923 | 0,928 | 1,021 | 0,939 | 0/60 |
+| MLP gốc | 0,528 | 0,946 | 0,948 | 1,047 | 0,961 | 0/60 |
 | KAN gốc | 0,522 | 0,958 | 0,961 | 1,026 | 0,965 | 0/60 |
 | KAN RBF | 0,520 | 0,982 | 0,959 | 1,042 | 0,980 | 0/30 |
 
-**Thứ nhất, sai số một bước gần nhau, sai số nhiều bước thì không.** Ở $h=1$, trừ mô hình lặp 15 ngày, mọi mô hình nằm trong khoảng 0,482–0,525. Ở $h=30$, KAN gốc đã lên 1,963, gấp đôi Ridge. Các giá trị rất lớn của MLP gốc và Chebyshev ở $h=30$ do vài lần phân kỳ gây ra; tính theo trung vị seed, TB 1–30 của hai mô hình là 1,364 và 1,729, còn của KAN gốc là 1,171. Hình 4.3 cho thấy các đường tách nhau ngay từ tuần đầu tiên.
+**Thứ nhất, sai số một bước gần nhau, sai số nhiều bước thì không.** Ở $h=1$, trừ mô hình lặp 15 ngày, mọi mô hình nằm trong khoảng 0,482–0,525. Ở $h=30$, KAN gốc đã lên 1,963, gấp đôi Ridge (tính theo trung vị seed là 1,50, tức khoảng 1,5 lần). Các giá trị rất lớn của MLP gốc và Chebyshev ở $h=30$ do vài lần phân kỳ gây ra; tính theo trung vị seed, TB 1–30 của hai mô hình là 1,364 và 1,729, còn của KAN gốc là 1,171. Hình 4.3 cho thấy các đường tách nhau ngay từ tuần đầu tiên.
 
-**Thứ hai, chạy đệ quy không phải lúc nào cũng bất lợi.** Với Ridge và MLP + wd, bản đệ quy có TB 1–30 thấp hơn bản MIMO (0,880 so với 0,938; 0,894 so với 0,939). Với KAN + phạt, hai bản gần bằng nhau (0,914 và 0,916). Chỉ KAN không được điều chuẩn đủ mới thiệt nhiều khi chạy đệ quy: KAN gốc 1,261 so với 0,965, KAN RBF 1,156 so với 0,980.
+**Thứ hai, chạy đệ quy không phải lúc nào cũng bất lợi.** Với Ridge và MLP + wd, bản đệ quy có TB 1–30 thấp hơn bản MIMO (0,880 so với 0,938; 0,894 so với 0,939). Với KAN + phạt, hai bản gần bằng nhau (0,914 và 0,916). Các mạng chưa được điều chuẩn đủ mới thiệt nhiều khi chạy đệ quy: KAN gốc 1,261 so với 0,965, KAN RBF 1,156 so với 0,980, MLP gốc 3,569 (trung vị seed 1,364) so với 0,961.
 
-**Thứ ba, mô hình đơn giản rất khó bị vượt.** Ridge có TB 1–30 thấp nhất. KAN + phạt kém Ridge một chút: $\Delta\mathrm{RMSE}=+0{,}026$, khoảng tin cậy (+0,001; +0,052).
+**Thứ ba, mô hình đơn giản rất khó bị vượt.** Ridge có TB 1–30 thấp nhất. KAN + phạt kém Ridge một chút: $\Delta\mathrm{RMSE}=+0{,}026$ ở cả hai mốc, và hai khoảng tin cậy đều không chứa 0 (Bảng 4.6).
 
 ![](figures/h4_3.png){width=14cm}
 
@@ -139,23 +149,25 @@ Bảng 4.4. RMSE chuẩn hóa TB 1–30 theo fold (dự báo đệ quy)
 | Persistence | 1,271 | 1,019 | 1,067 | 0,917 | 0,794 | 0,915 |
 | KAN gốc | 2,590 | 1,111 | 1,092 | 0,922 | 0,841 | 1,013 |
 
-**Tập mô hình tin cậy.** Thủ tục MCS được chạy trên 21 cấu hình (không gồm MLP gốc). Ở TB 1–30, mười cấu hình được giữ: sáu mô hình đệ quy Ridge, MLP + wd, KAN + phạt, GRU, VAR, KAN + L2, mô hình lặp 15 ngày, và ba bản MIMO của Ridge, MLP + wd, KAN + phạt. Mọi KAN đệ quy chưa điều chuẩn đều bị loại, cùng với KAN + rollout loss, KAN + L1.5, KAN + dropout, hai bản MIMO của KAN chưa điều chuẩn, Persistence và Persistence + lịch. Dữ liệu vì vậy chưa đủ để nói ai tốt nhất trong nhóm dẫn đầu.
+**Tập mô hình tin cậy.** Thủ tục MCS được chạy trên 21 cấu hình (không gồm MLP gốc). Ở TB 1–30, mười cấu hình được giữ: sáu mô hình đệ quy Ridge, MLP + wd, KAN + phạt, GRU, VAR, KAN + L2, mô hình lặp 15 ngày, và ba bản MIMO của Ridge, MLP + wd, KAN + phạt. Mọi KAN đệ quy chưa điều chuẩn đều bị loại, cùng với KAN + rollout loss, KAN + L1.5, KAN + dropout, hai bản MIMO của KAN chưa điều chuẩn, Persistence và Persistence + lịch. Dữ liệu vì vậy chưa đủ để nói ai tốt nhất trong nhóm dẫn đầu. MCS so nhiều mô hình cùng lúc nên thận trọng hơn so sánh từng cặp; do đó KAN + phạt vẫn ở trong tập dù kém Ridge khi so riêng hai mô hình. Ở $h=14$, tập giữ lại rộng hơn, 16 cấu hình, gồm cả Persistence.
 
 Khi lặp lại với loss tương đối, 16 cấu hình được giữ, trong đó có cả Persistence. Năm cấu hình bị loại ở cả hai thước đo là KAN gốc, KAN RBF, KAN Chebyshev, KAN B-spline trên $\tanh$ và KAN + rollout loss. Đây là phần vững nhất của kết quả MCS.
 
-**So KAN + phạt với MLP + wd cần thận trọng.** Theo Bảng 4.3, MLP + wd tốt hơn (0,894 so với 0,914). Theo thước đo (3.10), dấu đảo lại: $\Delta\mathrm{RMSE}=-0{,}032$ (−0,064; −0,002), và nếu bỏ fold 2020H1 thì chỉ còn −0,002. Theo loss tương đối, MLP + wd tốt hơn rõ: +0,093 (+0,061; +0,130). Vì ba cách tính cho ba câu trả lời, luận văn không kết luận KAN + phạt hơn MLP.
+**So KAN + phạt với MLP + wd cần thận trọng.** Theo Bảng 4.3, MLP + wd tốt hơn (0,894 so với 0,914). Theo thước đo (3.10), dấu đảo lại: $\Delta\mathrm{RMSE}=-0{,}029$ (−0,060; +0,002), nhưng khoảng tin cậy chứa 0 và nếu bỏ fold 2020H1 thì chênh lệch chỉ còn +0,001. Theo loss tương đối, MLP + wd tốt hơn rõ: +0,095 (+0,065; +0,130). Vì các cách tính cho câu trả lời khác nhau, luận văn không kết luận KAN + phạt hơn MLP.
 
 ## 4.4 Phân rã sai số
 
-### 4.4.1 Phần sai thêm nằm ở lan truyền
+### 4.4.1 Phần sai thêm xuất hiện khi dùng lại dự báo
 
-Bảng 4.5 phân rã MSE theo Chương 3. Các số được tính trên dữ liệu đã chuẩn hóa về $[-1,1]$ rồi nhân 100, nên không so trực tiếp được với RMSE ở Bảng 4.3. Riêng kênh 4 được tính trên seed 0–4 cho mọi mô hình học.
+Bảng 4.5 phân rã MSE theo Chương 3. Các số được tính trên dữ liệu đã chuẩn hóa về $[-1;\,1]$ rồi nhân 100, nên không so trực tiếp được với RMSE ở Bảng 4.3. Riêng kênh 4 được tính trên seed 0–4 cho mọi mô hình học.
+
+KAN gốc có MSE cao hơn MLP + wd 7,47 đơn vị (15,47 so với 8,00). Trong đó sai số một bước chỉ góp 0,36 đơn vị, tức 4,8%; phần còn lại, 95,2%, nằm ở lan truyền ròng. So với Ridge, tỷ lệ cũng tương tự: chênh 7,78 đơn vị, trong đó 0,36 ở sai số một bước. Nói cách khác, ở từng bước KAN gốc chỉ kém MLP + wd khoảng 14% (2,93 so với 2,57); phần lớn chênh lệch xuất hiện khi dự báo được đưa trở lại đầu vào. Đây là cách chia sai số, chưa phải bằng chứng nhân quả, vì lan truyền ròng gồm cả hậu quả cộng dồn của các sai số một bước (mục 3.3.1).
 
 ::: {custom-style="Bang"}
 Bảng 4.5. Phân rã sai số đệ quy, TB 1–30 (các cột MSE nhân 100)
 :::
 
-| Mô hình | $\mathrm{MSE}(e)$ | Kênh 1: $\mathrm{MSE}(\varepsilon)$ | Kênh 2: $P_h$ | Kênh 2: $S_h$ | Kênh 3: $\mathrm{MSE}(q)$ | Kênh 4: $\mathrm{EV}$ | Kênh 5: láng giềng ($h=30$) |
+| Mô hình | $\mathrm{MSE}(e)$ | Kênh 1: $\mathrm{MSE}(\varepsilon)$ | Kênh 2: $P_h$ | Kênh 2: $S_h$ | Kênh 3: $\mathrm{MSE}(q)$ | Kênh 4: $\mathrm{EV}$ | Kênh 5: tỷ số láng giềng ($h=30$) |
 |:-----|---:|---:|---:|---:|---:|---:|---:|
 | Ridge | 7,69 | 2,57 | 5,13 | 0,12 | 0 | – | 0,69 |
 | MLP + wd | 8,00 | 2,57 | 5,43 | 0,20 | 0,003 | 0,17 | 0,78 |
@@ -169,7 +181,7 @@ Bảng 4.5. Phân rã sai số đệ quy, TB 1–30 (các cột MSE nhân 100)
 | KAN + dropout | 10,19 | 2,81 | 7,38 | 0,25 | 0,079 | 1,38 | 0,94 |
 | KAN + rollout loss | 12,29 | 3,10 | 9,19 | 0,25 | 0,078 | 3,47 | 0,90 |
 
-KAN gốc có MSE cao hơn MLP + wd 7,47 đơn vị (15,47 so với 8,00). Trong đó sai số một bước chỉ góp 0,36 đơn vị, tức 4,8%; phần còn lại, 95,2%, nằm ở lan truyền ròng. Nói cách khác, KAN gốc không kém nhiều ở từng bước; nó kém vì sai số cũ tiếp tục gây sai số mới. Hình 4.4 cho thấy phần sai số một bước gần như phẳng theo $h$ ở cả ba mô hình, còn phần lan truyền của KAN gốc tăng gần như liên tục đến ngày 30.
+Hình 4.4 cho thấy phần sai số một bước gần như phẳng theo $h$ ở cả ba mô hình, còn phần lan truyền của KAN gốc tăng gần như liên tục đến ngày 30.
 
 ![](figures/h4_4.png){width=15.3cm}
 
@@ -177,9 +189,9 @@ KAN gốc có MSE cao hơn MLP + wd 7,47 đơn vị (15,47 so với 8,00). Trong
 Hình 4.4. Phân rã MSE theo chân trời dự báo. Phần xanh là sai số một bước, phần cam là lan truyền ròng. Các lần phân kỳ đã bị loại.
 :::
 
-### 4.4.2 Bốn kênh còn lại
+### 4.4.2 Độ nhạy và các kênh còn lại
 
-**Độ nhạy.** Độ nhạy của Ridge giảm từ 0,22 ở ngày đầu xuống 0,09 ở ngày 30: ảnh hưởng của một sai lệch ban đầu nhạt dần. Độ nhạy của KAN gốc giảm nhẹ rồi tăng lên 0,30, của Chebyshev tăng lên 0,36 (Hình 4.5). Trong sáu mô hình của Hình 4.5, mô hình có độ nhạy cao hơn cũng có RMSE TB 1–30 lớn hơn. MLP gốc là ngoại lệ đáng chú ý: $S_h$ của nó thấp (0,18) nhưng lan truyền ròng lớn. Độ nhạy vì vậy giúp giải thích sai khác giữa các KAN, chưa phải lời giải thích chung cho mọi mạng.
+**Độ nhạy.** Độ nhạy của Ridge giảm từ 0,22 ở ngày đầu xuống 0,09 ở ngày 30: ảnh hưởng của một sai lệch ban đầu nhạt dần. Độ nhạy của KAN gốc giảm nhẹ rồi tăng lên 0,30, của Chebyshev tăng lên 0,36 (Hình 4.5). Hai mô hình này vượt mốc 0,26 của Persistence ở những ngày cuối, tức là khuếch đại sai lệch; bốn mô hình còn lại trong hình nằm dưới mốc. Trong sáu mô hình của Hình 4.5, mô hình có độ nhạy cao hơn cũng có RMSE TB 1–30 lớn hơn. MLP gốc là ngoại lệ đáng chú ý: $S_h$ của nó thấp (0,18) nhưng lan truyền ròng lớn. Độ nhạy vì vậy giúp giải thích sai khác giữa các KAN, chưa phải lời giải thích chung cho mọi mạng.
 
 ![](figures/h4_5.png){width=13.8cm}
 
@@ -187,9 +199,9 @@ Hình 4.4. Phân rã MSE theo chân trời dự báo. Phần xanh là sai số m
 Hình 4.5. Độ nhạy của dự báo theo cửa sổ đầu vào, ở từng chân trời (trung vị theo seed rồi theo fold; Bảng 4.5 dùng trung bình).
 :::
 
-**Độ cong.** $\mathrm{MSE}(q)$ không vượt quá 1,25% MSE tổng ở bất kỳ mô hình nào. Giả thuyết ban đầu, rằng độ cong của KAN trực tiếp biến nhiễu thành thiên lệch, không được dữ liệu ủng hộ.
+**Độ cong.** Ở TB 1–30, $\mathrm{MSE}(q)$ không vượt quá 1,25% MSE tổng ở bất kỳ mô hình nào: tại từng bước, phần đóng góp trực tiếp của độ cong rất nhỏ. Xét cộng dồn qua 30 bước, phi tuyến có ảnh hưởng lớn nhưng theo hướng ngược lại. MSE thật của KAN gốc *thấp hơn* MSE của chuỗi lan truyền tuyến tính 10,28 đơn vị (khoảng tin cậy 7,51 đến 13,36); với KAN + phạt, khoảng cách này là 0,47. Nghĩa là phi tuyến kìm bớt sai số, còn phần làm sai số tăng là đạo hàm bậc nhất. Giả thuyết ban đầu, rằng độ cong của KAN trực tiếp biến nhiễu thành thiên lệch, không được dữ liệu ủng hộ. Các tích chéo giữa ba kênh chưa được đo riêng.
 
-**Phương sai giữa các lần huấn luyện.** Với KAN gốc, $\mathrm{EV}$ chiếm trung bình 35% sai số. Với KAN + phạt, tỷ lệ này là 10%; với MLP + wd là 2%. Cùng dữ liệu và cùng cấu hình, chỉ đổi seed đã cho các dự báo KAN gốc khác nhau đáng kể.
+**Phương sai giữa các lần huấn luyện.** Với KAN gốc, $\mathrm{EV}$ chiếm 35% sai số (tỷ lệ tính trong từng fold rồi lấy trung bình). Với KAN + phạt, tỷ lệ này là 10%; với MLP + wd là 2%. Cùng dữ liệu và cùng cấu hình, chỉ đổi seed đã cho các dự báo KAN gốc khác nhau đáng kể.
 
 **Rời miền.** Ở $h=30$, chỉ Chebyshev (1,39), RBF (1,13) và KAN gốc (1,05) có tỷ số láng giềng lớn hơn 1. Tỷ lệ ô thưa cho cùng bức tranh: 4,3% với dữ liệu thật, 5,7% với KAN gốc, 12,9% với Chebyshev, 2,7% với KAN + phạt. Rời miền rõ rệt chỉ xảy ra ở Chebyshev, mô hình có sai số lớn nhất.
 
@@ -199,28 +211,31 @@ Hình 4.5. Độ nhạy của dự báo theo cửa sổ đầu vào, ở từng 
 
 So với MLP + wd, KAN gốc mất thêm nhiều hơn khi chuyển từ MIMO sang đệ quy. Hiệu của hai phần mất thêm, tính bằng MSE chuẩn hóa ở TB 1–30, là +1,03 (+0,58; +1,66). Nhưng phép so này không cân bằng: MLP + wd đã được chọn weight decay, còn KAN gốc thì chưa.
 
-Khi so với MLP gốc, có cùng weight decay $10^{-4}$, hiệu đó là −0,06 (−0,71; +0,61), tức không phân định được. Bảng 4.5 cũng cho thấy hai mô hình gần như trùng nhau ở tổng, kênh 1 và kênh 2. Kết luận phù hợp với dữ liệu là: sai số tích lũy lớn là vấn đề của *mạng nơ-ron chưa được điều chuẩn đủ* trên tập dữ liệu nhỏ này. Luận văn không có bằng chứng cho thấy đó là điểm yếu riêng của KAN.
+Khi so với MLP gốc, có cùng weight decay $10^{-4}$, hiệu đó là −0,06 (−0,71; +0,61), tức không phân định được. Bảng 4.5 cũng cho thấy hai mô hình gần như trùng nhau ở tổng, kênh 1 và lan truyền ròng, dù KAN gốc có độ nhạy và $\mathrm{EV}$ cao hơn. Kết luận phù hợp với dữ liệu là: sai số tích lũy lớn xuất hiện ở *cả KAN lẫn MLP khi chưa được điều chuẩn đủ* trên tập dữ liệu nhỏ này. Luận văn không có bằng chứng cho thấy đó là điểm yếu riêng của KAN. Đó cũng không phải đặc điểm của mọi mạng nơ-ron: GRU chỉ dùng weight decay mặc định mà vẫn đạt 0,919 và không phân kỳ lần nào. GRU không nằm trong phép phân rã nên lý do chưa rõ.
 
-Phản thực tế chéo cho bằng chứng phụ. Ghép sai số một bước của MLP + wd với Jacobian của KAN gốc làm MSE lan truyền tuyến tính (trung vị) tăng từ 7,5 lên 24,1. Ngược lại, giữ Jacobian của MLP và thay sai số một bước của KAN chỉ làm MSE tăng lên 10,4. Theo trung vị, cách lan truyền quan trọng hơn sai số một bước. Tuy nhiên theo trung bình, hai con số gần nhau hơn nhiều (32,5 và 27,1, so với mức gốc 8,1), do vài lần chạy có giá trị rất lớn. Kết quả này vì vậy không được dùng làm bằng chứng chính.
+Phản thực tế chéo cho bằng chứng phụ. Ghép sai số một bước của MLP + wd với Jacobian của KAN gốc làm MSE lan truyền tuyến tính (trung vị) tăng từ 7,5 lên 24,1. Ngược lại, giữ Jacobian của MLP và thay sai số một bước của KAN chỉ làm MSE tăng lên 10,4. Phép ghép với MLP gốc cho cùng chiều: thay Jacobian của nó bằng Jacobian của KAN gốc làm trung vị tăng từ 10,1 lên 81,7. Theo trung vị, cách lan truyền quan trọng hơn sai số một bước. Tuy nhiên theo trung bình, hai con số gần nhau hơn nhiều (32,5 và 27,1, so với mức gốc 8,1), do vài lần chạy có giá trị rất lớn. Kết quả này vì vậy không được dùng làm bằng chứng chính.
 
 ## 4.5 Hiệu quả của phạt độ cong
 
 ### 4.5.1 So với KAN gốc và các đối chứng
 
-Bảng 4.6 và Hình 4.6 cho kết quả của các so sánh ở TB 1–30. Bốn dòng đầu thuộc nhóm so sánh chốt trước; so sánh thứ năm, với ensemble, được trình bày ở mục 4.5.2. Hai dòng cuối là so sánh thăm dò.
+Bảng 4.6 cho đủ năm so sánh chốt trước ở cả hai mốc, cùng hai so sánh thăm dò ở hai dòng cuối. Hình 4.6 vẽ các khoảng tin cậy.
 
 ::: {custom-style="Bang"}
-Bảng 4.6. $\Delta\mathrm{RMSE}$ của KAN + phạt so với từng đối chứng, TB 1–30 (âm: phạt tốt hơn)
+Bảng 4.6. $\Delta\mathrm{RMSE}$ của KAN + phạt so với từng đối chứng (âm: phạt tốt hơn), kèm KTC 95% và $p$ sau Holm
 :::
 
-| Đối chứng | Thước đo chính (KTC 95%) | $p$ sau Holm | Loss tương đối (KTC 95%) |
-|:-----|:------|:---|:------|
-| KAN gốc | −0,336 (−0,449; −0,233) | < 0,0001 | −0,379 (−0,450; −0,314) |
-| KAN + L2 | −0,061 (−0,098; −0,026) | 0,008 | +0,023 (−0,017; +0,065) |
-| KAN + L1.5 | −0,107 (−0,148; −0,069) | < 0,0001 | −0,005 (−0,043; +0,039) |
-| KAN + dropout | −0,083 (−0,116; −0,052) | < 0,0001 | −0,148 (−0,242; −0,070) |
-| Ridge | +0,026 (+0,001; +0,052) | – | +0,031 (−0,005; +0,073) |
-| KAN + phạt MIMO | −0,031 (−0,066; +0,001) | – | +0,055 (+0,021; +0,093) |
+| Đối chứng | TB 1–30, thước đo chính | $p$ | $h=14$, thước đo chính | $p$ | TB 1–30, loss tương đối |
+|:----|:-----|:---|:-----|:---|:-----|
+| KAN gốc | −0,336 (−0,449; −0,233) | < 0,0001 | −0,237 (−0,319; −0,165) | < 0,0001 | −0,379 (−0,450; −0,314) |
+| KAN + L2 | −0,061 (−0,098; −0,026) | 0,008 | +0,002 (−0,029; +0,032) | 0,93 | +0,023 (−0,017; +0,065) |
+| KAN + L1.5 | −0,107 (−0,148; −0,069) | < 0,0001 | −0,034 (−0,069; +0,003) | 0,87 | −0,005 (−0,043; +0,039) |
+| KAN + dropout | −0,083 (−0,116; −0,052) | < 0,0001 | −0,028 (−0,064; +0,005) | 0,55 | −0,148 (−0,242; −0,070) |
+| Ensemble 5 KAN gốc | phạt tốt hơn (không có KTC) | 0,002 | không phân định (không có KTC) | 0,93 | – |
+| Ridge | +0,026 (+0,001; +0,052) | – | +0,026 (+0,004; +0,056) | – | +0,031 (−0,005; +0,073) |
+| KAN + phạt MIMO | −0,031 (−0,066; +0,001) | – | +0,015 (−0,020; +0,050) | – | +0,055 (+0,021; +0,093) |
+
+Bốn giá trị $p$ đầu là một phía, giá trị của ensemble là hai phía. Ensemble chỉ có một dự báo cho mỗi fold nên không tính được khoảng tin cậy theo seed.
 
 ![](figures/h4_6.png){width=15.3cm}
 
@@ -228,23 +243,23 @@ Bảng 4.6. $\Delta\mathrm{RMSE}$ của KAN + phạt so với từng đối ch�
 Hình 4.6. $\Delta\mathrm{RMSE}$ và khoảng tin cậy 95% theo hai cách gộp sai số giữa các biến. Điểm nằm bên trái vạch 0 nghĩa là KAN + phạt tốt hơn đối chứng.
 :::
 
-*Kết luận vững.* Phạt độ cong tốt hơn KAN gốc theo cả hai thước đo, ở cả $h=14$ lẫn TB 1–30. RMSE trong Bảng 4.3 giảm từ 1,261 xuống 0,914. Phạt cũng tốt hơn dropout ở TB 1–30 theo cả hai thước đo.
+*Kết luận vững.* Phạt độ cong tốt hơn KAN gốc theo cả hai thước đo, ở cả $h=14$ lẫn TB 1–30. RMSE trong Bảng 4.3 giảm từ 1,261 xuống 0,914. *Chiều* của kết quả vững, còn *độ lớn* phụ thuộc fold 2020H1 và các seed kém: bỏ fold này, RMSE giảm từ 0,996 xuống 0,829; tính theo trung vị seed, từ 1,171 xuống 0,916. Phạt cũng tốt hơn dropout ở TB 1–30 theo cả hai thước đo.
 
-*Kết luận có điều kiện.* Phạt hơn L2 và L1.5 ở TB 1–30 chỉ theo thước đo chính; theo loss tương đối thì không phân định được. Ở $h=14$, theo thước đo chính, phạt không khác L2 ($\Delta\mathrm{RMSE}=+0{,}002$), L1.5 (−0,034) và dropout (−0,028) một cách có ý nghĩa; theo loss tương đối, L2 còn tốt hơn phạt (+0,046; khoảng tin cậy +0,014 đến +0,082).
+*Kết luận có điều kiện.* Phạt hơn L2 và L1.5 ở TB 1–30 chỉ theo thước đo chính. Theo loss tương đối, khoảng tin cậy của $\Delta\mathrm{RMSE}$ chứa 0, và với L2 thì thống kê DM còn nghiêng về phía L2 ($z=+3{,}37$). Ở $h=14$, theo thước đo chính, phạt không khác L2, L1.5 và dropout một cách có ý nghĩa; theo loss tương đối, L2 còn tốt hơn phạt (+0,046; khoảng tin cậy +0,014 đến +0,082).
 
-Khác biệt giữa hai thước đo đến từ một số ít biến. Trong ba cấu hình KAN gốc, KAN + L2 và KAN + phạt, phạt tốt nhất ở 9 trong 13 biến, L2 tốt nhất ở 4 biến: pH, độ mặn và NH~3~ của trạm sông, cùng pH nhà máy. Chênh lệch lớn nhất là ở pH sông (0,39 so với 0,31). Đây là biến mà Persistence rất chính xác, nên loss tương đối phạt nặng mọi sai lệch. Ngược lại, phạt hơn L2 nhiều ở độ dẫn điện (1,47 so với 1,71), biến có sai số lớn nên chi phối thước đo chính.
+Khác biệt giữa hai thước đo đến từ một số ít biến. Tính theo trung vị seed, trong ba cấu hình KAN gốc, KAN + L2 và KAN + phạt, phạt tốt nhất ở 9 trong 13 biến, L2 tốt nhất ở 4 biến: pH, độ mặn và NH~3~ của trạm sông, cùng pH nhà máy. Chênh lệch lớn nhất là ở pH sông (0,39 so với 0,31). Đây là biến mà Persistence rất chính xác, nên loss tương đối phạt nặng mọi sai lệch. Ngược lại, phạt hơn L2 nhiều ở độ dẫn điện (1,47 so với 1,71), biến có sai số lớn nên chi phối thước đo chính. Để kiểm tra mức phụ thuộc này, các so sánh ở TB 1–30 được tính lại trên 12 biến còn lại, theo thước đo chính. Đây là phân tích bổ sung sau khi có kết quả. Phạt vẫn hơn KAN gốc rõ rệt (−0,284; khoảng tin cậy −0,369 đến −0,212), hơn L1.5 (−0,044; −0,076 đến −0,010) và hơn dropout (−0,057; −0,100 đến −0,020). Nhưng ưu thế so với L2 không còn: −0,004 (−0,036; +0,027). Khi đó phạt cũng kém MLP + wd (+0,026; +0,006 đến +0,050) và kém Ridge (+0,034; +0,004 đến +0,066). Ưu thế so với L2 theo thước đo chính vì vậy đến từ độ dẫn điện, không phải ưu thế đều trên mọi biến.
 
 ### 4.5.2 So với ensemble và rollout loss
 
-*Ensemble.* Lấy trung bình dự báo của 5 KAN gốc loại được phần lớn $\mathrm{EV}$. So với ensemble này, một mô hình KAN + phạt có mất mát thấp hơn ở TB 1–30 ($p$ sau Holm bằng 0,002) và không khác có ý nghĩa ở $h=14$. Nhưng ưu thế đến hoàn toàn từ fold 2020H1; bỏ fold này thì $p=0{,}94$. Kết luận thận trọng là một mô hình có phạt *ngang hoặc hơn* ensemble 5 mô hình, với chi phí dự báo bằng một phần năm.
+*Ensemble.* Lấy trung bình dự báo của 5 KAN gốc loại được phần lớn $\mathrm{EV}$. So với ensemble này, một mô hình KAN + phạt có mất mát thấp hơn ở TB 1–30 và không khác có ý nghĩa ở $h=14$ (Bảng 4.6). Nhưng ưu thế đến hoàn toàn từ fold 2020H1; bỏ fold này thì $p=0{,}94$. Kết quả cũng phụ thuộc số thành viên: so với ensemble 10 seed, một so sánh thêm sau, phạt nhỉnh hơn ở TB 1–30 còn ensemble nhỉnh hơn ở $h=14$ ($p$ chưa hiệu chỉnh 0,017 và 0,04). Kết luận thận trọng là một mô hình có phạt *ngang hoặc hơn* ensemble 5 mô hình, với chi phí dự báo bằng một phần năm.
 
-*Rollout loss.* Huấn luyện trên 14 bước đệ quy giảm TB 1–30 từ 1,261 xuống 1,106, ít hơn mọi cách điều chuẩn trọng số đã thử. Kết quả phù hợp với dự đoán rút ra từ Somalwar và cộng sự [@somalwar]: huấn luyện nhiều bước không chắc sẽ giúp khi vấn đề nằm ở phương sai ước lượng hơn là ở dạng mô hình.
+*Rollout loss.* Huấn luyện trên 14 bước đệ quy cho TB 1–30 là 1,106, so với 1,400 của KAN gốc trên cùng seed 0–4 (1,261 với 10 seed). Mức giảm này ít hơn mọi cách điều chuẩn trọng số đã thử. Kết quả phù hợp với dự đoán rút ra từ Somalwar và cộng sự [@somalwar]: huấn luyện nhiều bước không chắc sẽ giúp khi vấn đề nằm ở phương sai hơn là ở dạng mô hình. Đây là suy luận của luận văn, không phải kết quả của bài báo đó.
 
 ### 4.5.3 Phạt tác động qua kênh nào?
 
 So hai dòng KAN gốc và KAN + phạt trong Bảng 4.5, MSE giảm 7,03 đơn vị. Khoảng 96% phần giảm nằm ở lan truyền ròng (từ 12,54 xuống 5,82); sai số một bước chỉ giảm từ 2,93 xuống 2,62. Độ nhạy $S_h$ giảm từ 0,27 xuống 0,22 và $\mathrm{EV}$ giảm từ 6,38 xuống 0,97.
 
-Sau khi có kết quả, một phân tích bổ sung được làm trên các mô hình đã lưu để xem KAN + phạt đã trở thành loại hàm gì. Với mỗi mô hình, phần thay đổi $g_\theta$ được xấp xỉ bằng một hàm tuyến tính của đầu vào, khớp trên tập huấn luyện. Phần phương sai mà hàm tuyến tính *không* giải thích được đo mức phi tuyến của mô hình. Theo trung vị của 30 lần chạy, tỷ lệ này trên tập huấn luyện là 21,8% với KAN gốc, 15,7% với KAN + L2, 1,0% với MLP + wd và chỉ 0,1% với KAN + phạt. Số hạng độ cong $R$ giảm từ 0,16 xuống dưới 0,0001.
+Sau khi có kết quả, một phân tích bổ sung được làm trên các mô hình đã lưu để xem KAN + phạt đã trở thành loại hàm gì. Với mỗi mô hình, phần thay đổi $g_\theta$ được xấp xỉ bằng một hàm tuyến tính của đầu vào, khớp trên tập huấn luyện. Phần phương sai mà hàm tuyến tính *không* giải thích được đo mức phi tuyến của mô hình. Theo trung vị của 30 lần chạy, tỷ lệ này trên tập huấn luyện là 21,8% với KAN gốc, 15,7% với KAN + L2, 1,0% với MLP + wd và chỉ 0,1% với KAN + phạt. Trên tập kiểm tra, vẫn với hàm tuyến tính khớp từ tập huấn luyện, thứ tự giữ nguyên: 57,6%, 51,9%, 2,2% và 0,6%. Số hạng độ cong $R$ giảm từ 0,16 xuống dưới 0,0001.
 
 Như vậy, ở mức $\lambda$ được chọn trên validation, KAN + phạt gần như là một mô hình tuyến tính. Điều này giải thích một cách tự nhiên vì sao nó gần Ridge, và là điểm cần nhớ khi đọc mọi kết quả về phạt độ cong trong luận văn. L2 thì khác: nó giảm mạnh $\mathrm{EV}$ mà vẫn giữ mô hình phi tuyến.
 
@@ -252,7 +267,7 @@ Như vậy, ở mức $\lambda$ được chọn trên validation, KAN + phạt g
 
 ### 4.6.1 Thay đổi thiết lập
 
-Bảng 4.7 thay đổi từng thành phần của thiết lập và giữ nguyên phần còn lại. Dòng cấu hình chính chỉ dùng seed 0–4 để cùng số seed với các dòng dưới, nên KAN gốc là 1,400 thay vì 1,261 (10 seed) như ở Bảng 4.3. Chênh lệch này cũng cho thấy KAN gốc phụ thuộc seed nhiều tới mức nào.
+Bảng 4.7 thay đổi từng thành phần của thiết lập. Siêu tham số giữ ở mức đã chọn cho cấu hình chính, không chọn lại. Riêng dòng mini-batch (64 mẫu mỗi bước) còn giảm tốc độ học xuống 0,001. Dòng cấu hình chính chỉ dùng seed 0–4, nên KAN gốc là 1,400 thay vì 1,261 (10 seed) như ở Bảng 4.3. Chênh lệch này cho thấy KAN gốc phụ thuộc seed rất nhiều; vì vậy hai dòng chỉ có 3 seed chỉ mang tính gợi ý.
 
 ::: {custom-style="Bang"}
 Bảng 4.7. Ablation: RMSE chuẩn hóa TB 1–30
@@ -272,12 +287,12 @@ Bảng 4.7. Ablation: RMSE chuẩn hóa TB 1–30
 
 Có bốn điểm rút ra từ bảng:
 
-- **Phạt độ cong tốt hơn KAN gốc ở mọi dòng.** Kết luận chính của RQ2 không phụ thuộc một thiết lập cụ thể.
-- **Đặc trưng lịch có ích** cho Ridge, MLP và KAN + phạt (sai số tăng 0,02–0,05 khi bỏ). KAN gốc thì ngược lại: bớt đầu vào lại tốt hơn, và cửa sổ 7 ngày tốt hơn 15 ngày. Đây là dấu hiệu của quá khớp.
-- **Lưới mịn hơn làm KAN kém đi**, đúng với nhận xét của Liu và cộng sự [@liu] về quá khớp khi tăng lưới.
+- **Phạt độ cong tốt hơn KAN gốc ở mọi dòng.** Chiều của kết luận chính ở RQ2 không phụ thuộc một thiết lập cụ thể.
+- **Đặc trưng lịch có ích** cho Ridge, MLP và KAN + phạt (sai số tăng 0,02–0,05 khi bỏ). KAN gốc thì ngược lại: bớt đầu vào lại tốt hơn, và cửa sổ 7 ngày tốt hơn 15 ngày. Điều này phù hợp với hiện tượng quá khớp.
+- **Lưới mịn hơn có vẻ làm KAN kém đi** (3 seed), cùng chiều với nhận xét của Liu và cộng sự [@liu] về quá khớp khi tăng lưới.
 - **Dữ liệu cũ vẫn có ích dù cách đo đã đổi.** Bỏ dữ liệu trước 04/2019 làm mọi mô hình kém đi, và Ridge chịu ảnh hưởng ít nhất.
 
-Thứ hạng giữa Ridge, MLP + wd và KAN + phạt thay đổi theo dòng, phù hợp với kết quả MCS rằng dữ liệu chưa phân biệt được nhóm dẫn đầu.
+Vị trí tốt nhất đổi giữa Ridge và MLP + wd tùy dòng; KAN + phạt không đứng đầu ở dòng nào có đủ ba mô hình.
 
 ### 4.6.2 Fold đã nhìn và chưa nhìn khi thiết kế
 
@@ -295,4 +310,4 @@ Bảng 4.8. $\Delta\mathrm{RMSE}$ của KAN + phạt theo nhóm fold, TB 1–30,
 | KAN + dropout | −0,118 (−0,180; −0,063) | −0,047 (−0,083; −0,011) |
 | Ridge | +0,038 (−0,002; +0,087) | +0,014 (−0,011; +0,040) |
 
-Phạt tốt hơn KAN gốc, L1.5 và dropout ở cả hai nhóm. So với L2, ưu thế chỉ có ý nghĩa ở nhóm chưa nhìn. Không có dấu hiệu cho thấy kết quả chính do thiết kế theo các fold đã nhìn: hiệu quả ở nhóm chưa nhìn còn lớn hơn, một phần vì nhóm này chứa fold 2020H1. Bỏ riêng fold 2020H1 khỏi toàn bộ phân tích, phạt vẫn hơn L2 ở TB 1–30 (−0,046; khoảng tin cậy −0,085 đến −0,015), còn khoảng cách với Ridge thu lại còn +0,010 (−0,007; +0,027).
+Phạt tốt hơn KAN gốc, L1.5 và dropout ở cả hai nhóm. So với L2, ưu thế chỉ có ý nghĩa ở nhóm chưa nhìn. Không có dấu hiệu cho thấy kết quả chính do thiết kế theo các fold đã nhìn: hiệu quả ở nhóm chưa nhìn còn lớn hơn, một phần vì nhóm này chứa fold 2020H1. Bỏ riêng fold 2020H1 khỏi toàn bộ phân tích, phạt vẫn hơn KAN gốc (−0,234; khoảng tin cậy −0,334 đến −0,151, tính với 5 seed của KAN gốc) và hơn L2 ở TB 1–30 (−0,046; khoảng tin cậy −0,085 đến −0,015), còn khoảng cách với Ridge thu lại còn +0,010 (−0,007; +0,027).

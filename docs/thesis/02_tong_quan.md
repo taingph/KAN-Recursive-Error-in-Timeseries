@@ -30,7 +30,7 @@ Bốn công trình tạo nền cho khung phân rã ở Chương 3.
 
 **Green và cộng sự (2026)** [@green26] chỉ ra rằng tối ưu sai số một bước chỉ xác định được hành vi của mô hình trên dữ liệu quan sát. Hành vi trên các trạng thái *do chính mô hình sinh ra* không được dữ liệu ràng buộc. Trạng thái tự sinh càng xa dữ liệu huấn luyện, dự báo càng thiếu cơ sở.
 
-**Somalwar và cộng sự** [@somalwar] xét hệ động lực tuyến tính. Khi mô hình đúng dạng, huấn luyện một bước là tốt nhất. Khi mô hình sai dạng, chẳng hạn vì chỉ quan sát được một phần trạng thái, huấn luyện trên sai số nhiều bước mới có lợi. Kết quả này cho một dự đoán có thể kiểm tra: huấn luyện nhiều bước không chắc sẽ giúp nếu vấn đề nằm ở phương sai ước lượng.
+**Somalwar và cộng sự** [@somalwar] xét hệ động lực tuyến tính. Khi mô hình đúng dạng, mô hình một bước chạy đệ quy có lợi hơn mô hình dự báo trực tiếp nhiều bước. Khi mô hình sai dạng, chẳng hạn vì chỉ quan sát được một phần trạng thái, dự báo trực tiếp có thể có thiên lệch nhỏ hơn. Cách thứ ba, huấn luyện mô hình một bước trên sai số nhiều bước, được bài báo khảo sát bằng mô phỏng. Từ đó, luận văn suy ra một dự đoán có thể kiểm tra: huấn luyện nhiều bước không chắc sẽ giúp nếu vấn đề nằm ở phương sai ước lượng.
 
 Ngoài bốn công trình trên, Lambert và cộng sự [@lambert] khảo sát thực nghiệm sai số tích lũy của các mô hình động lực học được từ dữ liệu trong bối cảnh điều khiển và học tăng cường. Bảng 2.1 tóm tắt bốn công trình và phần luận văn bổ sung.
 
@@ -57,9 +57,9 @@ Nhiều biến thể thay B-spline bằng hàm cơ sở khác. FastKAN [@fastkan
 
 Vaca-Rubio và cộng sự [@vaca] dùng KAN hai lớp dự báo lưu lượng vệ tinh; lớp ra có số nút bằng số bước cần dự báo, tức dự báo trực tiếp cả đoạn. Han và cộng sự [@han] đánh giá nhiều loại KAN trên các bộ dữ liệu chuẩn, cũng dự báo trực tiếp từ 96 bước quá khứ ra 96–720 bước tương lai, và nhận thấy hàm cơ sở tốt nhất thay đổi theo bộ dữ liệu.
 
-Hướng gần với dự báo đệ quy hơn là học hệ động lực. KAN-ODEs [@kanodes] đặt KAN làm vế phải của phương trình vi phân. KANDy [@kandy] tìm phương trình động lực bằng KAN và ghi nhận rằng nếu không huấn luyện trên cả quỹ đạo thì sai số tích lũy nhanh. Li và cộng sự [@lirc] thay lớp ra của reservoir computing bằng KAN. Ju [@ju] kết hợp KAN với quá trình Gauss và dự báo đệ quy 15 bước trên dữ liệu mô phỏng. Point-ResKAN [@kang] mô phỏng dòng máu và báo cáo cả sai số một bước lẫn sai số đệ quy; ở đó sai số đệ quy của mô hình đối chứng dùng MLP cũng lớn hơn sai số một bước nhiều lần (từ 1,56% lên 8,53%). Các nghiên cứu này chủ yếu dùng dữ liệu mô phỏng, trong đó nhiễu đo không phải vấn đề chính, và không phân rã nguyên nhân của phần sai thêm.
+Hướng gần với dự báo đệ quy hơn là học hệ động lực. KAN-ODEs [@kanodes] đặt KAN làm vế phải của phương trình vi phân. KANDy [@kandy] tìm phương trình động lực bằng KAN và ghi nhận, ở một ví dụ, rằng nếu không huấn luyện thêm trên sai số của các đoạn quỹ đạo ngắn thì sai số tích lũy nhanh. Li và cộng sự [@lirc] thay lớp ra của reservoir computing bằng KAN. Ju [@ju] kết hợp KAN với quá trình Gauss và dự báo đệ quy 15 bước trên dữ liệu mô phỏng. Point-ResKAN [@kang] mô phỏng dòng máu và báo cáo cả sai số một bước lẫn sai số đệ quy; ở đó sai số đệ quy của mô hình đối chứng dùng MLP cũng lớn hơn sai số một bước nhiều lần. Các nghiên cứu này chủ yếu dùng dữ liệu mô phỏng, trong đó nhiễu đo không phải vấn đề chính, và không phân rã nguyên nhân của phần sai thêm.
 
-Trong lĩnh vực nước, KAN đã được dùng để dự báo lưu lượng sông [@granata], độ mặn sông [@nguyen] và cảnh báo sớm tình trạng thiếu oxy ở cửa sông [@chen]. Như vậy việc dùng KAN cho dữ liệu nước không còn mới; điểm luận văn quan tâm là hành vi của KAN khi chạy đệ quy.
+Trong lĩnh vực nước, KAN đã được dùng để dự báo lưu lượng sông [@granata], độ mặn của chính sông Sài Gòn [@nguyen] và cảnh báo sớm tình trạng thiếu oxy ở cửa sông [@chen]. Như vậy việc dùng KAN cho dữ liệu nước không còn mới; điểm luận văn quan tâm là hành vi của KAN khi chạy đệ quy.
 
 ## 2.5 Các cách giảm sai số tích lũy và điều chuẩn KAN
 
@@ -75,15 +75,15 @@ Nhóm thứ hai giữ nguyên cách huấn luyện một bước nhưng hạn ch
 - **Tắt ngẫu nhiên các cạnh.** DropKAN [@dropkan] che ngẫu nhiên đầu ra của một số hàm trên cạnh khi huấn luyện, thay cho dropout thông thường trên nút.
 - **Hạn chế độ cong.** Ý tưởng bắt nguồn từ P-spline: Eilers và Marx [@eilers] dùng nhiều nút lưới, đồng thời phạt sai phân của các hệ số kề nhau, và chỉ ra liên hệ với phạt tích phân bình phương đạo hàm bậc hai. Cang và cộng sự [@cang] áp dụng phạt đạo hàm bậc hai lên các đoạn spline của KAN trong bài toán thị giác. Bagrow [@bagrow] lập luận rằng nên phạt độ cong của *toàn bộ* hàm trên cạnh, kể cả nhánh nền.
 
-Kết quả của Bagrow cần được nêu đầy đủ vì nó xác định phần nào không còn mới. Bản cập nhật tháng 12/2026 của bài báo so phạt độ cong với KAN không phạt, phạt gốc của KAN, L2 và AdamW trên 140 phép so sánh. Phạt độ cong có trung vị thấp nhất (tính theo RMSE hoặc theo sai số của ma trận Hessian) ở 126 phép, và kiểm định ghép cặp phân định được 89 khác biệt. Các bài toán là xấp xỉ hàm và hồi quy trên hai bộ dữ liệu bảng. Bài báo không xét chuỗi thời gian, không chạy mô hình đệ quy và không so với MLP. Luận văn vì vậy không nhận phạt độ cong là phương pháp mới, mà hỏi: lợi ích đó có còn khi mô hình chạy đệ quy trên dữ liệu đo thật không, và nếu có thì đến từ đâu.
+Kết quả của Bagrow cần được nêu đầy đủ vì nó xác định phần nào không còn mới. Bản cập nhật tháng 12/2026 của bài báo so phạt độ cong với KAN không phạt, phạt gốc của KAN, L2 và AdamW trên 140 phép so sánh. Phạt độ cong có trung vị thấp nhất (tính theo RMSE hoặc theo sai số của ma trận Hessian) ở 126 phép, và kiểm định ghép cặp phân định được 89 trong số các khác biệt đó. Các bài toán là xấp xỉ hàm và hồi quy trên hai bộ dữ liệu bảng. Bài báo không xét chuỗi thời gian, không chạy mô hình đệ quy và không so với MLP. Luận văn vì vậy không nhận phạt độ cong là phương pháp mới, mà hỏi: lợi ích đó có còn khi mô hình chạy đệ quy trên dữ liệu đo thật không, và nếu có thì đến từ đâu.
 
 ## 2.6 Dự báo chất lượng nước và khoảng trống nghiên cứu
 
-Trong khu vực, Than và cộng sự [@than] dự báo chất lượng nước sông Đồng Nai bằng ARIMA và các mạng nơ-ron, trên dữ liệu *theo tháng*. Về nước thô cấp cho nhà máy, Wang và cộng sự [@wang] dùng mạng hồi quy cải tiến để dự báo theo không gian và thời gian. Trong các tài liệu đã khảo sát, luận văn chưa tìm thấy nghiên cứu nào dự báo đệ quy đồng thời nhiều chỉ tiêu nước thô theo ngày cho sông Sài Gòn.
+Trong khu vực, Than và cộng sự [@than] dự báo chất lượng nước sông Đồng Nai bằng ARIMA và các mạng nơ-ron, trên dữ liệu *theo tháng*. Về nước thô cấp cho nhà máy, Wang và cộng sự [@wang] dùng mạng hồi quy cải tiến để dự báo theo không gian và thời gian. Gần nhất về địa điểm là nghiên cứu của Nguyen và cộng sự [@nguyen], dùng mạng KAN thời gian (temporal KAN) để dự báo độ mặn sông Sài Gòn. Trong các tài liệu đã khảo sát, luận văn chưa tìm thấy nghiên cứu nào dự báo đệ quy đồng thời nhiều chỉ tiêu nước thô theo ngày cho sông Sài Gòn.
 
 Từ các mục trên có thể rút ra ba điểm:
 
-1. Lý thuyết về sai số tích lũy đã chỉ ra các kênh cần đo, nhưng phần thực nghiệm đi kèm dừng ở hai bước, một biến hoặc hệ tuyến tính.
+1. Lý thuyết về sai số tích lũy đã chỉ ra các kênh cần đo, nhưng trong các tài liệu đã khảo sát chưa có phép đo đồng thời các kênh này cho KAN trên chuỗi nhiều biến và chân trời dài.
 2. Các nghiên cứu KAN cho chuỗi thời gian đã khảo sát phần lớn dự báo trực tiếp. Những nghiên cứu có chạy đệ quy báo cáo sai số tăng nhưng không tách nguyên nhân.
 3. Phạt độ cong cho KAN đã được kiểm chứng ở bài toán hồi quy một bước, chưa được kiểm chứng trong dự báo đệ quy.
 

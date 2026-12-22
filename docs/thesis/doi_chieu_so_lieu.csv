@@ -213,6 +213,13 @@ Bảng 4.3,"MLP + wd MIMO, h=30","1,021","1,021",results/main/report_final_mse.t
 Bảng 4.3,"MLP + wd MIMO, TB 1–30","0,939","0,939",results/main/report_final_mse.txt,khớp
 Bảng 4.3,"MLP + wd MIMO, số lần phân kỳ",0,0,results/main/report_final_mse.txt,khớp
 Bảng 4.3,"MLP + wd MIMO, số lần chạy",60,60,results/main/report_final_mse.txt,khớp
+Bảng 4.3,"MLP gốc MIMO, h=1","0,528","0,528",results/main/report_final_mse.txt,khớp
+Bảng 4.3,"MLP gốc MIMO, h=7","0,946","0,946",results/main/report_final_mse.txt,khớp
+Bảng 4.3,"MLP gốc MIMO, h=14","0,948","0,948",results/main/report_final_mse.txt,khớp
+Bảng 4.3,"MLP gốc MIMO, h=30","1,047","1,047",results/main/report_final_mse.txt,khớp
+Bảng 4.3,"MLP gốc MIMO, TB 1–30","0,961","0,961",results/main/report_final_mse.txt,khớp
+Bảng 4.3,"MLP gốc MIMO, số lần phân kỳ",0,0,results/main/report_final_mse.txt,khớp
+Bảng 4.3,"MLP gốc MIMO, số lần chạy",60,60,results/main/report_final_mse.txt,khớp
 Bảng 4.3,"KAN gốc MIMO, h=1","0,522","0,522",results/main/report_final_mse.txt,khớp
 Bảng 4.3,"KAN gốc MIMO, h=7","0,958","0,958",results/main/report_final_mse.txt,khớp
 Bảng 4.3,"KAN gốc MIMO, h=14","0,961","0,961",results/main/report_final_mse.txt,khớp
@@ -386,70 +393,126 @@ Bảng 4.5,"KAN + rollout loss, knn|h30","0,90","0,901368",results/main/decomp_t
 4.4.3,Hiệu phần mất thêm so với MLP gốc (ước lượng),"−0,06","-0,0574",results/main/report_final_mse.txt,khớp
 4.4.3,Hiệu phần mất thêm so với MLP gốc (cận dưới),"−0,71","-0,7084",results/main/report_final_mse.txt,khớp
 4.4.3,Hiệu phần mất thêm so với MLP gốc (cận trên),"+0,61","0,6123",results/main/report_final_mse.txt,khớp
-Bảng 4.6,"KAN gốc, thước đo chính (ước lượng)","−0,336","-0,336",results/main/report_final_mse.txt,khớp
-Bảng 4.6,"KAN gốc, thước đo chính (cận dưới)","−0,449","-0,4489",results/main/report_final_mse.txt,khớp
-Bảng 4.6,"KAN gốc, thước đo chính (cận trên)","−0,233","-0,2332",results/main/report_final_mse.txt,khớp
-Bảng 4.6,"KAN gốc, p sau Holm (bài: < 0,0001)","0,0000",0,results/main/report_final_mse.txt,khớp
+Bảng 4.6,"KAN gốc, TB 1–30, thước đo chính (ước lượng)","−0,336","-0,336",results/main/report_final_mse.txt,khớp
+Bảng 4.6,"KAN gốc, TB 1–30, thước đo chính (cận dưới)","−0,449","-0,4489",results/main/report_final_mse.txt,khớp
+Bảng 4.6,"KAN gốc, TB 1–30, thước đo chính (cận trên)","−0,233","-0,2332",results/main/report_final_mse.txt,khớp
+Bảng 4.6,"KAN gốc, TB 1–30, p sau Holm (bài: < 0,0001)","0,0000",0,results/main/report_final_mse.txt,khớp
+Bảng 4.6,"KAN gốc, h=14, thước đo chính (ước lượng)","−0,237","-0,2368",results/main/report_final_mse.txt,khớp
+Bảng 4.6,"KAN gốc, h=14, thước đo chính (cận dưới)","−0,319","-0,3189",results/main/report_final_mse.txt,khớp
+Bảng 4.6,"KAN gốc, h=14, thước đo chính (cận trên)","−0,165","-0,1648",results/main/report_final_mse.txt,khớp
+Bảng 4.6,"KAN gốc, h=14, p sau Holm (bài: < 0,0001)","0,0000",0,results/main/report_final_mse.txt,khớp
 Bảng 4.6,"KAN gốc, loss tương đối (ước lượng)","−0,379","-0,3792",results/main/report_final_rel.txt,khớp
 Bảng 4.6,"KAN gốc, loss tương đối (cận dưới)","−0,450","-0,4503",results/main/report_final_rel.txt,khớp
 Bảng 4.6,"KAN gốc, loss tương đối (cận trên)","−0,314","-0,3144",results/main/report_final_rel.txt,khớp
-Bảng 4.6,"KAN + L2, thước đo chính (ước lượng)","−0,061","-0,0611",results/main/report_final_mse.txt,khớp
-Bảng 4.6,"KAN + L2, thước đo chính (cận dưới)","−0,098","-0,0977",results/main/report_final_mse.txt,khớp
-Bảng 4.6,"KAN + L2, thước đo chính (cận trên)","−0,026","-0,0259",results/main/report_final_mse.txt,khớp
-Bảng 4.6,"KAN + L2, p sau Holm","0,008","0,0084",results/main/report_final_mse.txt,khớp
+Bảng 4.6,"KAN + L2, TB 1–30, thước đo chính (ước lượng)","−0,061","-0,0611",results/main/report_final_mse.txt,khớp
+Bảng 4.6,"KAN + L2, TB 1–30, thước đo chính (cận dưới)","−0,098","-0,0977",results/main/report_final_mse.txt,khớp
+Bảng 4.6,"KAN + L2, TB 1–30, thước đo chính (cận trên)","−0,026","-0,0259",results/main/report_final_mse.txt,khớp
+Bảng 4.6,"KAN + L2, TB 1–30, p sau Holm","0,008","0,0084",results/main/report_final_mse.txt,khớp
+Bảng 4.6,"KAN + L2, h=14, thước đo chính (ước lượng)","+0,002","0,002",results/main/report_final_mse.txt,khớp
+Bảng 4.6,"KAN + L2, h=14, thước đo chính (cận dưới)","−0,029","-0,029",results/main/report_final_mse.txt,khớp
+Bảng 4.6,"KAN + L2, h=14, thước đo chính (cận trên)","+0,032","0,0315",results/main/report_final_mse.txt,khớp
+Bảng 4.6,"KAN + L2, h=14, p sau Holm","0,93","0,9314",results/main/report_final_mse.txt,khớp
 Bảng 4.6,"KAN + L2, loss tương đối (ước lượng)","+0,023","0,0225",results/main/report_final_rel.txt,khớp
 Bảng 4.6,"KAN + L2, loss tương đối (cận dưới)","−0,017","-0,017",results/main/report_final_rel.txt,khớp
 Bảng 4.6,"KAN + L2, loss tương đối (cận trên)","+0,065","0,0646",results/main/report_final_rel.txt,khớp
-Bảng 4.6,"KAN + L1.5, thước đo chính (ước lượng)","−0,107","-0,1067",results/main/report_final_mse.txt,khớp
-Bảng 4.6,"KAN + L1.5, thước đo chính (cận dưới)","−0,148","-0,1481",results/main/report_final_mse.txt,khớp
-Bảng 4.6,"KAN + L1.5, thước đo chính (cận trên)","−0,069","-0,069",results/main/report_final_mse.txt,khớp
-Bảng 4.6,"KAN + L1.5, p sau Holm (bài: < 0,0001)","0,0000",0,results/main/report_final_mse.txt,khớp
+Bảng 4.6,"KAN + L1.5, TB 1–30, thước đo chính (ước lượng)","−0,107","-0,1067",results/main/report_final_mse.txt,khớp
+Bảng 4.6,"KAN + L1.5, TB 1–30, thước đo chính (cận dưới)","−0,148","-0,1481",results/main/report_final_mse.txt,khớp
+Bảng 4.6,"KAN + L1.5, TB 1–30, thước đo chính (cận trên)","−0,069","-0,069",results/main/report_final_mse.txt,khớp
+Bảng 4.6,"KAN + L1.5, TB 1–30, p sau Holm (bài: < 0,0001)","0,0000",0,results/main/report_final_mse.txt,khớp
+Bảng 4.6,"KAN + L1.5, h=14, thước đo chính (ước lượng)","−0,034","-0,0342",results/main/report_final_mse.txt,khớp
+Bảng 4.6,"KAN + L1.5, h=14, thước đo chính (cận dưới)","−0,069","-0,0694",results/main/report_final_mse.txt,khớp
+Bảng 4.6,"KAN + L1.5, h=14, thước đo chính (cận trên)","+0,003","0,0032",results/main/report_final_mse.txt,khớp
+Bảng 4.6,"KAN + L1.5, h=14, p sau Holm","0,87","0,874",results/main/report_final_mse.txt,khớp
 Bảng 4.6,"KAN + L1.5, loss tương đối (ước lượng)","−0,005","-0,0045",results/main/report_final_rel.txt,khớp
 Bảng 4.6,"KAN + L1.5, loss tương đối (cận dưới)","−0,043","-0,0432",results/main/report_final_rel.txt,khớp
 Bảng 4.6,"KAN + L1.5, loss tương đối (cận trên)","+0,039","0,0385",results/main/report_final_rel.txt,khớp
-Bảng 4.6,"KAN + dropout, thước đo chính (ước lượng)","−0,083","-0,0828",results/main/report_final_mse.txt,khớp
-Bảng 4.6,"KAN + dropout, thước đo chính (cận dưới)","−0,116","-0,1164",results/main/report_final_mse.txt,khớp
-Bảng 4.6,"KAN + dropout, thước đo chính (cận trên)","−0,052","-0,0517",results/main/report_final_mse.txt,khớp
-Bảng 4.6,"KAN + dropout, p sau Holm (bài: < 0,0001)","0,0000",0,results/main/report_final_mse.txt,khớp
+Bảng 4.6,"KAN + dropout, TB 1–30, thước đo chính (ước lượng)","−0,083","-0,0828",results/main/report_final_mse.txt,khớp
+Bảng 4.6,"KAN + dropout, TB 1–30, thước đo chính (cận dưới)","−0,116","-0,1164",results/main/report_final_mse.txt,khớp
+Bảng 4.6,"KAN + dropout, TB 1–30, thước đo chính (cận trên)","−0,052","-0,0517",results/main/report_final_mse.txt,khớp
+Bảng 4.6,"KAN + dropout, TB 1–30, p sau Holm (bài: < 0,0001)","0,0000",0,results/main/report_final_mse.txt,khớp
+Bảng 4.6,"KAN + dropout, h=14, thước đo chính (ước lượng)","−0,028","-0,0282",results/main/report_final_mse.txt,khớp
+Bảng 4.6,"KAN + dropout, h=14, thước đo chính (cận dưới)","−0,064","-0,0642",results/main/report_final_mse.txt,khớp
+Bảng 4.6,"KAN + dropout, h=14, thước đo chính (cận trên)","+0,005","0,0047",results/main/report_final_mse.txt,khớp
+Bảng 4.6,"KAN + dropout, h=14, p sau Holm","0,55","0,5522",results/main/report_final_mse.txt,khớp
 Bảng 4.6,"KAN + dropout, loss tương đối (ước lượng)","−0,148","-0,1476",results/main/report_final_rel.txt,khớp
 Bảng 4.6,"KAN + dropout, loss tương đối (cận dưới)","−0,242","-0,2422",results/main/report_final_rel.txt,khớp
 Bảng 4.6,"KAN + dropout, loss tương đối (cận trên)","−0,070","-0,0702",results/main/report_final_rel.txt,khớp
-Bảng 4.6,"Ridge, thước đo chính (ước lượng)","+0,026","0,0255",results/main/report_final_mse.txt,khớp
-Bảng 4.6,"Ridge, thước đo chính (cận dưới)","+0,001","0,0013",results/main/report_final_mse.txt,khớp
-Bảng 4.6,"Ridge, thước đo chính (cận trên)","+0,052","0,0515",results/main/report_final_mse.txt,khớp
+Bảng 4.6,"Ensemble 5 KAN gốc, TB 1–30, p sau Holm","0,002","0,0023",results/main/report_final_mse.txt,khớp
+Bảng 4.6,"Ensemble 5 KAN gốc, h=14, p sau Holm","0,93","0,9314",results/main/report_final_mse.txt,khớp
+Bảng 4.6,"Ridge, TB 1–30, thước đo chính (ước lượng)","+0,026","0,0255",results/main/report_final_mse.txt,khớp
+Bảng 4.6,"Ridge, TB 1–30, thước đo chính (cận dưới)","+0,001","0,0013",results/main/report_final_mse.txt,khớp
+Bảng 4.6,"Ridge, TB 1–30, thước đo chính (cận trên)","+0,052","0,0515",results/main/report_final_mse.txt,khớp
+Bảng 4.6,"Ridge, h=14, thước đo chính (ước lượng)","+0,026","0,0263",results/main/report_final_mse.txt,khớp
+Bảng 4.6,"Ridge, h=14, thước đo chính (cận dưới)","+0,004","0,0038",results/main/report_final_mse.txt,khớp
+Bảng 4.6,"Ridge, h=14, thước đo chính (cận trên)","+0,056","0,0557",results/main/report_final_mse.txt,khớp
 Bảng 4.6,"Ridge, loss tương đối (ước lượng)","+0,031","0,0308",results/main/report_final_rel.txt,khớp
 Bảng 4.6,"Ridge, loss tương đối (cận dưới)","−0,005","-0,0049",results/main/report_final_rel.txt,khớp
 Bảng 4.6,"Ridge, loss tương đối (cận trên)","+0,073","0,0727",results/main/report_final_rel.txt,khớp
-Bảng 4.6,"KAN + phạt MIMO, thước đo chính (ước lượng)","−0,031","-0,031",results/main/report_final_mse.txt,khớp
-Bảng 4.6,"KAN + phạt MIMO, thước đo chính (cận dưới)","−0,066","-0,0658",results/main/report_final_mse.txt,khớp
-Bảng 4.6,"KAN + phạt MIMO, thước đo chính (cận trên)","+0,001","0,0009",results/main/report_final_mse.txt,khớp
+Bảng 4.6,"KAN + phạt MIMO, TB 1–30, thước đo chính (ước lượng)","−0,031","-0,031",results/main/report_final_mse.txt,khớp
+Bảng 4.6,"KAN + phạt MIMO, TB 1–30, thước đo chính (cận dưới)","−0,066","-0,0658",results/main/report_final_mse.txt,khớp
+Bảng 4.6,"KAN + phạt MIMO, TB 1–30, thước đo chính (cận trên)","+0,001","0,0009",results/main/report_final_mse.txt,khớp
+Bảng 4.6,"KAN + phạt MIMO, h=14, thước đo chính (ước lượng)","+0,015","0,0147",results/main/report_final_mse.txt,khớp
+Bảng 4.6,"KAN + phạt MIMO, h=14, thước đo chính (cận dưới)","−0,020","-0,0199",results/main/report_final_mse.txt,khớp
+Bảng 4.6,"KAN + phạt MIMO, h=14, thước đo chính (cận trên)","+0,050","0,0499",results/main/report_final_mse.txt,khớp
 Bảng 4.6,"KAN + phạt MIMO, loss tương đối (ước lượng)","+0,055","0,055",results/main/report_final_rel.txt,khớp
 Bảng 4.6,"KAN + phạt MIMO, loss tương đối (cận dưới)","+0,021","0,0207",results/main/report_final_rel.txt,khớp
 Bảng 4.6,"KAN + phạt MIMO, loss tương đối (cận trên)","+0,093","0,0926",results/main/report_final_rel.txt,khớp
-4.5.1,"phạt − KAN + L2, h=14","+0,002","0,002",results/main/report_final_mse.txt,khớp
-4.5.1,"phạt − KAN + L1.5, h=14","−0,034","-0,0342",results/main/report_final_mse.txt,khớp
-4.5.1,"phạt − KAN + dropout, h=14","−0,028","-0,0282",results/main/report_final_mse.txt,khớp
 4.5.1,"phạt − L2, h=14, loss tương đối (ước lượng)","+0,046","0,0458",results/main/report_final_rel.txt,khớp
 4.5.1,"phạt − L2, h=14, loss tương đối (cận dưới)","+0,014","0,0135",results/main/report_final_rel.txt,khớp
 4.5.1,"phạt − L2, h=14, loss tương đối (cận trên)","+0,082","0,0822",results/main/report_final_rel.txt,khớp
-4.3,phạt − Ridge (ước lượng),"+0,026","0,0255",results/main/report_final_mse.txt,khớp
-4.3,phạt − Ridge (cận dưới),"+0,001","0,0013",results/main/report_final_mse.txt,khớp
-4.3,phạt − Ridge (cận trên),"+0,052","0,0515",results/main/report_final_mse.txt,khớp
 4.6.2,Bỏ 2020H1: phạt − L2 (ước lượng),"−0,046","-0,0456",results/main/report_flag_no2020H1.txt,khớp
 4.6.2,Bỏ 2020H1: phạt − L2 (cận dưới),"−0,085","-0,0847",results/main/report_flag_no2020H1.txt,khớp
 4.6.2,Bỏ 2020H1: phạt − L2 (cận trên),"−0,015","-0,0145",results/main/report_flag_no2020H1.txt,khớp
 4.6.2,Bỏ 2020H1: phạt − Ridge (ước lượng),"+0,010","0,0098",results/main/report_flag_no2020H1.txt,khớp
 4.6.2,Bỏ 2020H1: phạt − Ridge (cận dưới),"−0,007","-0,0066",results/main/report_flag_no2020H1.txt,khớp
 4.6.2,Bỏ 2020H1: phạt − Ridge (cận trên),"+0,027","0,0265",results/main/report_flag_no2020H1.txt,khớp
-4.3,Bỏ 2020H1: phạt − MLP + wd,"−0,002","-0,0016",results/main/report_flag_no2020H1.txt,khớp
-4.5.2,"phạt − ensemble, p sau Holm","0,002","0,0023",results/main/report_final_mse.txt,khớp
 4.5.2,"phạt − ensemble khi bỏ 2020H1, p","0,94","0,9426",results/main/report_flag_no2020H1.txt,khớp
-4.3,"phạt − MLP + wd, loss tương đối (ước lượng)","+0,093","0,0934",results/main/report_flag_rel.txt,khớp
-4.3,"phạt − MLP + wd, loss tương đối (cận dưới)","+0,061","0,0613",results/main/report_flag_rel.txt,khớp
-4.3,"phạt − MLP + wd, loss tương đối (cận trên)","+0,130","0,1298",results/main/report_flag_rel.txt,khớp
-4.3,"phạt − MLP + wd, thước đo chính (ước lượng)","−0,032","-0,0324",results/main/report_b2_E.txt,khớp
-4.3,"phạt − MLP + wd, thước đo chính (cận dưới)","−0,064","-0,0642",results/main/report_b2_E.txt,khớp
-4.3,"phạt − MLP + wd, thước đo chính (cận trên)","−0,002","-0,0019",results/main/report_b2_E.txt,khớp
+4.3,"phạt − MLP + wd, thước đo chính, 10 seed (ước lượng)","−0,029","-0,02869",docs/thesis/check_extra_output.txt,khớp
+4.3,"phạt − MLP + wd, thước đo chính, 10 seed (cận dưới)","−0,060","-0,06041",docs/thesis/check_extra_output.txt,khớp
+4.3,"phạt − MLP + wd, thước đo chính, 10 seed (cận trên)","+0,002","0,0017",docs/thesis/check_extra_output.txt,khớp
+4.3,"phạt − MLP + wd, loss tương đối, 10 seed (ước lượng)","+0,095","0,09465",docs/thesis/check_extra_output.txt,khớp
+4.3,"phạt − MLP + wd, loss tương đối, 10 seed (cận dưới)","+0,065","0,06516",docs/thesis/check_extra_output.txt,khớp
+4.3,"phạt − MLP + wd, loss tương đối, 10 seed (cận trên)","+0,130","0,1302",docs/thesis/check_extra_output.txt,khớp
+4.3,"phạt − MLP + wd, bỏ 2020H1, 10 seed","+0,001","0,00126",docs/thesis/check_extra_output.txt,khớp
+4.5.1,"Bỏ độ dẫn điện, TB 1–30: phạt − KAN-bspline (ước lượng)","−0,284","-0,28433",docs/thesis/check_extra_output.txt,khớp
+4.5.1,"Bỏ độ dẫn điện, TB 1–30: phạt − KAN-bspline (cận dưới)","−0,369","-0,36916",docs/thesis/check_extra_output.txt,khớp
+4.5.1,"Bỏ độ dẫn điện, TB 1–30: phạt − KAN-bspline (cận trên)","−0,212","-0,21206",docs/thesis/check_extra_output.txt,khớp
+4.5.1,"Bỏ độ dẫn điện, TB 1–30: phạt − KAN+L2 (ước lượng)","−0,004","-0,00357",docs/thesis/check_extra_output.txt,khớp
+4.5.1,"Bỏ độ dẫn điện, TB 1–30: phạt − KAN+L2 (cận dưới)","−0,036","-0,03594",docs/thesis/check_extra_output.txt,khớp
+4.5.1,"Bỏ độ dẫn điện, TB 1–30: phạt − KAN+L2 (cận trên)","+0,027","0,02708",docs/thesis/check_extra_output.txt,khớp
+4.5.1,"Bỏ độ dẫn điện, TB 1–30: phạt − KAN+l15 (ước lượng)","−0,044","-0,0438",docs/thesis/check_extra_output.txt,khớp
+4.5.1,"Bỏ độ dẫn điện, TB 1–30: phạt − KAN+l15 (cận dưới)","−0,076","-0,076",docs/thesis/check_extra_output.txt,khớp
+4.5.1,"Bỏ độ dẫn điện, TB 1–30: phạt − KAN+l15 (cận trên)","−0,010","-0,00982",docs/thesis/check_extra_output.txt,khớp
+4.5.1,"Bỏ độ dẫn điện, TB 1–30: phạt − KAN+drop (ước lượng)","−0,057","-0,05676",docs/thesis/check_extra_output.txt,khớp
+4.5.1,"Bỏ độ dẫn điện, TB 1–30: phạt − KAN+drop (cận dưới)","−0,100","-0,09985",docs/thesis/check_extra_output.txt,khớp
+4.5.1,"Bỏ độ dẫn điện, TB 1–30: phạt − KAN+drop (cận trên)","−0,020","-0,01956",docs/thesis/check_extra_output.txt,khớp
+4.5.1,"Bỏ độ dẫn điện, TB 1–30: phạt − MLP+wd (ước lượng)","+0,026","0,02589",docs/thesis/check_extra_output.txt,khớp
+4.5.1,"Bỏ độ dẫn điện, TB 1–30: phạt − MLP+wd (cận dưới)","+0,006","0,00603",docs/thesis/check_extra_output.txt,khớp
+4.5.1,"Bỏ độ dẫn điện, TB 1–30: phạt − MLP+wd (cận trên)","+0,050","0,04978",docs/thesis/check_extra_output.txt,khớp
+4.5.1,"Bỏ độ dẫn điện, TB 1–30: phạt − Ridge (ước lượng)","+0,034","0,03441",docs/thesis/check_extra_output.txt,khớp
+4.5.1,"Bỏ độ dẫn điện, TB 1–30: phạt − Ridge (cận dưới)","+0,004","0,00434",docs/thesis/check_extra_output.txt,khớp
+4.5.1,"Bỏ độ dẫn điện, TB 1–30: phạt − Ridge (cận trên)","+0,066","0,06561",docs/thesis/check_extra_output.txt,khớp
+4.6.2,Bỏ 2020H1: phạt − KAN gốc (ước lượng),"−0,234","-0,2338",results/main/report_flag_no2020H1.txt,khớp
+4.6.2,Bỏ 2020H1: phạt − KAN gốc (cận dưới),"−0,334","-0,3341",results/main/report_flag_no2020H1.txt,khớp
+4.6.2,Bỏ 2020H1: phạt − KAN gốc (cận trên),"−0,151","-0,1507",results/main/report_flag_no2020H1.txt,khớp
+4.5.1,"phạt − L2, thống kê DM z, loss tương đối","+3,37","3,3685",results/main/report_final_rel.txt,khớp
+4.5.1,"KAN gốc, TB 1–30 khi bỏ 2020H1","0,996","0,9958",results/main/report_final_mse.txt,khớp
+4.5.1,"KAN + phạt, TB 1–30 khi bỏ 2020H1","0,829","0,8286",results/main/report_final_mse.txt,khớp
+4.5.1,"KAN + phạt, TB 1–30 trung vị seed","0,916","0,916",results/main/report_final_mse.txt,khớp
+4.4.1,MSE KAN gốc − Ridge,"7,78","7,77855",results/main/decomp_table.csv,khớp
+4.4.1,phần sai số một bước so với Ridge,"0,36","0,359617",results/main/decomp_table.csv,khớp
+4.4.1,sai số một bước KAN gốc cao hơn MLP + wd,14%,"13,8582",results/main/decomp_table.csv,khớp
+4.4.2,"MSE(e^lin) − MSE(e), KAN gốc","10,28","10,2814",results/main/decomp_table.csv,khớp
+4.4.2,"MSE(e^lin) − MSE(e), KAN + phạt","0,47","0,470699",results/main/decomp_table.csv,khớp
+4.4.3,"Phản thực tế với MLP gốc, trung vị: MLP gốc","10,1","10,1164",results/main/decomp_cf.csv,khớp
+4.4.3,"Phản thực tế với MLP gốc, trung vị: Jacobian KAN gốc","81,7","81,7479",results/main/decomp_cf.csv,khớp
+3.1,"Thử nghiệm GĐ4, KAN-bspline, dự báo mức, h=30","1,138","1,138",docs/phase4_method.md,khớp
+3.1,"Thử nghiệm GĐ4, MLP, dự báo mức, h=30","1,102","1,101",docs/phase4_method.md,khớp
+3.1,"Thử nghiệm GĐ4, KAN-bspline, dự báo thay đổi, h=30","1,344","1,344",docs/phase4_method.md,khớp
+3.1,"Thử nghiệm GĐ4, MLP, dự báo thay đổi, h=30","1,247","1,247",docs/phase4_method.md,khớp
+3.5,Số tham số MIMO KAN,42 552,42552,tính tay từ kích thước lớp,khớp
+3.5,Số tham số MIMO MLP,38 278,38278,tính tay từ kích thước lớp,khớp
+3.3.2,Mốc S_h của Persistence,"0,26","0,258199",tính tay: căn(13/195),khớp
 Bảng 4.8,"KAN gốc, fold chưa nhìn (ước lượng)","−0,482","-0,4824",results/main/report_fold_unseen.txt,khớp
 Bảng 4.8,"KAN gốc, fold chưa nhìn (cận dưới)","−0,691","-0,6908",results/main/report_fold_unseen.txt,khớp
 Bảng 4.8,"KAN gốc, fold chưa nhìn (cận trên)","−0,308","-0,3076",results/main/report_fold_unseen.txt,khớp
@@ -522,10 +585,48 @@ Bảng 4.7,"– chỉ huấn luyện từ 04/2019, Ridge","0,915","0,915341",res
 4.5.1,"KAN + L2, Dodan_vao_nha_may","1,71","1,71456",results/main/table_var.csv,khớp
 4.5.1,Số biến phạt tốt nhất,9,9,results/main/table_var.csv,khớp
 4.5.1,Số biến L2 tốt nhất,4,4,results/main/table_var.csv,khớp
+4.5.3,"Phần phi tuyến của g trên tập kiểm tra, KAN-bspline","57,6%","57,64",docs/thesis/check_linearity_output.txt,khớp
+4.5.3,"Phần phi tuyến của g trên tập kiểm tra, KAN\+L2","51,9%","51,92",docs/thesis/check_linearity_output.txt,khớp
+4.5.3,"Phần phi tuyến của g trên tập kiểm tra, MLP","2,2%","2,22",docs/thesis/check_linearity_output.txt,khớp
+4.5.3,"Phần phi tuyến của g trên tập kiểm tra, KAN\+curv","0,6%","0,58",docs/thesis/check_linearity_output.txt,khớp
 4.5.3,"Phần phi tuyến của g, KAN-bspline","21,8%","21,83",docs/thesis/check_linearity_output.txt,khớp
 4.5.3,"Phần phi tuyến của g, KAN\+L2","15,7%","15,71",docs/thesis/check_linearity_output.txt,khớp
 4.5.3,"Phần phi tuyến của g, MLP","1,0%","1,04",docs/thesis/check_linearity_output.txt,khớp
 4.5.3,"Phần phi tuyến của g, KAN\+curv","0,1%","0,13",docs/thesis/check_linearity_output.txt,khớp
+4.4.2,"MSE(e^lin) − MSE(e), KAN gốc, cận (lo)","13,36","13,3575",results/main/decomp_table.csv,khớp
+4.4.2,"MSE(e^lin) − MSE(e), KAN gốc, cận (hi)","7,51","7,50774",results/main/decomp_table.csv,khớp
+3.6.3,"Số gốc trong kiểm định, h14",1 065,1065,results/main/report_final_mse.txt,khớp
+3.6.3,"Số gốc trong kiểm định, h1-30",1 007,1007,results/main/report_final_mse.txt,khớp
+4.2,"Siêu tham số được chọn, KAN+curv, 2020H1",30,30,results/main/jobs/*.npz,khớp
+4.2,"Siêu tham số được chọn, KAN+curv, 2020H2",10,10,results/main/jobs/*.npz,khớp
+4.2,"Siêu tham số được chọn, KAN+curv, 2021H1",10,10,results/main/jobs/*.npz,khớp
+4.2,"Siêu tham số được chọn, KAN+curv, 2021H2",10,10,results/main/jobs/*.npz,khớp
+4.2,"Siêu tham số được chọn, KAN+curv, 2022H1",10,10,results/main/jobs/*.npz,khớp
+4.2,"Siêu tham số được chọn, KAN+curv, 2022H2",30,30,results/main/jobs/*.npz,khớp
+4.2,"Siêu tham số được chọn, MLP, 2020H1","0,01","0,01",results/main/jobs/*.npz,khớp
+4.2,"Siêu tham số được chọn, MLP, 2020H2","0,001","0,001",results/main/jobs/*.npz,khớp
+4.2,"Siêu tham số được chọn, MLP, 2021H1","0,001","0,001",results/main/jobs/*.npz,khớp
+4.2,"Siêu tham số được chọn, MLP, 2021H2","0,001","0,001",results/main/jobs/*.npz,khớp
+4.2,"Siêu tham số được chọn, MLP, 2022H1","0,001","0,001",results/main/jobs/*.npz,khớp
+4.2,"Siêu tham số được chọn, MLP, 2022H2","0,001","0,001",results/main/jobs/*.npz,khớp
+4.2,"Siêu tham số được chọn, KAN+L2, 2020H1","0,03","0,03",results/main/jobs/*.npz,khớp
+4.2,"Siêu tham số được chọn, KAN+L2, 2020H2","0,01","0,01",results/main/jobs/*.npz,khớp
+4.2,"Siêu tham số được chọn, KAN+L2, 2021H1","0,01","0,01",results/main/jobs/*.npz,khớp
+4.2,"Siêu tham số được chọn, KAN+L2, 2021H2","0,01","0,01",results/main/jobs/*.npz,khớp
+4.2,"Siêu tham số được chọn, KAN+L2, 2022H1","0,003","0,003",results/main/jobs/*.npz,khớp
+4.2,"Siêu tham số được chọn, KAN+L2, 2022H2","0,003","0,003",results/main/jobs/*.npz,khớp
+4.2,"Siêu tham số được chọn, KAN+l15, 2020H1","0,003","0,003",results/main/jobs/*.npz,khớp
+4.2,"Siêu tham số được chọn, KAN+l15, 2020H2","0,003","0,003",results/main/jobs/*.npz,khớp
+4.2,"Siêu tham số được chọn, KAN+l15, 2021H1","0,003","0,003",results/main/jobs/*.npz,khớp
+4.2,"Siêu tham số được chọn, KAN+l15, 2021H2","0,001","0,001",results/main/jobs/*.npz,khớp
+4.2,"Siêu tham số được chọn, KAN+l15, 2022H1","0,001","0,001",results/main/jobs/*.npz,khớp
+4.2,"Siêu tham số được chọn, KAN+l15, 2022H2","0,001","0,001",results/main/jobs/*.npz,khớp
+4.2,"Siêu tham số được chọn, KAN+drop, 2020H1","0,5","0,5",results/main/jobs/*.npz,khớp
+4.2,"Siêu tham số được chọn, KAN+drop, 2020H2","0,5","0,5",results/main/jobs/*.npz,khớp
+4.2,"Siêu tham số được chọn, KAN+drop, 2021H1","0,5","0,5",results/main/jobs/*.npz,khớp
+4.2,"Siêu tham số được chọn, KAN+drop, 2021H2","0,5","0,5",results/main/jobs/*.npz,khớp
+4.2,"Siêu tham số được chọn, KAN+drop, 2022H1","0,3","0,3",results/main/jobs/*.npz,khớp
+4.2,"Siêu tham số được chọn, KAN+drop, 2022H2","0,3","0,3",results/main/jobs/*.npz,khớp
 4.4.2,"Độ nhạy KAN gốc h=30, trung vị","0,30","0,301427",results/main/sens/*.npy,khớp
 4.4.2,"Độ nhạy Chebyshev h=30, trung vị","0,36","0,36237",results/main/sens/*.npy,khớp
 Hình 4.3,"RMSE KAN gốc h=30, trung vị seed","1,50","1,50117",results/main/jobs/*.npz,khớp

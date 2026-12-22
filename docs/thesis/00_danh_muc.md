@@ -17,7 +17,7 @@ Danh mục thuật ngữ và từ viết tắt
 | Độ nhạy $S_h$ | rollout sensitivity | Đầu vào lệch một chút thì dự báo ngày $h$ lệch bao nhiêu |
 | Jacobian | Jacobian | Ma trận đạo hàm bậc nhất của đầu ra theo đầu vào |
 | Độ cong | curvature | Mức uốn của hàm, đo bằng đạo hàm bậc hai |
-| Phương sai ước lượng (EV) | estimation variance | Các lần huấn luyện khác nhau cho dự báo lệch nhau bao nhiêu |
+| Phương sai giữa các seed (EV) | variance across seeds | Các lần huấn luyện khác nhau cho dự báo lệch nhau bao nhiêu |
 | Rời miền dữ liệu | out-of-distribution drift | Dự báo đi vào vùng chưa có trong dữ liệu huấn luyện |
 | Phản thực tế chéo | cross counterfactual | Ghép sai số của mô hình này với cách lan truyền của mô hình kia |
 | Mạng Kolmogorov–Arnold (KAN) | Kolmogorov–Arnold network | Mạng nơ-ron có hàm học được trên từng cạnh |
@@ -26,7 +26,7 @@ Danh mục thuật ngữ và từ viết tắt
 | Mạng truyền thẳng nhiều lớp (MLP) | multilayer perceptron | Mạng nơ-ron thông thường |
 | GRU | gated recurrent unit | Mạng hồi quy có cổng |
 | Hồi quy Ridge | ridge regression | Hồi quy tuyến tính có phạt L2 |
-| VAR | vector autoregression | Hồi quy tuyến tính nhiều biến theo quá khứ |
+| VAR | vector autoregression | Hồi quy tuyến tính nhiều biến theo quá khứ; ở đây có thêm đặc trưng lịch |
 | MLP gốc; MLP + wd | default MLP; tuned MLP | MLP với weight decay mặc định; MLP có weight decay được chọn trên validation |
 | Persistence | persistence | Giả định ngày mai giống hôm nay |
 | Điều chuẩn | regularization | Ràng buộc để mô hình không học quá mức |
@@ -59,7 +59,7 @@ Danh mục ký hiệu
 | Ký hiệu | Ý nghĩa | Giá trị hoặc đơn vị |
 |---|---|---|
 | $m$ | Số biến | 13 |
-| $x_t\in\mathbb{R}^m$ | Trạng thái ngày $t$ sau chuẩn hóa | $[-1,1]$ trên tập huấn luyện |
+| $x_t\in\mathbb{R}^m$ | Trạng thái ngày $t$ sau chuẩn hóa | $[-1;\,1]$ trên tập huấn luyện |
 | $L$ | Độ dài cửa sổ đầu vào | 15 ngày (ablation: 7) |
 | $s_t$ | Cửa sổ thật tại gốc $t$: $(x_{t-L+1},\dots,x_t)$ | |
 | $s_h$ | Cửa sổ thật ở bước $h$: $(x_{t+h-L},\dots,x_{t+h-1})$ | $s_1$ trùng cửa sổ tại gốc |
@@ -72,13 +72,13 @@ Danh mục ký hiệu
 | $\varepsilon_h$ | Sai số một bước (kênh 1) | |
 | $\delta_h$ | Độ lệch của cửa sổ, $\hat{s}_h-s_h$ | |
 | $o_h$ | Phần lẻ: lan truyền (kênh 2) |  |
-| $q_h$ | Phần chẵn: độ cong (kênh 3) |  |
+| $q_h;\ e^{\mathrm{lin}}_h$ | Độ cong (kênh 3); sai số nếu chỉ lan truyền tuyến tính | |
 | $J(s)$ | Jacobian $\partial F/\partial s$ | |
 | $P_h$ | Lan truyền ròng | MSE ×100 |
-| $S_h$ | Độ nhạy của chuỗi dự báo | |
+| $S_h$ | Độ nhạy của chuỗi dự báo | mốc Persistence: khoảng 0,26 |
 | $v$ | Hướng nhiễu đơn vị | $\lVert v\rVert=1$ |
 | $\mathrm{EV}$ | Phương sai giữa các seed (kênh 4) | MSE ×100 |
-| $S,\ \hat{x}^{(s)},\ \bar{x}$ | Số seed; dự báo của seed $s$; dự báo trung bình | 10 hoặc 5; EV: 5 |
+| $K,\ \hat{x}^{(k)},\ \bar{x}$ | Số seed; dự báo của seed thứ $k$; dự báo trung bình | 10 hoặc 5; EV: 5 |
 | $\varphi_{oi}$ | Hàm trên cạnh từ nút $i$ đến nút $o$ | |
 | $w_{oi},\ c_{oin}$ | Trọng số nhánh SiLU; hệ số hàm cơ sở | |
 | $B_n$ | Hàm cơ sở thứ $n$ | 8 hàm mỗi cạnh |

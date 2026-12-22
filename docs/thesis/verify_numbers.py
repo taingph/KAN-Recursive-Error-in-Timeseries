@@ -52,7 +52,7 @@ Tm, Tr = tests(mse), tests(rel); P = 'KAN+curv|rec|sel'
 name = {'Ridge': 'Ridge|rec|', 'MLP + wd': 'MLP|rec|sel', 'KAN + phạt': P, 'GRU': 'GRU|rec|', 'VAR': 'VAR-OLS|rec|', 'KAN + L2': 'KAN+L2|rec|sel', 'KAN + L1.5': 'KAN+l15|rec|sel',
         'Persistence + lịch': 'Persistence+lich|rec|', 'KAN + dropout': 'KAN+drop|rec|sel', 'Persistence': 'Persistence|rec|', 'Lặp 15 ngày': 'SNaive15|rec|', 'KAN + rollout loss': 'KAN+roll14|rec|',
         'KAN B-spline trên $\\tanh$': 'KAN-bspline_tanh|rec|', 'KAN RBF': 'KAN-rbf|rec|', 'KAN gốc (B-spline)': 'KAN-bspline|rec|', 'KAN gốc': 'KAN-bspline|rec|', 'MLP gốc': 'MLP|rec|wd=0.0001', 'KAN Chebyshev': 'KAN-cheb|rec|'}
-mimo = {'KAN + phạt': 'KAN+curv|mimo|sel', 'Ridge': 'Ridge-MIMO|mimo|', 'MLP + wd': 'MLP|mimo|sel', 'KAN gốc': 'KAN-bspline|mimo|', 'KAN RBF': 'KAN-rbf|mimo|'}
+mimo = {'KAN + phạt': 'KAN+curv|mimo|sel', 'Ridge': 'Ridge-MIMO|mimo|', 'MLP + wd': 'MLP|mimo|sel', 'KAN gốc': 'KAN-bspline|mimo|', 'KAN RBF': 'KAN-rbf|mimo|', 'MLP gốc': 'MLP|mimo|wd=0.0001'}
 F4 = '04_thuc_nghiem.md'
 
 
@@ -121,22 +121,39 @@ SR = M + 'report_final_rel.txt'
 def e1(txt, key): m = re.search(r'E1 KAN-bspline − ' + re.escape(key) + r'\s+h1-30\s+ΔΔ = (\S+) CI \((\S+); (\S+)\)', txt); return [float(q) for q in m.groups()]
 add3('4.4.3', 'Hiệu phần mất thêm so với MLP + wd', '+1,03 (+0,58; +1,66)', e1(mse, 'MLP sel'), SF); add3('4.4.3', 'Hiệu phần mất thêm so với MLP gốc', '−0,06 (−0,71; +0,61)', e1(mse, 'MLP wd=0.0001'), SF)
 fr = tests(rd(M + 'report_flag_rel.txt'))
+ens = 'ens:KAN-bspline|rec|'
 for r in md_table(F4, 'Bảng 4.6. ')[1]:
-    B = mimo['KAN + phạt'] if 'MIMO' in r[0] else name[r[0]]; k = (P, B, 'h1-30'); add3('Bảng 4.6', r[0] + ', thước đo chính', r[1], Tm[k], SF)
-    if r[2] not in ('–',): add('Bảng 4.6', r[0] + ', p sau Holm' + (' (bài: < 0,0001)' if '<' in r[2] else ''), '0,0000' if '<' in r[2] else r[2], Tm[k][3], SF)
-    if k in Tr: add3('Bảng 4.6', r[0] + ', loss tương đối', r[3], Tr[k], SR)
-    else: add3('Bảng 4.6', r[0] + ', loss tương đối', r[3], fr[k], M + 'report_flag_rel.txt')
-for B, sh in [('KAN + L2', '+0,002'), ('KAN + L1.5', '−0,034'), ('KAN + dropout', '−0,028')]: add('4.5.1', f'phạt − {B}, h=14', sh, Tm[(P, name[B], 'h14')][0], SF)
+    B = mimo['KAN + phạt'] if 'MIMO' in r[0] else ens if 'Ensemble' in r[0] else name[r[0]]
+    for h, lab, sh, p in [('h1-30', 'TB 1–30', r[1], r[2]), ('h14', 'h=14', r[3], r[4])]:
+        k = (P, B, h)
+        if B != ens: add3('Bảng 4.6', f'{r[0]}, {lab}, thước đo chính', sh, Tm[k], SF)
+        if p != '–': add('Bảng 4.6', f'{r[0]}, {lab}, p sau Holm' + (' (bài: < 0,0001)' if '<' in p else ''), '0,0000' if '<' in p else p, Tm[k][3], SF)
+    k = (P, B, 'h1-30')
+    if r[5] == '–': continue
+    if k in Tr: add3('Bảng 4.6', r[0] + ', loss tương đối', r[5], Tr[k], SR)
+    else: add3('Bảng 4.6', r[0] + ', loss tương đối', r[5], fr[k], M + 'report_flag_rel.txt')
 add3('4.5.1', 'phạt − L2, h=14, loss tương đối', '+0,046 (+0,014; +0,082)', Tr[(P, name['KAN + L2'], 'h14')], SR)
-add3('4.3', 'phạt − Ridge', '+0,026 (+0,001; +0,052)', Tm[(P, 'Ridge|rec|', 'h1-30')], SF)
 n1 = tests(rd(M + 'report_flag_no2020H1.txt')); S1 = M + 'report_flag_no2020H1.txt'
-add3('4.6.2', 'Bỏ 2020H1: phạt − L2', '−0,046 (−0,085; −0,015)', n1[(P, name['KAN + L2'], 'h1-30')], S1); add3('4.6.2', 'Bỏ 2020H1: phạt − Ridge', '+0,010 (−0,007; +0,027)', n1[(P, 'Ridge|rec|', 'h1-30')], S1); add('4.3', 'Bỏ 2020H1: phạt − MLP + wd', '−0,002', n1[(P, 'MLP|rec|sel', 'h1-30')][0], S1)
-ens = 'ens:KAN-bspline|rec|'; add('4.5.2', 'phạt − ensemble, p sau Holm', '0,002', Tm[(P, ens, 'h1-30')][3], SF); add('4.5.2', 'phạt − ensemble khi bỏ 2020H1, p', '0,94', n1[(P, ens, 'h1-30')][4], S1)
-for f, sh in [(M + 'report_flag_rel.txt', '+0,093 (+0,061; +0,130)')]: add3('4.3', 'phạt − MLP + wd, loss tương đối', sh, fr[(P, 'MLP|rec|sel', 'h1-30')], f)
-for f in sorted(glob.glob(M + 'report_*.txt')):
-    t = tests(rd(f)); k = (P, 'MLP|rec|sel', 'h1-30')
-    if k in t and abs(t[k][0] + .032) < .001: add3('4.3', 'phạt − MLP + wd, thước đo chính', '−0,032 (−0,064; −0,002)', t[k], f.replace('\\', '/')); break
-else: bad.append('không thấy nguồn −0,032')
+add3('4.6.2', 'Bỏ 2020H1: phạt − L2', '−0,046 (−0,085; −0,015)', n1[(P, name['KAN + L2'], 'h1-30')], S1); add3('4.6.2', 'Bỏ 2020H1: phạt − Ridge', '+0,010 (−0,007; +0,027)', n1[(P, 'Ridge|rec|', 'h1-30')], S1)
+add('4.5.2', 'phạt − ensemble khi bỏ 2020H1, p', '0,94', n1[(P, ens, 'h1-30')][4], S1)
+SX = T + 'check_extra_output.txt'; EX = {(q[0], q[1]): [float(v) for v in re.findall(r'[+-]\d+\.\d+', q[3])] for q in (l.split(' | ') for l in rd(SX).split('\n')) if len(q) > 4 and q[2] == 'h1-30'}
+for t, sh in [('thước đo chính', '−0,029 (−0,060; +0,002)'), ('loss tương đối', '+0,095 (+0,065; +0,130)')]: add3('4.3', f'phạt − MLP + wd, {t}, 10 seed', sh, EX[('10 seed, ' + t, 'MLP+wd')], SX)
+add('4.3', 'phạt − MLP + wd, bỏ 2020H1, 10 seed', '+0,001', EX[('10 seed, bỏ 2020H1', 'MLP+wd')][0], SX)
+for k, sh in [('KAN-bspline', '−0,284 (−0,369; −0,212)'), ('KAN+L2', '−0,004 (−0,036; +0,027)'), ('KAN+l15', '−0,044 (−0,076; −0,010)'), ('KAN+drop', '−0,057 (−0,100; −0,020)'), ('MLP+wd', '+0,026 (+0,006; +0,050)'), ('Ridge', '+0,034 (+0,004; +0,066)')]: add3('4.5.1', f'Bỏ độ dẫn điện, TB 1–30: phạt − {k}', sh, EX[('bỏ độ dẫn điện', k)], SX)
+add3('4.6.2', 'Bỏ 2020H1: phạt − KAN gốc', '−0,234 (−0,334; −0,151)', n1[(P, 'KAN-bspline|rec|', 'h1-30')], S1)
+# ---------- số thêm sau hai lượt phản biện
+zr = next(l.split() for l in rel.split('\n') if len(l.split()) == 14 and l.split()[2:5] == ['main|' + P, 'main|KAN+L2|rec|sel', 'h1-30']); add('4.5.1', 'phạt − L2, thống kê DM z, loss tương đối', '+3,37', float(zr[8]), SR)
+for m, sh in [('KAN gốc', '0,996'), ('KAN + phạt', '0,829')]: add('4.5.1', f'{m}, TB 1–30 khi bỏ 2020H1', sh, float(np.mean(fold['main|' + name[m]][1:])), SF)
+add('4.5.1', 'KAN + phạt, TB 1–30 trung vị seed', '0,916', acc['main|' + P][7], SF)
+add('4.4.1', 'MSE KAN gốc − Ridge', '7,78', g(K, 'MSE_e') - g('Ridge', 'MSE_e'), SD); add('4.4.1', 'phần sai số một bước so với Ridge', '0,36', g(K, 'MSE_eps') - g('Ridge', 'MSE_eps'), SD); add('4.4.1', 'sai số một bước KAN gốc cao hơn MLP + wd', '14%', 100 * (g(K, 'MSE_eps') / g(L_, 'MSE_eps') - 1), SD)
+for m, c, sh in [(K, 1, '10,28'), (PH, 1, '0,47')]: add('4.4.2', f'MSE(e^lin) − MSE(e), {m}', sh, -g(m, 'phi_tuyen'), SD)
+cm = pd.read_csv(M + 'decomp_cf.csv'); cm = cm[(cm.A == name[K]) & (cm.B == name['MLP gốc'])]; q = lambda c: float(np.median([np.fromstring(v.strip('[]').replace('\n', ' '), sep=' ').mean() for v in cm[c]]))
+add('4.4.3', 'Phản thực tế với MLP gốc, trung vị: MLP gốc', '10,1', q('netB_epsB'), M + 'decomp_cf.csv'); add('4.4.3', 'Phản thực tế với MLP gốc, trung vị: Jacobian KAN gốc', '81,7', q('netA_epsB'), M + 'decomp_cf.csv')
+pr = rd('docs/phase6_plan_risks.md'); p4 = rd('docs/phase4_method.md')
+for l, sh in [('KAN-bspline', '1,138'), ('MLP', '1,102')]: add('3.1', f'Thử nghiệm GĐ4, {l}, dự báo mức, h=30', sh, num(re.search(r'\| 15 \| mức \| ' + l + r' \|(.*)', p4)[1].split('|')[3].strip(' *')), 'docs/phase4_method.md')
+for l, sh in [('KAN-bspline', '1,344'), ('MLP', '1,247')]: add('3.1', f'Thử nghiệm GĐ4, {l}, dự báo thay đổi, h=30', sh, num(re.search(r'\| 15 \| sai phân \| ' + re.escape(l) + r' \|(.*)', p4)[1].split('|')[3].strip(' *')), 'docs/phase4_method.md')
+for i, o in [('KAN', '42 552'), ('MLP', '38 278')]: add('3.5', f'Số tham số MIMO {i}', o, (201 * 8 + 8 * 390) * 9 if i == 'KAN' else 201 * 64 + 64 + 64 * 390 + 390, 'tính tay từ kích thước lớp')
+add('3.3.2', 'Mốc S_h của Persistence', '0,26', (13 / 195) ** .5, 'tính tay: căn(13/195)')
 su, ss = tests(rd(M + 'report_fold_unseen.txt')), tests(rd(M + 'report_fold_seen.txt'))
 for r in md_table(F4, 'Bảng 4.8. ')[1]: k = (P, name[r[0]], 'h1-30'); add3('Bảng 4.8', r[0] + ', fold chưa nhìn', r[1], su[k], M + 'report_fold_unseen.txt'); add3('Bảng 4.8', r[0] + ', fold đã nhìn', r[2], ss[k], M + 'report_fold_seen.txt')
 
@@ -170,8 +187,18 @@ V = pd.read_csv(M + 'table_var.csv'); V = V[V.h == 'h1-30'].set_index('cfg').dro
 for c, a, b in [('pH_Song_SG', '0,39', '0,31'), ('Dodan_vao_nha_may', '1,47', '1,71')]: add('4.5.1', f'KAN + phạt, {c}', a, V.loc['KAN + phạt', c], SV); add('4.5.1', f'KAN + L2, {c}', b, V.loc['KAN + L2', c], SV)
 best = V.loc[['KAN gốc', 'KAN + L2', 'KAN + phạt']].idxmin(); add('4.5.1', 'Số biến phạt tốt nhất', '9', (best == 'KAN + phạt').sum(), SV); add('4.5.1', 'Số biến L2 tốt nhất', '4', (best == 'KAN + L2').sum(), SV)
 lin = rd(T + 'check_linearity_output.txt')
+for k, sh in [('KAN-bspline', '57,6%'), ('KAN\\+L2', '51,9%'), ('MLP', '2,2%'), ('KAN\\+curv', '0,6%')]: add('4.5.3', f'Phần phi tuyến của g trên tập kiểm tra, {k}', sh, 100 * float(re.search(k + r'.*?test (\S+)', lin)[1]), T + 'check_linearity_output.txt')
 for k, sh in [('KAN-bspline', '21,8%'), ('KAN\\+L2', '15,7%'), ('MLP', '1,0%'), ('KAN\\+curv', '0,1%')]: add('4.5.3', f'Phần phi tuyến của g, {k}', sh, 100 * float(re.search(k + r'.*?train (\S+)', lin)[1]), T + 'check_linearity_output.txt')
 
+for s, sh in [('lo', '13,36'), ('hi', '7,51')]: add('4.4.2', f'MSE(e^lin) − MSE(e), KAN gốc, cận ({s})', sh, -float(dt.loc[name[K], 'phi_tuyen|h1-30|' + s]), SD)
+for h, sh in [('h14', '1 065'), ('h1-30', '1 007')]: add('3.6.3', f'Số gốc trong kiểm định, {h}', sh, float(re.search(r'T_max\), ' + h + r', (\d+) gốc', mse)[1]), SF)
+# siêu tham số được chọn theo fold: đọc cfg có mức cụ thể trùng dự báo với cấu hình 'sel'
+HP = {'KAN+curv': ['30', '10', '10', '10', '10', '30'], 'MLP': ['0,01'] + ['0,001'] * 5, 'KAN+L2': ['0,03', '0,01', '0,01', '0,01', '0,003', '0,003'], 'KAN+l15': ['0,003'] * 3 + ['0,001'] * 3, 'KAN+drop': ['0,5'] * 4 + ['0,3'] * 2}
+QM = R[(R.abl == 'main') & (R.strat == 'rec')]
+for m, lv in HP.items():
+    for f, sh in zip(FO, lv):
+        s = QM[(QM.cfg == f'main|{m}|rec|sel') & (QM.fold == f)]; o = {v for d in s.hp for v in d.values()}
+        add('4.2', f'Siêu tham số được chọn, {m}, {f}', sh, float(o.pop()) if len(o) == 1 else np.nan, M + 'jobs/*.npz')
 import os
 RM = R[(R.abl == 'main') & (R.strat == 'rec')]
 def Sh(c, h): q = RM[RM.cfg == 'main|' + c].copy(); q['sf'] = q.file.str.replace('jobs', 'sens').str.replace('.npz', '.npy'); q = q[q.sf.map(os.path.exists)]; return float(np.median([np.median([np.load(f) for f in z.sf], 0) for _, z in q.groupby('fold')], 0)[h - 1])
