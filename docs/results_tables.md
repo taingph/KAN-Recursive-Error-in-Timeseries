@@ -149,7 +149,7 @@ Chép từ phase6 mục 8 (`report_flag_*.txt`, chạy trước lô 6). ΔRMSE v
 Không viết "KAN + phạt tốt hơn MLP": thứ hạng giữa hai mô hình phụ thuộc thước đo.
 
 ## 9. Sai số theo đơn vị gốc (`table_units.csv`, `pilots/p6_units.py`)
-MAE ở h14, đơn vị gốc của dữ liệu (đơn vị đo từng biến chưa được ghi trong tài liệu dữ liệu; **cần bổ sung khi viết chương 3**). Trung vị seed, TB fold. Bảng đầy đủ có thêm RMSE và TB h1–30.
+MAE ở h14, đơn vị gốc của dữ liệu (luận văn không nêu đơn vị đo từng biến; dữ liệu chỉ dùng để kiểm chứng đề tài). Trung vị seed, TB fold. Bảng đầy đủ có thêm RMSE và TB h1–30.
 
 | Biến | Persistence | Ridge | MLP + wd | GRU | KAN gốc | KAN + phạt | KAN + L2 | Trung vị quan sát |
 |---|---|---|---|---|---|---|---|---|

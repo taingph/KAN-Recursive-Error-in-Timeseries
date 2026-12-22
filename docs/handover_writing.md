@@ -44,6 +44,6 @@ Thực nghiệm **đã đóng băng** (code: git `3e19eb4`; đóng GĐ6: `fb8bf4
 - **Ý nghĩa thực tế:** ở h14 các mô hình chỉ hơn Persistence 1–20%. Với pH thì không hơn.
 
 ## Còn thiếu và cần hỏi người dùng
-- **Đơn vị đo của 13 biến** (bảng đơn vị gốc, chương 3).
+- Đơn vị đo của 13 biến: **không cần** (quyết định 22/12/2026), vì dữ liệu chỉ dùng để kiểm chứng đề tài. Sai số đơn vị gốc ghi là "đơn vị của bộ dữ liệu".
 - Định dạng luận văn: mẫu của trường, LaTeX hay Word, ngôn ngữ.
 - Hình bổ sung nếu cần (ví dụ biểu đồ hiệu ứng C3–C6). Vẽ bằng dữ liệu `results/main/*.csv` và `report_*.txt`, không chạy lại thực nghiệm.

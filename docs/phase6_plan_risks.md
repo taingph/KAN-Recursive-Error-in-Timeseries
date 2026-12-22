@@ -453,7 +453,7 @@ Chi tiết trong `docs/results_tables.md`. Script: `pilots/p6_decomp.py` (self-c
 
 Việc cuối của bước 6:
 - Kiểm tra xác nhận theo nhóm fold (`results_tables.md` mục 6): C3, C5, C5b và E1 vững; C4 cùng chiều; **C6 không vững** (chỉ có ý nghĩa ở nhóm fold chưa dùng). Diễn đạt C6: "ngang hoặc hơn", không viết "tốt hơn".
-- Bảng sai số theo đơn vị gốc (mục 9): đơn vị đo của từng biến **chưa được ghi**, cần bổ sung ở chương 3.
+- Bảng sai số theo đơn vị gốc (mục 9): đơn vị đo của từng biến **chưa được ghi**, cần bổ sung ở chương 3. *(22/12: bỏ yêu cầu này; luận văn không nêu đơn vị đo.)*
 - Mọi bảng cho chương 4–8 gom ở `docs/results_tables.md`.
 
 Việc còn lại: viết luận văn ở phiên riêng; đọc Diebold 2015 khi viết chương 4.
