@@ -1,5 +1,9 @@
 # Giai đoạn 3 — Khảo sát và tiền xử lý dữ liệu
 
+> **Ghi chú khi viết luận văn (22/12/2026).** Tài liệu này là bản ghi quyết định tại thời điểm chốt. Khi mâu thuẫn: `results_tables.md` và `handover_writing.md` được ưu tiên.
+> - Vẫn hiệu lực toàn bộ. Phân tích độ nhạy mốc 04/2019 đã chạy (A3, phase6 mục 8, lô 4).
+> - Số RMSE ở đây là Ridge trên 11 biến, **không** so được với bảng kết quả chính (13 biến).
+
 **Trạng thái:** ĐÃ CHỐT (16/12/2026). Giai đoạn tiếp theo: Giai đoạn 4 — Thiết kế phương pháp.
 
 **Mã:**

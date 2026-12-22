@@ -1,5 +1,11 @@
 # Giai đoạn 1 — Định hình vấn đề & câu hỏi nghiên cứu
 
+> **Ghi chú khi viết luận văn (22/12/2026).** Tài liệu này là bản ghi quyết định tại thời điểm chốt. Khi mâu thuẫn: `results_tables.md` và `handover_writing.md` được ưu tiên.
+> - RQ1: mốc "Direct" được thực hiện bằng **MIMO**, không phải Direct thật (GĐ5 mục 2.4). Khung 5 kênh giữ nguyên; kênh 2 đo bằng S_h.
+> - RQ2: scheduled sampling và DaD đã bỏ (GĐ5 mục 4); chỉ còn rollout loss K = 14 làm nhóm so sánh.
+> - RQ3: bỏ LSTM và seasonal-naive năm (GĐ5 mục 2). "Ngân sách tham số tương đương" nghĩa là khoảng 13–15 nghìn tham số (GĐ5 mục 1).
+> - Bảng pilot và kết luận 1–4 dùng cấu hình cũ (nội suy hai phía, dự báo mức, không log). **Không trích số ở đây làm kết quả**; GĐ4 mục 6.1 cho thấy con số "4–8 lần" không còn đúng.
+
 **Trạng thái:** ĐÃ CHỐT (16/12/2026). Giai đoạn tiếp theo: Giai đoạn 2 — Tổng quan tài liệu.
 
 ## Lộ trình nghiên cứu

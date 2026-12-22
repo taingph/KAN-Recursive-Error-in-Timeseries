@@ -1,5 +1,10 @@
 # Giai đoạn 5 — Thiết kế thực nghiệm
 
+> **Ghi chú khi viết luận văn (22/12/2026).** Tài liệu này là bản ghi quyết định tại thời điểm chốt. Khi mâu thuẫn: `results_tables.md` và `handover_writing.md` được ưu tiên.
+> - Thiết kế vẫn hiệu lực. Bổ sung sau đó: seed 5–9 cho KAN-bspline và MLP (lô 6); S_h thay γ_h; khám phá xL2; mã chính là `src/experiment.py`.
+> - Mục 7.1 giả định bảng RMSE và kiểm định MSE cho cùng thứ hạng: **không còn đúng** (phase6 mục 8, cờ 2).
+> - Mục 7.5 (TOST) đã bỏ. Số pilot ở mục 2–4, 7.7 (1 seed) không dùng làm kết quả.
+
 **Trạng thái:** **ĐÃ CHỐT (18/12/2026).** Quyết định ở mục 12; danh sách lần chạy ở mục 9. Giai đoạn tiếp theo: GĐ6 — Kế hoạch và rủi ro.
 
 **Mã (GĐ5):**

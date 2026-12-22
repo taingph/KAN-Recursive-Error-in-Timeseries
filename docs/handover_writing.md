@@ -1,12 +1,13 @@
 # Bàn giao cho phiên viết luận văn (19/12/2026)
 
-Thực nghiệm **đã đóng băng** (git `fb8bf49`). Phiên viết **không** chạy thêm thực nghiệm. Nếu thấy thiếu số, chỉ đọc lại từ `results/main` bằng các script có sẵn.
+Thực nghiệm **đã đóng băng** (code: git `3e19eb4`; đóng GĐ6: `fb8bf49`). Phiên viết **không** chạy thêm thực nghiệm. Nếu thấy thiếu số, chỉ đọc lại từ `results/main` bằng các script có sẵn.
 
 ## Nguồn
 | Cần gì | Ở đâu |
 |---|---|
 | Khung 9 chương và ánh xạ RQ → chương | `docs/phase6_plan_risks.md` mục 5 |
-| Mọi bảng số (RQ1–3, xác nhận theo fold, độ nhạy, đơn vị gốc) | `docs/results_tables.md` |
+| Bảng số chính (độ chính xác, RQ1–3, xác nhận theo fold, độ nhạy, đơn vị gốc) | `docs/results_tables.md` |
+| Ablation A1–A6, A8 (seed 0–4) | `docs/phase6_plan_risks.md` mục 8, "Lô 4" |
 | Hình | `results/figures/f1_rmse_theo_h.png`, `f2_phan_ra_theo_h.png`, `f3_S_h.png` |
 | Chương 2 (tổng quan) | `docs/phase2_literature_review.md` |
 | Chương 3 (dữ liệu) | `docs/phase3_data.md` |
@@ -18,7 +19,7 @@ Thực nghiệm **đã đóng băng** (git `fb8bf49`). Phiên viết **không** 
 ## Kết luận đã chốt (viết đúng như sau)
 1. **RQ1:** KAN đệ quy sai thêm chủ yếu qua **lan truyền** (độ lợi Jacobian lớn; S_h tăng theo h) và qua **phương sai giữa seed** (EV khoảng 1/3 MSE). Sai số 1 bước chỉ lớn hơn MLP khoảng 14%. Độ cong (phần chẵn) dưới 2% MSE. Rời miền dữ liệu chỉ rõ ở Chebyshev.
 2. **RQ2 (nhánh B):** dùng nguyên văn câu đóng góp ở phase6 mục 8 ("QUYẾT ĐỊNH … nhánh B").
-   - C3, C5, C5b vững.
+   - C3, C5b vững qua cả tách nhóm fold lẫn đổi trọng số biến. C5 vững qua tách fold nhưng **mất ý nghĩa khi dùng loss tương đối theo biến** (`results_tables.md` mục 8); phải nói rõ.
    - C4 có ý nghĩa theo thước đo đăng ký trước, nhưng phụ thuộc cách gán trọng số biến; phạt kém L2 ở ba biến trạm sông.
    - C6: viết "ngang hoặc hơn ensemble 5 KAN gốc, với chi phí bằng 1/5", **không** viết "tốt hơn".
    - Phạt kém Ridge (E3). Phạt đệ quy ngang phạt MIMO (E4).
@@ -27,7 +28,7 @@ Thực nghiệm **đã đóng băng** (git `fb8bf49`). Phiên viết **không** 
 5. **Không viết:**
    - "KAN + phạt tốt hơn MLP": thứ hạng phụ thuộc thước đo.
    - "lợi ích đến từ hình dạng chứ không phải độ lớn": không được khẳng định.
-   - Bất cứ điều gì về ý tưởng đã loại bỏ ở GĐ1 (xem memory `thesis-scope`).
+   - Bất cứ điều gì về ý tưởng đã loại bỏ ở GĐ1 ("KAN-Rectify", xem cuối `phase1_problem_definition.md`).
 
 ## Viết thận trọng
 - **Phản thực tế chéo:** chỉ khẳng định chiều (đổi Jacobian ảnh hưởng mạnh hơn đổi ε). Tương tác lớn, không phân bổ cộng tính được. Giả thuyết về dừng sớm theo rollout val chưa được kiểm.

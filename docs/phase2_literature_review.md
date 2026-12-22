@@ -1,5 +1,10 @@
 # Giai đoạn 2 — Tổng quan tài liệu
 
+> **Ghi chú khi viết luận văn (22/12/2026).** Tài liệu này là bản ghi quyết định tại thời điểm chốt. Khi mâu thuẫn: `results_tables.md` và `handover_writing.md` được ưu tiên.
+> - Phần lớn công trình ngoài mức A mới đọc tiêu đề và tóm tắt (ký hiệu ✔, ◐). Cập nhật về các bài đã đọc thêm và về tính mới nằm ở **GĐ4 mục 5**; dùng nó cùng tài liệu này khi viết chương 2.
+> - **Phạt độ cong cho KAN không mới** (Bagrow 2026; Cang et al. 2024). Ô "Không tìm thấy công trình nào phạt độ cong của KAN" ở mục 3.2 chỉ đúng với mục đích rollout.
+> - Cơ chế dự đoán cho phạt độ cong (kênh 3) không được xác nhận.
+
 **Trạng thái:** ĐÃ CHỐT (16/12/2026). Giai đoạn tiếp theo: Giai đoạn 3 — Khảo sát & tiền xử lý dữ liệu. Các bài mức B (mục 4) sẽ đọc trong GĐ4; ưu tiên bài COMPSAC 2026 để kiểm tra lại tính mới của RQ1.
 v2 bổ sung: kết quả 8 truy vấn Scopus và nội dung đọc từ 7 bài mức A trong `literature/`.
 

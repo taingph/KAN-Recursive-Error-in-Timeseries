@@ -1,5 +1,10 @@
 # Giai đoạn 6 — Kế hoạch thực hiện và rủi ro
 
+> **Ghi chú khi viết luận văn (22/12/2026).** Tài liệu này là bản ghi quyết định tại thời điểm chốt. Khi mâu thuẫn: `results_tables.md` và `handover_writing.md` được ưu tiên.
+> - Mục 1–4 là kế hoạch và benchmark **trước khi chạy**; dòng "chỉ chạy khi người dùng ra lệnh" đã qua, mọi lô đã xong.
+> - Mục 5: kênh 2 đo bằng **S_h** (không phải γ_h).
+> - Mục 8 là nhật ký theo thời gian. **Bảng trong lô 1–4 và cờ 2–3 dùng 5 seed**; số cuối (10 seed cho KAN-bspline và MLP) ở `results_tables.md`. Ví dụ KAN gốc h1–30 1,400 → 1,261.
+
 **Trạng thái:** **ĐÃ CHỐT (18/12/2026).** Người dùng đồng ý mọi đề xuất (D1–D6, P1–P4; xem mục 7). Bước tiếp theo: lô 1 của thực nghiệm chính (mục 3, bước 1), chỉ chạy khi người dùng ra lệnh.
 
 **Mã (GĐ6):**
@@ -8,7 +13,7 @@
 - `pilots/run_main.ps1`: khởi động hoặc chạy tiếp một lô ở chế độ chạy ngầm. `pilots/progress6.ps1`: xem tiến độ.
 - `pilots/p6_report.py`: kế thừa `p5_report.py` (bảng, đường h, DM–HLN gộp fold, bootstrap hai tầng, Holm).
 - `pilots/p6_bench.py`, `pilots/p6_bench.ps1`: benchmark phần cứng; số đo ở `pilots/results/p6_bench.jsonl`.
-- Kết quả thử: `results/smoke/` (smoke test 4 lô), `results/calib/` (lô 1 thật trên 1 fold, để hiệu chỉnh thời gian).
+- Kết quả thử: `archive/results/smoke/` (smoke test 4 lô), `archive/results/calib/` (lô 1 thật trên 1 fold, để hiệu chỉnh thời gian).
 
 Không mở lại quyết định nào của GĐ1–GĐ5. Có một chỗ hai mục của GĐ5 mâu thuẫn nhau (mục 2.4 dưới đây, câu hỏi P1).
 
@@ -61,7 +66,7 @@ CPU bão hòa ở khoảng **15 mô hình·epoch/s**, dù chia tiến trình và
 
 Tính tương đương: Adam là phép toán theo từng phần tử, và loss gộp là tổng các loss riêng, nên gradient của các mô hình không trộn vào nhau. Weight decay coupled của Adam tương đương cộng (wd/2)·‖θ‖² vào loss, nên wd và λ được phép khác nhau giữa các mô hình trong cùng group. Dừng sớm được tính riêng cho từng mô hình. Self-check (`python src/vtrain.py <xlsx>`, 3 mô hình có wd và λ khác nhau, 120 epoch): val lệch tương đối dưới 3·10⁻⁴, epoch dừng trùng khớp, dự báo test lệch tối đa 4,5·10⁻⁴ trên thang Z. Phần lệch này là sai số làm tròn do thứ tự phép cộng khác nhau.
 
-**Đối chiếu với pilot (lô 1 chạy thật trên fold 2022H2, `results/calib/`):** Ridge h1–30 = 0,859, trùng khớp pilot C. MLP + wd 1e-2 cho 0,919 (pilot T: 0,918). KAN-bspline 5 seed cho 1,033 (pilot T, 1 seed: 1,044).
+**Đối chiếu với pilot (lô 1 chạy thật trên fold 2022H2, `archive/results/calib/`):** Ridge h1–30 = 0,859, trùng khớp pilot C. MLP + wd 1e-2 cho 0,919 (pilot T: 0,918). KAN-bspline 5 seed cho 1,033 (pilot T, 1 seed: 1,044).
 
 ### 1.4 Ước lượng lại thời gian
 Lô 1 thật trên fold 2022H2 mất **3,5 phút đồng hồ** (76 job). Các ước lượng dưới đây dựa trên benchmark và lần chạy này. Group chạy tới epoch dừng muộn nhất của các mô hình trong group, nên đã tính phần lãng phí đó.
@@ -110,7 +115,7 @@ Script báo: số job xong trên tổng theo từng lô, lô đang chạy, thờ
 - Phần có điều kiện (phạt + dropout) là cờ `--conditional`, chỉ chạy khi người dùng đồng ý sau lô 2.
 
 ### 2.5 Smoke test (đã chạy, 18/12/2026)
-`results/smoke/`: fold 2022H2, seed 0–1, tối đa 60 epoch. Cả 4 lô, mọi loại mô hình và mọi ablation (110 job), không có lỗi.
+`archive/results/smoke/`: fold 2022H2, seed 0–1, tối đa 60 epoch. Cả 4 lô, mọi loại mô hình và mọi ablation (110 job), không có lỗi.
 1. **Dừng giữa chừng và resume:** đang ở lô 1 thì dừng toàn bộ tiến trình khi đã xong 21/34 job. Script tiến độ báo "DA DUNG". Chạy lại thì chỉ còn 13/34 job, **0 job cũ bị ghi lại**, và lô xong.
 2. Lô 4 tự chọn λ và wd từ kết quả smoke của lô 1–2.
 3. `p6_report.py` đọc kết quả: bảng theo cấu hình và theo fold, cấu hình `sel`, đường h1…h30 (`report_curves.csv`), DM–HLN gộp fold, bootstrap hai tầng, Holm trên C3–C6, và C6 so với ensemble 5 seed. Các con số của smoke test vô nghĩa (60 epoch, 2 seed, 1 fold).
@@ -155,7 +160,7 @@ Xác suất và tác động: T (thấp), V (vừa), C (cao).
 | R4 | **Mốc đổi chế độ đo 04/2019** làm lệch kết luận (fold 2020H1 có train hoàn toàn thuộc chế độ cũ) | V | V | Thứ hạng ở 2020H1 khác hẳn các fold khác; A3 đổi thứ hạng | Bảng theo fold luôn có; kiểm tra kết luận khi bỏ 2020H1 (GĐ5 mục 11); A3 ở lô 4. Nếu A3 đổi thứ hạng chính thì ghi là giới hạn và báo cáo riêng các fold 2021–2022. *Giả định cài đặt cần xác nhận (P2):* A3 chỉ bỏ các gốc train có cửa sổ bắt đầu trước 01/04/2019; scaler và mô hình điền vẫn fit trên toàn bộ train của fold |
 | R5 | **Nợ đọc toàn văn bài thống kê** (DM 1995, HLN 1997, Quaedvlieg 2021, MCS 2011, Holm 1979, DropKAN 2024) | C (chưa đọc) | V | Hội đồng hỏi chi tiết (băng thông HAC, gộp fold, hướng một phía) | Đọc song song với lô 1–3 (bước 7). Danh sách đã có ở GĐ5 mục 13.5. Ưu tiên: HLN (công thức hiệu chỉnh đang dùng), Quaedvlieg (cơ sở cho việc gộp h1–30), Hansen et al. (tham số MCS). Người dùng tự tải bài qua Scopus bằng các query ở GĐ5 **Cập nhật 19/12:** hạ mức. Kết luận không phụ thuộc chi tiết cài DM, vì bootstrap hai tầng và MCS cho cùng kết luận. Chỉ đọc Diebold (2015, JBES) khi viết chương 4; các bài gốc chỉ cần đọc phần công thức để trích dẫn. Không trích dẫn bài chưa đọc |
 | R6 | Mô hình phân kỳ (Chebyshev, rollout loss) chi phối trung bình | V | V | Cột `diverged` | Quy tắc GĐ5 mục 6.4 (TB + trung vị seed, cắt ở 10 × Persistence khi kiểm định) |
-| R7 | Kết quả trên GPU khác pilot trên CPU | T | T | Lô 1 không qua điểm kiểm tra 1(b–c) | Đã đối chiếu ở `results/calib` (mục 1.3); toàn bộ thực nghiệm chính chạy trên một bản torch |
+| R7 | Kết quả trên GPU khác pilot trên CPU | T | T | Lô 1 không qua điểm kiểm tra 1(b–c) | Đã đối chiếu ở `archive/results/calib` (mục 1.3); toàn bộ thực nghiệm chính chạy trên một bản torch |
 | R8 | Thiết kế đã nhìn 3 fold test ở GĐ4 | Đã xảy ra | V | — | Báo cáo riêng 3 fold chưa dùng (GĐ5 mục 5) **Đã kiểm 19/12:** fold chưa dùng không cho kết quả tốt hơn fold đã dùng; C3, C5, C5b vững; C6 không vững (`results_tables.md` mục 6) |
 | R9 | Ridge vẫn tốt nhất | C | T | — | Đã chấp nhận ở GĐ5: báo cáo "thu hẹp khoảng cách còn X ± Y" |
 | R10 | Lỗi cài đặt trong mã mới (vmap, γ_h, A8) | T | C | Self-check, điểm kiểm tra 1(b–c) | Self-check đã qua; `calib` khớp pilot. Phép thử γ_h trên mô hình thật chưa có mốc so sánh: kiểm tra tính hợp lý ở bước 6 **Đã giải quyết 19/12:** γ_h không có thông tin, đã thay bằng S_h (có self-check AR(1), AR(2)); phản thực tế tái lập đúng e^lin đã lưu |

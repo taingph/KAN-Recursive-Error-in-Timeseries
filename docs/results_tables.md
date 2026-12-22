@@ -7,6 +7,39 @@ Nguồn: `results/main` (1 672 job: lô 1–6). Lệnh tái tạo:
 
 Quy ước: dự báo đệ quy, tập `main`. Phân rã: thang Z ×100, TB ô quan sát; TB seed trong fold rồi TB 6 fold; job phân kỳ bị loại khỏi kênh 1–3 và 5 (số job phân kỳ ghi riêng). Khoảng tin cậy 95%: bootstrap seed trong fold.
 
+## 0. Độ chính xác: bảng tổng hợp (RQ3, 6 fold)
+Nguồn: `report_final_mse.txt`. RMSE theo std train, TB 13 biến, TB seed rồi TB fold. KAN-bspline và MLP: 10 seed; cấu hình học khác: 5 seed; baseline tất định: 1 lần. "sel" = siêu tham số chọn theo rollout val.
+
+| Mô hình (đệ quy, trừ khi ghi MIMO) | h1 | h7 | h14 | h30 | h1–30 | h1–30 trung vị seed | Job phân kỳ |
+|---|---|---|---|---|---|---|---|
+| Ridge | 0,482 | 0,834 | 0,893 | 0,993 | 0,880 | 0,880 | 0/6 |
+| MLP + wd (chọn) | 0,484 | 0,874 | 0,888 | 0,969 | 0,894 | 0,893 | 0/60 |
+| KAN + phạt độ cong | 0,492 | 0,884 | 0,929 | 1,014 | 0,914 | 0,916 | 0/30 |
+| GRU | 0,509 | 0,887 | 0,948 | 1,010 | 0,919 | 0,921 | 0/30 |
+| VAR-OLS | 0,524 | 0,891 | 0,947 | 1,022 | 0,925 | 0,925 | 0/6 |
+| KAN + L2 | 0,497 | 0,913 | 0,925 | 1,040 | 0,939 | 0,942 | 0/30 |
+| KAN + L1.5 | 0,501 | 0,944 | 0,951 | 1,082 | 0,972 | 0,970 | 0/30 |
+| Persistence + lịch | 0,509 | 0,965 | 0,970 | 1,041 | 0,974 | 0,974 | 0/6 |
+| KAN + dropout | 0,498 | 0,933 | 0,979 | 1,149 | 0,993 | 0,990 | 0/30 |
+| Persistence | 0,513 | 1,002 | 0,972 | 1,057 | 0,997 | 0,997 | 0/6 |
+| SNaive15 | 0,972 | 0,978 | 0,982 | 1,057 | 1,015 | 1,015 | 0/6 |
+| KAN + rollout loss | 0,521 | 1,036 | 1,096 | 1,301 | 1,106 | 1,078 | 0/30 |
+| KAN-bspline-tanh | 0,515 | 1,011 | 1,109 | 1,352 | 1,115 | 1,108 | 0/30 |
+| KAN-rbf | 0,514 | 1,021 | 1,098 | 1,517 | 1,156 | 1,089 | 0/30 |
+| KAN-bspline (gốc) | 0,512 | 1,026 | 1,171 | 1,963 | 1,261 | 1,171 | 1/60 |
+| MLP gốc (wd 1e-4) | 0,517 | 0,990 | 1,197 | 39,536 | 3,569 | 1,364 | 3/60 |
+| KAN-cheb | 0,525 | 1,140 | 1,436 | 24,162 | 4,872 | 1,729 | 4/30 |
+| Ridge-MIMO | 0,482 | 0,861 | 0,932 | 1,100 | 0,938 | 0,938 | 0/6 |
+| KAN + phạt MIMO | 0,521 | 0,920 | 0,910 | 0,959 | 0,916 | 0,916 | 0/30 |
+| MLP MIMO (wd chọn) | 0,501 | 0,923 | 0,928 | 1,021 | 0,939 | 0,939 | 0/60 |
+| KAN-bspline MIMO | 0,522 | 0,958 | 0,961 | 1,026 | 0,965 | 0,960 | 0/60 |
+| KAN-rbf MIMO | 0,520 | 0,982 | 0,959 | 1,042 | 0,980 | 0,979 | 0/30 |
+
+**Lưu ý khi đọc:**
+- Cấu hình có job phân kỳ (MLP gốc, KAN-cheb) có TB h30 bị thổi phồng; đọc kèm trung vị. KAN-bspline: TB 1,261, trung vị 1,171.
+- Hình `f1` vẽ **trung vị seed** (KAN gốc ở h30 khoảng 1,5), còn bảng này là **TB seed** (1,963). Ghi rõ trong chú thích hình.
+- Ablation (A1–A6, A8) nằm ở phase6 mục 8, "Lô 4". Cột "chính" ở đó dùng seed 0–4 để ghép cặp (KAN gốc 1,400), nên khác bảng này.
+
 ## 1. Phân rã 5 kênh (RQ1), TB h1–30
 
 | Cấu hình | Phân kỳ | MSE(e) | Kênh 1: MSE(ε) [CI] | Lan truyền ròng [CI] | MSE(even) | S_h TB | EV (kênh 4) | EV / MSE |
@@ -53,7 +86,7 @@ e^lin[A ← ε_B] là sai số 1 bước của B lan truyền bậc nhất qua J
 - `f3_S_h.png`: S_h theo h.
 
 ## 4. Bảng theo biến và theo fold (`table_var.csv`, `table_fold.csv`)
-RMSE TB h1–30, trung vị seed, TB fold. Phạt độ cong tốt nhất trong nhóm KAN đệ quy ở 9/13 biến. 4 biến còn lại phạt kém L2: 3 biến trạm sông (pH 0,39 so với 0,31; Mangan 0,98 so với 0,95; NH3 1,78 so với 1,76) và pH vào nhà máy (1,01 so với 0,98). KAN + phạt tốt hơn L2 rõ nhất ở Dodan (1,47 so với 1,72) và DO (1,05 so với 1,19); điều này khớp với cờ 2 (Dodan chi phối loss gộp). Theo fold, Ridge tốt nhất ở 2020H1 và 2021H1. Các cấu hình đã regularize nằm sát nhau ở mọi fold. KAN gốc kém nhất ở mọi fold, rõ nhất ở 2020H1 (2,08).
+RMSE TB h1–30, trung vị seed, TB fold. Phạt độ cong tốt nhất trong nhóm KAN đệ quy ở 9/13 biến. 4 biến còn lại phạt kém L2: 3 biến trạm sông (pH 0,39 so với 0,31; Mangan 0,98 so với 0,95; NH3 1,78 so với 1,76) và pH vào nhà máy (1,01 so với 0,98). KAN + phạt tốt hơn L2 rõ nhất ở Dodan (1,47 so với 1,72) và DO (1,05 so với 1,19); điều này khớp với cờ 2 (Dodan chi phối loss gộp). Theo fold, Ridge tốt nhất ở 2020H1 và 2021H1. Các cấu hình đã regularize nằm sát nhau ở mọi fold. KAN gốc kém nhất trong các mô hình học ở mọi fold, rõ nhất ở 2020H1 (2,08).
 
 ## 5. RQ2: họ giả thuyết đăng ký trước C3–C6 và các phép thử E (6 fold)
 Nguồn: `report_final_mse.txt`. ΔRMSE = phạt − đối chứng, chuẩn hóa, TB 13 biến; âm nghĩa là phạt tốt hơn. CI 95% từ bootstrap hai tầng. p là DM–HLN gộp fold, một phía, sau Holm trên C3–C6. Loss của cấu hình có phân kỳ được cắt ở 10 × Persistence.
@@ -103,7 +136,7 @@ Nguồn: `report_final_{mse,rel}.txt` và `report_fold_*.txt`.
 Mô hình đứng đầu tập thay đổi theo thước đo: Ridge (MSE gộp, 6 fold), MLP + wd (loss tương đối), Ridge-MIMO (fold chưa dùng, h14). Tập rộng: Ridge, MLP, GRU, VAR và KAN + phạt không phân biệt được. Ở h14 trên fold đã dùng, KAN + rollout loss nằm trong tập (p 0,12), nên việc loại nó chỉ vững ở h1–30.
 
 ## 8. Độ nhạy theo trọng số biến và theo fold 2020H1 (cờ 2)
-Chép từ phase6 mục 8 (`report_flag_*.txt`). ΔRMSE và CI, âm nghĩa là phạt tốt hơn.
+Chép từ phase6 mục 8 (`report_flag_*.txt`, chạy trước lô 6). ΔRMSE và CI, âm nghĩa là phạt tốt hơn. Dòng "Phạt − MLP chọn wd" dùng MLP 5 seed; C4–C5b không bị lô 6 ảnh hưởng.
 
 | Phép thử | Đăng ký trước | Bỏ 2020H1 | Loss tương đối theo biến |
 |---|---|---|---|
@@ -135,6 +168,6 @@ MAE ở h14, đơn vị gốc của dữ liệu (đơn vị đo từng biến ch
 | DO | 0,695 | 0,638 | 0,629 | 0,620 | 0,713 | 0,604 | 0,654 | 2,62 |
 
 Ý nghĩa thực tế ở h14:
-- MAE của mô hình tốt nhất bằng 13–45% mức trung vị của biến, đa số khoảng 20–25%.
-- Mô hình tốt nhất cho mỗi biến chỉ hơn Persistence 1–20%, đa số 7–16%. Cao nhất là SS (20%), thấp nhất là Man sông (1%).
+- Trừ hai biến pH (dưới 2%), MAE của mô hình tốt nhất bằng 13–45% mức trung vị của biến, đa số khoảng 20–25%.
+- Mô hình tốt nhất cho mỗi biến chỉ hơn Persistence 1–20%, đa số 7–16%. Cao nhất là SS (20%), thấp nhất là pH sông và Man sông (khoảng 1%); pH nhà máy không hơn.
 - Với pH, không mô hình nào tốt hơn Persistence rõ rệt: ở pH nhà máy, Persistence là tốt nhất. Đây là điều cần nói rõ ở chương thảo luận: dự báo 14 ngày cho vận hành chỉ cải thiện vừa phải so với giả định "giữ nguyên".

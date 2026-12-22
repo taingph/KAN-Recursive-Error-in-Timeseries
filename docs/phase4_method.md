@@ -1,5 +1,11 @@
 # Giai đoạn 4 — Thiết kế phương pháp
 
+> **Ghi chú khi viết luận văn (22/12/2026).** Tài liệu này là bản ghi quyết định tại thời điểm chốt. Khi mâu thuẫn: `results_tables.md` và `handover_writing.md` được ưu tiên.
+> - **Mọi số ở mục 4 và 6 là pilot (3 fold).** Kết quả chính thức ở `results_tables.md`.
+> - "Kênh 4 là nguồn chính" (tóm tắt, 6.4, mục 7) đã thay: phần vượt chủ yếu qua **lan truyền**, EV khoảng 1/3 MSE.
+> - "Phạt độ cong tác động qua kênh 4 / lợi ích đến từ hình dạng, không phải độ lớn" **không được khẳng định**: cơ chế là giảm S_h và EV; so với L2 theo nhánh B (phase6 mục 8).
+> - "Probe vào phụ lục": luận văn không có phụ lục; probe không dùng.
+
 **Trạng thái:** **ĐÃ CHỐT (17/12/2026).** Người dùng đồng ý toàn bộ đề xuất ở mục 7; quyết định ghi ở mục 7.
 
 **Mã:**
