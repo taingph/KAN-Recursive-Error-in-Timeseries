@@ -1,0 +1,4 @@
+KAN+curv|rec|sel 30 phần phi tuyến của g: train 0.0013 test 0.0058 max [0.013 0.044] nút ẩn ngoài [-1,1]: 0.0046
+KAN+L2|rec|sel 30 phần phi tuyến của g: train 0.1571 test 0.5192 max [0.224 2.576] nút ẩn ngoài [-1,1]: 0.0000
+KAN-bspline|rec| 30 phần phi tuyến của g: train 0.2183 test 0.5764 max [0.319 5.37 ] nút ẩn ngoài [-1,1]: 0.3022
+MLP|rec|sel 30 phần phi tuyến của g: train 0.0104 test 0.0222 max [0.025 0.113] nút ẩn ngoài [-1,1]: -1.0000

@@ -1,4 +1,4 @@
-"""Khung đo năm kênh sai số đệ quy (RQ1) — định nghĩa: docs/phase4_method.md, mục 1.
+"""Khung đo năm kênh sai số đệ quy (RQ1) — định nghĩa: Chương 3 của báo cáo.
 
 Ký hiệu: s_h = cửa sổ trạng thái thật (L ngày) trước thời điểm t+h; ŝ_h = cửa sổ do mô hình tự sinh khi rollout;
 δ_h = ŝ_h − s_h; F = ánh xạ 1 bước (cửa sổ, lịch) -> mức ngày kế tiếp (đã gồm "+ x_{t-1}" nếu dự báo sai phân).
@@ -87,7 +87,7 @@ def knn_ratio(Wtrain, A, B):
 
 def sparse_frac(Wtrain, Q, G=5, thr=0.02):
     """Kênh 5 (đặc thù spline): tỷ lệ tọa độ đầu vào rơi vào ô lưới (G ô đều trên [-1,1] + 2 ô ngoài) mà train
-    chiếm < thr số điểm của tọa độ đó — ô 'thưa dữ liệu', nơi hệ số spline được ước lượng từ ít mẫu (GĐ2, mục 2.2)."""
+    chiếm < thr số điểm của tọa độ đó — ô 'thưa dữ liệu', nơi hệ số spline được ước lượng từ ít mẫu."""
     edges = np.r_[-np.inf, np.linspace(-1, 1, G + 1), np.inf]
     a, q = Wtrain.reshape(len(Wtrain), -1), Q.reshape(len(Q), -1)
     occ = np.stack([np.histogram(a[:, j], edges)[0] / len(a) for j in range(a.shape[1])])  # (dim, G+2)

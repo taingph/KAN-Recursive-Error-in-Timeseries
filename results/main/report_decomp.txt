@@ -1,4 +1,4 @@
-﻿
+
 == Phân rã h14 (×100, thang Z; TB seed rồi TB fold; job phân kỳ bị loại khỏi kênh 1–3, 5) ==
                        n_job  n_phan_ky  MSE_e|h14  MSE_eps|h14  lan_truyen_rong|h14  phi_tuyen|h14  MSE_even|h14  bias_eps|h14  S|h14  EV|h14  EV/MSE|h14
 cfg                                                                                                                                                       

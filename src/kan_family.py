@@ -1,4 +1,4 @@
-"""Họ KAN cho GĐ4 (docs/phase4_method.md, mục 2): một lớp KAN = nhánh nền SiLU tuyến tính + tổ hợp basis theo từng cạnh.
+"""Họ KAN: một lớp KAN = nhánh nền SiLU tuyến tính + tổ hợp basis theo từng cạnh.
     y_o = Σ_i [ w_oi·silu(x_i) + Σ_j c_oij·φ_j(x_i) ]
 Ba basis, cùng cấu trúc, chỉ khác φ:
   'bspline' : B-spline bậc k trên lưới đều [-1, 1] mở rộng k ô mỗi phía (như efficient-kan) — cục bộ.
@@ -7,8 +7,7 @@ Ba basis, cùng cấu trúc, chỉ khác φ:
 Phạt độ cong (RQ2): R = mean_{cạnh} mean_{u∈lưới dày [-1,1]} (∂²φ_cạnh(u)/∂u²)², φ gồm cả nhánh SiLU, tính bằng sai phân bậc 2 trên lưới dày,
 dùng chung cho cả ba basis để so sánh công bằng. Với B-spline lưới đều đây là phạt kiểu O'Sullivan (∫f''²), họ hàng gần
 của P-spline sai phân bậc 2 (Eilers & Marx 1996).
-Self-check (đối chiếu efficient-kan, pykan):  uv run --no-project --with torch --with numpy --with pykan
-    --with git+https://github.com/Blealtan/efficient-kan python src/kan_family.py
+Self-check: python src/kan_family.py (đối chiếu thêm với efficient-kan và pykan nếu hai gói này đã được cài)
 """
 import math, torch, torch.nn as nn, torch.nn.functional as F
 
@@ -16,7 +15,7 @@ import math, torch, torch.nn as nn, torch.nn.functional as F
 class KANLayer(nn.Module):
     def __init__(s, i, o, basis='bspline', G=5, k=3):
         super().__init__(); s.basis, s.k = basis, k
-        if basis in ('bspline', 'bspline_tanh'):  # bspline_tanh: B-spline trên tanh(x) — nhánh kiểm soát cho Chebyshev (GĐ4 mục 2)
+        if basis in ('bspline', 'bspline_tanh'):  # bspline_tanh: B-spline trên tanh(x) — nhánh kiểm soát cho Chebyshev
             h = 2 / G; s.register_buffer('grid', torch.arange(-k, G + k + 1, dtype=torch.float32) * h - 1); nb = G + k
         elif basis == 'rbf':
             s.register_buffer('ctr', torch.linspace(-1, 1, G)); s.width = 2 / (G - 1); nb = G
@@ -55,7 +54,7 @@ class KANLayer(nn.Module):
 
     def l15(s):
         """Chuẩn (2,2,1) của Wᵀ theo LipKAN (Li et al., NeurIPS 2025, Alg. 1): Σ_o ‖W_o‖_F, nhóm theo nơ-ron ra
-        (giống ‖Wᵀ‖_{2,1} của Bartlett 2017). Giả định của ta: gộp w_oi của nhánh SiLU như một hàm cơ sở nữa, cho khớp curvature()."""
+        (giống ‖Wᵀ‖_{2,1} của Bartlett 2017). Giả định của đề tài: gộp w_oi của nhánh SiLU như một hàm cơ sở nữa, cho khớp curvature()."""
         return torch.cat([s.coef, s.base.weight.unsqueeze(-1)], -1).flatten(1).norm(dim=1).sum()
 
 

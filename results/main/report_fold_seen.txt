@@ -1,4 +1,4 @@
-﻿1672 job đã xong trong results\main
+1672 job đã xong trong results/main
 cắt loss ở 10 × Persistence cho: ['main|KAN-cheb|rec']
                                       h1     h7    h14     h30  h1-30    epochs      sec  h1-30_trungvi  n_job  phan_ky
 cfg                                                                                                                    

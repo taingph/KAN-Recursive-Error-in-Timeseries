@@ -1,4 +1,4 @@
-"""Tiền xử lý dữ liệu PA2 (nước thô sông Sài Gòn) — Giai đoạn 3. Quyết định và bằng chứng: docs/phase3_data.md.
+"""Tiền xử lý dữ liệu nước thô sông Sài Gòn.
 
 Quy trình (mọi bước đều tất định, không có tham số học từ tập test):
   1. load_raw  : đọc xlsx, 13 biến, cắt từ 01/02/2017 (tháng 1/2017 là chế độ đo khác + 8/13 biến thiếu).
@@ -9,7 +9,7 @@ Quy trình (mọi bước đều tất định, không có tham số học từ 
   5. folds     : rolling-origin mở rộng, 6 khối test nửa năm 2020H1..2022H2, val = 12 tháng ngay trước test.
   6. Scaler    : log cho biến lệch phải (LOG_VARS) rồi min-max theo train về [-1, 1]; fit chỉ trên ô quan sát của train.
 
-Chạy self-check:  uv run --no-project --with pandas --with openpyxl --with numpy python src/preprocess.py data/raw/CLN_SG_V2.xlsx
+Chạy self-check:  python src/preprocess.py data/raw/CLN_SG_V2.xlsx
 """
 import sys, numpy as np, pandas as pd
 
@@ -18,7 +18,7 @@ VARS = ['pH_Song_SG', 'Man_song_saigon', 'NH3_song_sai_gon', 'pH_vao_nha_may', '
         'Dodan_vao_nha_may', 'NH3_vao_nha_may', 'DO_vao_nha_may']
 START, END = '2017-02-01', '2022-12-31'
 K_SPIKE = 6.0
-# biến có độ lệch (skew) thô > 1 và dương; log đưa skew về |.| < 0,8 (bằng chứng: docs mục 5)
+# biến có độ lệch (skew) thô > 1 và dương; log đưa skew về |.| < 0,8
 LOG_VARS = ['Man_song_saigon', 'NH3_song_sai_gon', 'Doduc_vao_nha_may', 'Mau_vao_nha_may_BK',
             'Mau_vao_nha_may_thuc', 'SS_vao_nha_may', 'Dodan_vao_nha_may']
 H_MAX = 30  # rollout dài nhất; dùng để purge cửa sổ mục tiêu chồng lấn ranh giới
@@ -52,7 +52,7 @@ def clean(raw, k_spike=K_SPIKE):
 def impute(x, fit_end):
     """Điền ô thiếu NHÂN QUẢ (chỉ dùng quá khứ và cùng ngày): x̂_c(t) = hồi quy của c trên 12 biến còn lại tại t
     + phần dư quan sát gần nhất trước t (LOCF phần dư). Hệ số hồi quy fit trên các ngày <= fit_end (train của fold).
-    Làm trên thang log cho biến không phải pH để luôn dương. Bằng chứng chọn phương pháp: docs mục 3 (E1, E4)."""
+    Làm trên thang log cho biến không phải pH để luôn dương."""
     g = x.copy()
     nonph = [c for c in x.columns if not c.startswith('pH')]
     g[nonph] = np.log(g[nonph])

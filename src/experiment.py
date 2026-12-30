@@ -1,4 +1,4 @@
-﻿"""Chương trình điều phối thực nghiệm chính (GĐ6, docs/phase6_plan_risks.md mục 2; danh sách lần chạy: phase5 mục 9).
+"""Chương trình điều phối thực nghiệm chính.
 
 Đơn vị:
   job   = 1 lần huấn luyện (hoặc 1 baseline tất định) = (ablation, mô hình, chiến lược, fold, siêu tham số, seed).
@@ -10,17 +10,17 @@ Lệnh:
   python src/experiment.py plan  --batch 1                       # in số job/ước lượng, ghi <root>/plan_b1.csv
   python src/experiment.py run   --batch 1 [--device cuda] [--cpu-workers 12] [--seeds 0-4] [--smoke]
   python src/experiment.py selfcheck <xlsx>
-Theo dõi: powershell -File pilots/progress6.ps1 [-Root results/main]
+Theo dõi: <root>/run.log và <root>/status.json.
 """
 import os
 for _v in ('OMP_NUM_THREADS', 'MKL_NUM_THREADS', 'OPENBLAS_NUM_THREADS'):  # trước khi nạp numpy: 15 tiến trình × BLAS đa luồng
-    os.environ.setdefault(_v, '1')                                         # làm CPU quá tải 100% và bỏ đói tiến trình GPU (lô 1, 18/12)
+    os.environ.setdefault(_v, '1')                                         # làm CPU quá tải 100% và bỏ đói tiến trình GPU
 import sys, json, time, math, hashlib, argparse, traceback, glob, numpy as np, pandas as pd, torch
 from concurrent.futures import ProcessPoolExecutor
 HERE = os.path.dirname(os.path.abspath(__file__)); ROOT_DIR = os.path.normpath(os.path.join(HERE, '..'))
-sys.path[:0] = [HERE, os.path.join(ROOT_DIR, 'pilots')]
-from p4_pilot import fold_data, make, inputs, rollout, rec_step, direct_pred, truth, T, H, fit_ridge, rmse_orig
-from p5_pilot import fit, one_step_d, GRUNet, dropkan, loss_orig
+sys.path.insert(0, HERE)
+from forecast import fold_data, make, inputs, rollout, rec_step, direct_pred, truth, T, H, fit_ridge, rmse_orig, loss_orig
+from training import fit, one_step_d, GRUNet, dropkan
 from decompose import windows_at, decompose, mmse, bias_share, knn_ratio, sparse_frac
 from preprocess import folds, START
 from kan_family import KAN
@@ -32,9 +32,9 @@ SEEDS = list(range(5))
 DET = ['Persistence', 'Persistence+lich', 'SNaive15', 'Ridge', 'Ridge-MIMO', 'VAR-OLS']
 DECOMP = ('Ridge', 'MLP', 'KAN-bspline', 'KAN-rbf', 'KAN-cheb', 'KAN-bspline_tanh', 'KAN+curv', 'KAN+L2', 'KAN+drop', 'KAN+roll14')
 CODE = ['src/experiment.py', 'src/vtrain.py', 'src/kan_family.py', 'src/decompose.py', 'src/preprocess.py',
-        'pilots/p4_pilot.py', 'pilots/p5_pilot.py']
+        'src/forecast.py', 'src/training.py']
 # Đơn giá ước lượng (giây đồng hồ / job ở thông lượng của pool GPU 3 worker; GRU, det: giây của 1 worker CPU 1 luồng),
-# = giây/(mô hình·epoch) đo ở benchmark p6 (phase6 mục 1) × ~1000 epoch (group chạy tới epoch dừng muộn nhất; roll14 ~800).
+# = giây/(mô hình·epoch) đo ở benchmark × ~1000 epoch (group chạy tới epoch dừng muộn nhất; roll14 ~800).
 COST = {'det': 20, 'MLP': 3, 'KAN': 11, 'KAN-rbf': 6, 'KAN-cheb': 6, 'GRU': 670, 'KAN+roll14': 330, 'mimo': 8, 'A6': 200}
 
 
@@ -63,9 +63,9 @@ def plan(batch, seeds=SEEDS, fl=FOLDS, root=None, conditional=False):
                 for p in [0.3, 0.5]: add(J(2, 'KAN+drop', 'rec', f, s, p=p))
                 if conditional:
                     add(J(2, 'KAN+curv+drop', 'rec', f, s, lam=select(root, 'KAN+curv', f, 'lam'), p=select(root, 'KAN+drop', f, 'p')))
-    elif batch == 6:  # seed 5–9 cho hai họ phương sai cao (E1, C6); phase6 mục 8 — seed chiếm ~78% độ bất định KAN gốc − MLP
+    elif batch == 6:  # seed 5–9 cho hai họ phương sai cao (E1, C6) — seed chiếm ~78% độ bất định KAN gốc − MLP
         js = [dict(j, batch=6) for j in plan(1, [s + 5 for s in seeds], fl) if j['model'] in ('MLP', 'KAN-bspline')]
-    elif batch == 5:  # KHÁM PHÁ (không đăng ký trước, phase6 mục 8): lưới L2 chạm biên dưới 3e-3 -> thêm wd 1e-3
+    elif batch == 5:  # KHÁM PHÁ (không chốt trước): lưới L2 chạm biên dưới 3e-3 -> thêm wd 1e-3
         for f in fl:
             for s in seeds: add(J(5, 'KAN+L2', 'rec', f, s, abl='xL2', wd=1e-3))
     elif batch == 3:
@@ -90,7 +90,7 @@ def plan(batch, seeds=SEEDS, fl=FOLDS, root=None, conditional=False):
 
 _SEL = {}
 def select(root, model, fold, key, abl='main', strat='rec'):
-    """Siêu tham số đã chọn theo fold: giá trị có MSE rollout val TB qua seed nhỏ nhất (phase5 mục 1). Cần batch trước đã xong."""
+    """Siêu tham số đã chọn theo fold: giá trị có MSE rollout val TB qua seed nhỏ nhất. Cần batch trước đã xong."""
     if root not in _SEL: _SEL[root] = load_meta(root)
     R = _SEL[root]; R = R[(R.model == model) & (R.fold == fold) & (R.abl == abl) & (R.strat == strat)]
     if R.empty: raise RuntimeError(f'chưa có kết quả {model} {fold} để chọn {key} — chạy batch trước')
@@ -126,7 +126,7 @@ def data(fold, abl):
     if (fold, L) not in _D: _D[(fold, L)] = fold_data(XLSX, fold, L)
     d = dict(_D[(fold, L)])
     if abl == 'A1nocal': d['CAL'] = d['CAL'][:, :0]
-    if abl == 'A3post2019':  # chỉ gốc train có cả cửa sổ đầu vào từ 01/04/2019 (mốc đổi chế độ đo, GĐ3 mục 3c)
+    if abl == 'A3post2019':  # chỉ gốc train có cả cửa sổ đầu vào từ 01/04/2019 (mốc đổi chế độ đo)
         i0 = (pd.Timestamp('2019-04-01') - pd.Timestamp(START)).days; d['tr'] = d['tr'][d['tr'] - L >= i0]
     return d
 
@@ -180,7 +180,7 @@ def train_group(js, dev, smoke=False):
 
 
 def train_single(j, smoke=False):
-    """GRU (vmap không hỗ trợ nn.GRU): fit gốc của p5_pilot trên CPU."""
+    """GRU (vmap không hỗ trợ nn.GRU): training.fit trên CPU."""
     d = data(j['fold'], j['abl']); m = d['Z'].shape[1]; i = d['L'] * m + d['CAL'].shape[1]
     torch.manual_seed(j['seed']); net = build(j, i, m); t0 = time.time()
     v, ep = fit(net, d, one_step_d(d), wd=j['hp'].get('wd', 1e-4), **(dict(max_ep=60, patience=2) if smoke else {}))
@@ -188,7 +188,7 @@ def train_single(j, smoke=False):
 
 
 def det_pred(j):
-    """Baseline tất định (như p5_pilot.stage_c, bỏ SNaive365) -> (dự báo test thang Z, val, mô hình hoặc None, thông tin)."""
+    """Baseline tất định -> (dự báo test thang Z, val, mô hình hoặc None, thông tin)."""
     d = data(j['fold'], j['abl']); te, Z, mdl = d['te'], d['Z'], j['model']
     if mdl == 'Persistence': return np.repeat(Z[te - 1][:, None], H, 1), np.nan, None, {}
     if mdl == 'SNaive15': return Z[te[:, None] + np.arange(H) - 15 * ((np.arange(H) // 15) + 1)], np.nan, None, {}
@@ -208,7 +208,7 @@ def det_pred(j):
 
 # ------------------------------------------------------------------ đánh giá + ghi
 def rollout_sens(step, Z, CAL, origins, L, Hh=H, seed=0, K=4):
-    """Độ nhạy của dự báo đệ quy theo cửa sổ ban đầu (thay γ_h, phase6 mục 8): S_h = trung vị_gốc ‖∂x̂_{t+h}/∂s_t · v‖,
+    """Độ nhạy của dự báo đệ quy theo cửa sổ ban đầu (thay γ_h): S_h = trung vị_gốc ‖∂x̂_{t+h}/∂s_t · v‖,
     v ngẫu nhiên, ‖v‖ = 1, TB qua K hướng. Tính bằng jvp qua chính rollout của mô hình (không theo quỹ đạo thật),
     nên đo đúng mức khuếch đại nhiễu ở đầu vào sau h bước tự hồi quy. AR(1) vô hướng a, L = 1: S_h = |a|^h."""
     g = torch.Generator().manual_seed(seed); s0 = T(windows_at(Z, origins, L)); C = [T(CAL[origins + h]) for h in range(Hh)]
@@ -241,7 +241,7 @@ def sens_all(root):
 
 
 def jac_growth(step, Z, CAL, origins, L, Hh=H, seed=0):
-    """Tốc độ tăng tích Jacobian dọc quỹ đạo thật (phase5 mục 6.3): γ_h = (1/h)·log trung vị_gốc ‖Φ_h v‖, ‖v‖ = 1.
+    """Tốc độ tăng tích Jacobian dọc quỹ đạo thật: γ_h = (1/h)·log trung vị_gốc ‖Φ_h v‖, ‖v‖ = 1.
     Φ_h = tích Jacobian của ánh xạ cửa sổ G(w) = [w_2..w_L, F(w)], tính bằng jvp; chuẩn hóa lại mỗi bước để không tràn số."""
     g = torch.Generator().manual_seed(seed); s0 = T(windows_at(Z, origins, L))
     v = torch.randn(s0.shape, generator=g); v = v / v.flatten(1).norm(dim=1)[:, None, None]; logn = torch.zeros(len(origins)); out = []
@@ -261,7 +261,7 @@ def evaluate(j, net, P=None):
     P = np.nan_to_num(P.astype(np.float32), nan=1e6, posinf=1e6, neginf=-1e6)
     out['P'] = P; out['rmse'] = rmse_orig(d, P, te); out['loss'] = loss_orig(d, P, te).astype(np.float32)
     pers = rmse_orig(d, np.repeat(d['Z'][te - 1][:, None], H, 1), te)
-    out['diverged'] = np.array(bool((out['rmse'] > 10 * pers).any()))  # quy tắc phase5 mục 6.4
+    out['diverged'] = np.array(bool((out['rmse'] > 10 * pers).any()))  # quy tắc phân kỳ: RMSE > 10 × Persistence ở ít nhất một h
     if net is not None and j['strat'] == 'rec' and j['model'].startswith(DECOMP) and not out['diverged']:
         step = rec_step(net, 1); Tt, Mk = truth(d, te); r = decompose(step, d['Z'], d['CAL'], te, L, H)
         for k in ['e', 'eps', 'odd', 'even', 'jd', 'elin']: out[f'mse_{k}'] = mmse(r[k], Mk)
@@ -317,7 +317,7 @@ def _unit(args):
     except Exception: return 0, (js[0]['id'], traceback.format_exc()), time.time() - t0
 
 
-# Kích thước group tối đa trên GPU 4 GB (benchmark p6): 1 bước ≤ 30 (S = 60 tràn VRAM, chậm 4×);
+# Kích thước group tối đa trên GPU 4 GB (theo benchmark): 1 bước ≤ 30 (S = 60 tràn VRAM, chậm 4×);
 # rollout loss K = 14 giữ đồ thị 14 bước -> ≤ 2 và chạy độc quyền GPU (2 tiến trình roll14 cùng lúc làm VRAM thrash).
 MAX_S = {'KAN+roll14': 2}
 HEAVY = ('KAN+roll14',)
@@ -346,7 +346,7 @@ def run(root, batch, dev, cpu_workers, seeds, fl, smoke=False, conditional=False
     cpu_g = [g for g in G if kind(g[0]) != 'gpu' or dev == 'cpu']
     gpu_g = [g for g in G if kind(g[0]) == 'gpu' and dev != 'cpu' and g[0]['model'] not in HEAVY]
     heavy = [g for g in G if kind(g[0]) == 'gpu' and dev != 'cpu' and g[0]['model'] in HEAVY]
-    pools = [ProcessPoolExecutor(cpu_workers)] + [ProcessPoolExecutor(n, max_tasks_per_child=1) for n in (gpu_workers, 1)]  # GPU: tiến trình mới mỗi group -> trả hết VRAM (lô 3: roll14 rò bộ nhớ, tràn 2,4 GB)
+    pools = [ProcessPoolExecutor(cpu_workers)] + [ProcessPoolExecutor(n, max_tasks_per_child=1) for n in (gpu_workers, 1)]  # GPU: tiến trình mới mỗi group -> trả hết VRAM (roll14 rò bộ nhớ)
     futs = [(g, pools[0].submit(_unit, (root, g, 'cpu', smoke, session))) for g in cpu_g] + \
            [(g, pools[1].submit(_unit, (root, g, dev, smoke, session))) for g in gpu_g]
     if heavy and not gpu_g: futs += [(g, pools[2].submit(_unit, (root, g, dev, smoke, session))) for g in heavy]
@@ -364,7 +364,7 @@ def run(root, batch, dev, cpu_workers, seeds, fl, smoke=False, conditional=False
     P(f'done batch {batch}: còn {left} job chưa xong' + (' (xem errors.jsonl)' if left else ''))
 
 
-# ------------------------------------------------------------------ đọc kết quả (cho p6_report)
+# ------------------------------------------------------------------ đọc kết quả (cho analysis/)
 def load_meta(root, arrays=('rmse',)):
     rows = []
     for f in glob.glob(f'{root}/jobs/*.npz'):
@@ -378,7 +378,7 @@ def load_meta(root, arrays=('rmse',)):
 
 
 def _self_check(xlsx):
-    # 1) số job khớp phase5 mục 9 (lô 2 có thêm MIMO đủ lưới λ: 390 thay cho 330, xem phase6 mục 2.4)
+    # 1) số job huấn luyện của từng lô
     n = {b: sum(kind(j) != 'det' for j in plan(b)) for b in (1, 2, 3)}; assert n == {1: 420, 2: 390, 3: 60}, n
     ids = [j['id'] for b in (1, 2, 3) for j in plan(b)]; assert len(ids) == len(set(ids)) and len({fid(i) for i in ids}) == len(ids)
     # 2) γ_h: AR(1) vô hướng x' = a·x (L = 1) có Φ_h = a^h -> γ_h = log|a|

@@ -1,12 +1,12 @@
-"""Huấn luyện S mạng cùng kiến trúc trong MỘT tensor (torch.func.vmap) — GĐ6, docs/phase6_plan_risks.md mục 2.
-Tương đương toán học với S lần `fit` độc lập của pilots/p5_pilot.py:
+"""Huấn luyện S mạng cùng kiến trúc trong MỘT tensor (torch.func.vmap).
+Tương đương toán học với S lần `fit` độc lập của training.py:
   - Adam là phép toán theo từng phần tử, loss tổng = Σ_s loss_s nên gradient của mỗi mô hình không trộn với mô hình khác;
   - weight decay coupled của Adam (grad += wd·θ) ≡ cộng (wd/2)·‖θ‖² vào loss, nên wd (và λ phạt) được khác nhau theo mô hình;
   - dừng sớm theo MSE rollout 30 bước val, kiên nhẫn tính riêng từng mô hình; mô hình đã dừng vẫn được tính tiếp
     (lãng phí, không ảnh hưởng kết quả vì checkpoint của nó bị khóa).
 Sau khi huấn luyện, `unstack` nạp checkpoint tốt nhất vào từng mạng riêng, rồi đánh giá bằng mã một mô hình có sẵn
 (rollout, decompose, rmse_orig) — phần đánh giá không bị viết lại.
-Self-check: uv run --no-project --with pandas --with openpyxl --with numpy --with torch --with scipy python src/vtrain.py <xlsx>
+Self-check: python src/vtrain.py <xlsx>
 """
 import copy, numpy as np, torch, torch.nn as nn
 from torch.func import stack_module_state, functional_call, vmap
@@ -33,7 +33,7 @@ class Stack:
         return vmap(lambda p, b: functional_call(s.base, (p, b), (None, what)), randomness='different')(s.p, s.b)
 
     def step(s, w, c):
-        """Bước đệ quy (mục tiêu sai phân): w (S, n, L, m) cũ -> mới, c (n, k) -> (S, n, m). Cùng quy ước với p4_pilot.rec_step."""
+        """Bước đệ quy (mục tiêu sai phân): w (S, n, L, m) cũ -> mới, c (n, k) -> (S, n, m). Cùng quy ước với forecast.rec_step."""
         x = torch.cat([w.flip(2).flatten(2), c.expand(s.S, -1, -1)], 2)
         return s.f(x, per_model=True) + w[:, :, -1]
 
@@ -67,7 +67,7 @@ def vfit(st, loss_fn, val_fn, wd, lr=3e-3, max_ep=4000, every=10, patience=40, s
     return best, stop, state
 
 
-# ---- loss / val dựng sẵn, cùng định nghĩa với p5_pilot (one_step, k_step) và p4_pilot (val_score) ----
+# ---- loss / val dựng sẵn, cùng định nghĩa với training.one_step và forecast.val_score ----
 def one_step(A, Y, Mk, B, lam=None, reg='curvature', w=None, bs=None):
     """Loss 1 bước (hoặc MIMO). lam (S,): hệ số phạt theo mô hình. w (S, n): trọng số gốc train theo mô hình (block bootstrap, A8).
     bs: mini-batch (A6) — mỗi lần gọi lấy lô kế tiếp của một hoán vị chung cho cả stack; vfit(steps=⌈n/bs⌉)."""
@@ -115,11 +115,11 @@ def direct_val(A, B, Tt, Mk):
 
 
 def _self_check(xlsx):
-    """vfit trên 3 seed (wd khác nhau, có phạt độ cong) phải khớp 3 lần fit độc lập của p5_pilot (val, epoch, dự báo test)."""
+    """vfit trên 3 seed (wd khác nhau, có phạt độ cong) phải khớp 3 lần fit độc lập của training.py (val, epoch, dự báo test)."""
     import os, sys
-    here = os.path.dirname(os.path.abspath(__file__)); sys.path[:0] = [here, os.path.join(here, '..', 'pilots')]
-    from p4_pilot import fold_data, make, inputs, rollout, rec_step, truth, T
-    from p5_pilot import fit, one_step_d
+    here = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, here)
+    from forecast import fold_data, make, inputs, rollout, rec_step, truth, T
+    from training import fit, one_step_d
     from decompose import windows_at
     torch.set_num_threads(4); d = fold_data(xlsx, '2022H2', 15); m = d['Z'].shape[1]; i = 15 * m + d['CAL'].shape[1]
     kw = dict(max_ep=120, patience=3); wds = [1e-4, 1e-2, 1e-4]; lams = [0., 0., 10.]

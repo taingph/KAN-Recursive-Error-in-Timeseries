@@ -1,5 +1,0 @@
-id,fid,batch,kind,cost
-main|GRU|rec|2022H2||s0,6431181ca0b7ce0d,3,cpu,670
-main|KAN+roll14|rec|2022H2||s0,240461910fe89740,3,gpu,330
-main|GRU|rec|2022H2||s1,d62c90b077eb624f,3,cpu,670
-main|KAN+roll14|rec|2022H2||s1,37ee3c819ce53f5b,3,gpu,330

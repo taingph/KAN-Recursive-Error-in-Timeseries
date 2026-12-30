@@ -1,35 +1,68 @@
-# KAN cho dự báo đệ quy đa bước: chất lượng nước thô sông Sài Gòn (CS2311)
+# Phân rã và giảm sai số tích lũy của mạng KAN trong dự báo đệ quy nhiều bước
 
-Thực nghiệm **đã đóng băng** (19/12/2026, 1 672 job). Giai đoạn hiện tại: viết luận văn.
+Đồ án môn học CS2311. Học viên: Nguyễn Phú Tài, mã học viên 250101103.
 
-## Đọc theo thứ tự
-1. [docs/handover_writing.md](docs/handover_writing.md): kết luận đã chốt, điều không được viết, việc còn thiếu.
-2. [docs/results_tables.md](docs/results_tables.md): số liệu chính thức.
-3. `docs/phase1…phase6`: bối cảnh và lý do thiết kế. Đây là **nhật ký quyết định**; đầu mỗi file có ghi chú phần nào đã bị thay thế.
+Đồ án so sánh mạng Kolmogorov–Arnold (KAN) với Ridge, MLP, GRU, VAR khi dự báo đệ quy 30 ngày cho 13 chỉ tiêu nước thô sông Sài Gòn (2017–2022), đo xem sai số tích lũy qua kênh nào và kiểm tra tác dụng của phạt độ cong.
 
-Khi các nguồn mâu thuẫn: `results/main` > `results_tables.md` > `handover_writing.md` > phase6 mục 8 > các tài liệu giai đoạn trước.
+## Nội dung
 
-## Cấu trúc
-| Đường dẫn | Nội dung |
+| Thư mục | Nội dung |
 |---|---|
-| `src/` | Mã chính: tiền xử lý, họ KAN, phân rã, huấn luyện vmap, điều phối |
-| `pilots/p6_*`, `run_main.ps1`, `progress6.ps1` | Phân tích và vận hành thực nghiệm chính |
-| `pilots/p4_pilot.py`, `p5_pilot.py`, `phase3_evidence.py` | Pilot GĐ3–5. **`src/experiment.py` import trực tiếp p4, p5: không di chuyển, không sửa** |
-| `pilots/` còn lại, `pilots/results/` | Pilot GĐ1–5 (bằng chứng thiết kế, không phải kết quả) |
-| `results/main/` | Kết quả chính (xem bảng dưới) |
-| `results/figures/` | Ba hình cho chương 5–7 |
-| `archive/results/` | Smoke test và lần chạy hiệu chỉnh thời gian. **Số liệu không dùng** |
-| `data/`, `literature/` | Không đưa vào git |
+| `report/` | Báo cáo: [Word](report/BaoCao_NguyenPhuTai.docx), [PDF](report/BaoCao_NguyenPhuTai.pdf) |
+| `src/` | Mã nguồn: tiền xử lý, mô hình, huấn luyện |
+| `analysis/` | Mã tạo bảng, kiểm định thống kê và hình từ kết quả huấn luyện |
+| `results/` | Kết quả chạy |
 
-## Báo cáo trong `results/main`
-| File | Dùng khi viết? |
+### Mã nguồn
+
+| File | Vai trò |
 |---|---|
-| `report_final_{mse,rel}.txt` | Có: số cuối (đăng ký trước / độ nhạy) |
-| `report_fold_{seen,unseen}.txt`, `report_decomp.txt`, `table_*.csv`, `decomp_*.csv` | Có |
-| `report_flag_{clip,no2020H1,rel}.txt` | Chỉ cho bảng độ nhạy (chạy trước lô 6) |
-| `report_b1…b4, b2_E, xL2`, `console_*`, `run.log` | Không: báo cáo giữa chừng và log |
+| `src/preprocess.py` | Làm sạch, điền thiếu nhân quả, chia 6 fold theo thời gian, chuẩn hóa |
+| `src/kan_family.py` | Lớp KAN (B-spline, RBF, Chebyshev), phạt độ cong, MLP |
+| `src/decompose.py` | Phân rã sai số đệ quy thành năm kênh |
+| `src/forecast.py` | Dữ liệu theo fold, dự báo đệ quy và MIMO, Ridge, thước đo sai số |
+| `src/training.py` | GRU, dropout cho KAN, vòng huấn luyện một mạng |
+| `src/vtrain.py` | Huấn luyện nhiều mạng cùng lúc trên GPU |
+| `src/experiment.py` | Chương trình chính: danh sách lần chạy, huấn luyện, đánh giá, lưu kết quả |
 
-## Tái tạo
-`results/main/jobs/` và `sens/` (khoảng 600 MB) chỉ có trên máy, không nằm trong git; cần sao lưu riêng. Các lệnh ở đầu `docs/results_tables.md`, chạy qua `uv run` với các gói như trong `pilots/p6_final.ps1`. Chạy lại `p6_flags.ps1` sẽ ghi đè báo cáo cờ bằng số của 10 seed.
+### Kết quả và vị trí trong báo cáo
 
-`code_hash` ghi trong kết quả được tính từ `src/*.py`, `p4_pilot.py`, `p5_pilot.py`; sửa các file này làm mất đối chiếu nguồn gốc.
+| Trong báo cáo | File trong `results/main/` |
+|---|---|
+| Bảng 4.3, 4.4 | `report_final_mse.txt` |
+| Bảng 4.5 | `decomp_table.csv`, `report_decomp.txt` |
+| Bảng 4.6 | `report_final_mse.txt`, `report_final_rel.txt` |
+| Bảng 4.7 | `runs.csv` (seed 0–4), `report_final_mse.txt` |
+| Bảng 4.8 | `report_fold_seen.txt`, `report_fold_unseen.txt` |
+| Mục 4.3, 4.5.1 (phép tính bổ sung) | `report_extra_tests.txt`, `table_var.csv` |
+| Mục 4.5.3 (mức phi tuyến) | `report_linearity.txt` |
+| Mục 4.6.2 (bỏ fold 2020H1) | `report_flag_no2020H1.txt` |
+| Mục 5.4 (sai số theo đơn vị gốc) | `table_units.csv` |
+| Các hình | `results/figures/` |
+
+`runs.csv` ghi cấu hình và kết quả của từng lần chạy (1 672 lần); `run.log` là nhật ký chạy.
+
+Ký hiệu trong các file kết quả: `rec` là dự báo đệ quy, `mimo` là dự báo cả 30 ngày cùng lúc; `KAN-bspline` là KAN gốc, `KAN+curv` là KAN có phạt độ cong, `KAN+l15` và `KAN+drop` là KAN với L1.5 và dropout; `sel` là siêu tham số được chọn trên validation; `abl = main` là thiết lập chính, các giá trị khác là ablation và phần chạy thêm.
+
+## Chạy lại
+
+Cần Python 3.13 và file dữ liệu đặt tại `data/raw/CLN_SG_V2.xlsx`. Dữ liệu không kèm theo bài nộp vì không được công bố.
+
+```
+pip install -r requirements.txt --extra-index-url https://download.pytorch.org/whl/cu130
+```
+
+Huấn luyện theo từng lô. Các lô phải chạy theo thứ tự 1, 2, 3, 4, 5, 6 vì lô 4 dùng siêu tham số chọn được từ lô 1 và 2. Nếu bị ngắt, chạy lại đúng lệnh đó để tiếp tục.
+
+```
+python src/experiment.py run --batch 1
+```
+
+Sau khi đủ sáu lô, tính độ nhạy rồi tạo lại bảng và hình:
+
+```
+python src/experiment.py sens
+python analysis/run_all.py
+```
+
+Dự báo và trọng số của từng lần chạy (`results/main/jobs/`, khoảng 600 MB) không nằm trong bài nộp, nên muốn chạy `run_all.py` thì phải huấn luyện lại trước.

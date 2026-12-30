@@ -1,5 +1,0 @@
-n basis 8 max |basis - scipy| 2.220446049250313e-16
-max |forward - CT(3.3)| 1.1102230246251565e-16
-bỏ qua efficient-kan (chưa cài)
-bỏ qua pykan (chưa cài)
-self-check OK
